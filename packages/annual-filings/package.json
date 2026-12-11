@@ -1,0 +1,7 @@
+{
+  "name": "@novacab/annual-filings",
+  "private": true,
+  "version": "0.1.1",
+  "type": "module",
+  "exports": { ".": "./src/index.js" }
+}

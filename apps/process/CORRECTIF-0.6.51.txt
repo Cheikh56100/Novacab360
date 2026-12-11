@@ -1,0 +1,26 @@
+NOVACAB PROCESS — CORRECTIF 0.6.51
+
+1. Rapport PDF du tableau de pilotage
+- Corrige les règles CSS d'impression qui masquaient le contenu du tableau de pilotage.
+- Le rapport imprimé reprend les indicateurs, graphiques, répartitions et tableaux visibles dans le tableau de pilotage.
+- Format A4 paysage.
+
+2. Suppression des procédures
+- Ajoute un bouton « Supprimer définitivement cette procédure » dans le détail de toutes les procédures classiques.
+- Le même bouton permet également de supprimer individuellement une banque EBICS.
+- Confirmation explicite avant suppression.
+- La suppression est limitée au portefeuille de l'utilisateur connecté.
+- Le dossier client et les autres procédures ne sont pas modifiés.
+- Les étapes, commentaires, pièces jointes référencées et événements liés sont supprimés en cascade. Les fichiers du stockage sont supprimés si les droits Storage le permettent ; sinon ils peuvent rester orphelins.
+
+3. Migration Supabase
+- Appliquer supabase/migrations/20261219_pilotage_procedure_delete.sql.
+- Cette migration autorise la suppression des procédures dans le portefeuille autorisé, selon les règles d'accès de l'équipe.
+- Elle ne modifie aucune table partagée Novacab (clients, team, portefeuilles).
+- La migration n'est pas appliquée automatiquement par l'archive.
+
+Vérifications effectuées
+- 215 tests réussis.
+- Syntaxe JSX de ProceduresPage.jsx et PilotageDashboard.jsx vérifiée.
+- Build Vite non validé dans cet environnement (binaire vite absent).
+- Impression PDF non testée dans un navigateur réel ; à vérifier après déploiement.

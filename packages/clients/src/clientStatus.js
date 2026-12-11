@@ -1,0 +1,10 @@
+import { normalizeClientStatus } from './clientReference.js';
+const state = value => normalizeClientStatus(value && typeof value === 'object' ? value : { statutDossier: value });
+export const isArchivedNovacabClient = client => state(client).isArchived;
+export const isActiveNovacabClient = client => state(client).isActive;
+export const isInactiveNovacabClient = client => state(client).isInactive;
+export const isExcludedFromCabinetBudget = client => state(client).isExcludedFromBudget;
+export const isTrashedNovacabClient = client => state(client).isTrashed;
+export const isOperationalNovacabClient = client => state(client).isOperational;
+export const filterOperationalNovacabClients = (clients = []) => (Array.isArray(clients) ? clients : []).filter(isOperationalNovacabClient);
+export const novacabClientStatusLabel = value => state(value).label;

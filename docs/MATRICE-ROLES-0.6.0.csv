@@ -1,0 +1,10 @@
+role,label,assignable_from_platform,full_portfolio_access,administration_cockpit,budget_edit,confidential_lcbft,notes
+admin,Administrateur,oui,oui,oui,oui,oui,"Rôle cabinet ; pas équivalent au propriétaire de plateforme"
+expert,Expert-comptable,oui,oui,oui,oui,oui,"Accès complet dossiers ; cockpit et budgets"
+directeur_mission,Directeur de mission,oui,oui,non_par_défaut,non_par_défaut,non_par_défaut,"Accès complet dossiers selon helper SQL ; bascule mes dossiers"
+chef_mission,Chef de mission,oui,non,non,non,non,"Accès aux dossiers affectés ; peut gérer certains rôles non administratifs"
+collaborateur,Collaborateur comptable,oui,non,non,non,non,"Accès aux dossiers affectés"
+collaborateur_assistant,Collaborateur assistant,oui,non,non,non,non,"Accès aux dossiers affectés"
+gestionnaire_paie,Gestionnaire de paie,oui,non,non,non,non,"Accès aux dossiers affectés"
+super_admin,Super administrateur,non,oui,oui,oui,oui,"Rôle historique non attribuable via RPC ; inventorier avant migration"
+platform_owner,Propriétaire de plateforme,non,transversal,transversal,transversal,à_définir,"Permission séparée stockée dans process_platform_owners"

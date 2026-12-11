@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Suivi Avis",
+  "short_name": "Suivi Avis",
+  "version": "1.0.0",
+  "description": "Taxe foncière et CFE de tous vos clients : avis, paiements et dettes lus sur impots.gouv, triés par urgence, avec export vers l'application de suivi des dossiers. Données sur le poste. Dérivé de Relève (EUPL 1.2).",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://cfspro.impots.gouv.fr/*",
+    "https://data.geopf.fr/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Suivi Avis",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://cfspro.impots.gouv.fr/*"
+      ],
+      "js": [
+        "content.bundle.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

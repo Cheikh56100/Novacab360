@@ -1,0 +1,33 @@
+{
+  "name": "novacab-process",
+  "private": true,
+  "version": "0.6.341",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@novacab/auth": "*",
+    "@novacab/database": "*",
+    "@novacab/permissions": "*",
+    "@novacab/tasks": "*",
+    "@supabase/supabase-js": "^2.112.3",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@novacab/clients": "*",
+    "@novacab/notifications": "*",
+    "@novacab/workflows": "*",
+    "@novacab/budgets": "*",
+    "@novacab/billing": "*",
+    "@novacab/tax-notices": "*",
+    "@novacab/annual-filings": "*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.10"
+  }
+}

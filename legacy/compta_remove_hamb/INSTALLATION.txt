@@ -1,0 +1,108 @@
+NOVACAB COMPTA — NOTES D’INSTALLATION ET D’ÉVOLUTIONS
+Version actuelle : 0.4.0
+
+MISE À JOUR 0.4.0 — PASSERELLES MÉTIERS
+- La navigation reprend les sept modules métiers de Novacab Process.
+- Outils administratifs (dont EBICS), Suivi documents clients, Création de clients, Suivi des dépôts de bilans, Reprises de dossiers, Fin de mission et AGE / AGO.
+- Les anciennes entrées séparées « Demandes à l’administration », « Suivi EBICS » et « AGE / AGO » ont été retirées du menu principal.
+- Les vrais composants métier de Process utilisent le même Supabase que Novacab Compta.
+- Le chargement du portefeuille est paginé par lots de 500.
+- Les tests Node passent : 31/31. Le contrôle syntaxique JS/JSX et les imports locaux sont sans erreur.
+- Le build Vite doit encore être exécuté dans l’environnement du cabinet après installation des dépendances npm.
+
+IMPORTANT — BASE SUPABASE PARTAGÉE
+Les migrations de référence Process sont dans supabase/process-migrations-reference/ et ne sont PAS exécutées automatiquement. Ne pas les appliquer en bloc : vérifier d’abord l’historique du projet Supabase déjà utilisé par Novacab Process. Voir MIGRATIONS-PASSERELLES-A-VERIFIER.md et README.md.
+
+--- NOTES HISTORIQUES CONSERVÉES CI-DESSOUS ---
+
+NOVACAB COMPTA — AUTRES MISSIONS (Social, Juridique, Documents, Temps, Alertes)
+Version 2.0
+
+PRINCIPE DE CONCEPTION
+Novacab suit, organise, mesure et alerte. Il ne réalise pas les prestations métiers.
+Le collaborateur réalise la formalité en dehors de Novacab, puis actualise son suivi.
+
+NOUVEAUX FICHIERS
+- supabase/migrations/20261124_novacab_autres_missions.sql   (4 tables + RLS)
+- src/MissionsPage.jsx      Social et Juridique (même composant, deux espaces)
+- src/DocumentsPage.jsx     Documents & Pièces comptables
+- src/TimePage.jsx          Temps & Activité
+- src/AlertsPage.jsx        Alertes & Anomalies
+- src/missionsLogic.js      Règles de gestion (workflow, alertes, seuils) — testées
+- src/missionsLogic.test.js Tests unitaires (npm test)
+- src/missionsShared.jsx, src/missions.css
+FICHIERS MODIFIÉS : src/main.jsx (imports, routes, libellés), package.json (version)
+NON MODIFIÉ : src/supabase.js, src/styles.css
+
+INSTALLATION
+1. Sauvegarde de la base, test d'abord en préproduction.
+2. Dans Supabase SQL Editor, exécuter :
+   supabase/migrations/20261124_novacab_autres_missions.sql
+   Prérequis : tables clients et team, fonction pilotage_can_access_client_id (déjà en place).
+   La migration est rejouable (create if not exists / drop policy if exists).
+3. Copier les fichiers de src/ dans le projet, puis : npm install && npm run dev
+4. Recharger Novacab avec Ctrl+F5.
+5. Vérifier avec deux collaborateurs ayant accès au même dossier et un troisième sans accès :
+   le troisième ne doit voir aucune mission, pièce, saisie de temps ni anomalie du dossier.
+
+WORKFLOW D'UNE MISSION (Social / Juridique)
+ Demande reçue → Éléments reçus → En cours → Réalisée → Contrôlée et validée
+ Statuts : À démarrer · En cours · En attente (motif obligatoire) · Réalisée (à contrôler) · Contrôlée et validée · Annulée
+ - « Marquer réalisée » : date de réalisation (ni future, ni antérieure à la demande).
+ - « Contrôler et valider » : possible uniquement sur une mission réalisée ; un auto-contrôle
+   (responsable = contrôleur) demande une confirmation et est tracé dans l'historique.
+ - « Renvoyer en correction » : motif obligatoire, la mission repasse « En cours » et le compteur de renvois augmente.
+ - Chaque étape est journalisée (date, auteur, commentaire) dans l'historique de la fiche.
+
+ALERTES (calculées automatiquement, sans saisie)
+ Missions : en retard, échéance proche non démarrée, sans échéance, attente prolongée,
+            contrôle en attente, problème signalé, renvois répétés.
+ Pièces    : manquantes (signalées ou date dépassée), non conformes, reçues non contrôlées.
+ Autres    : bilans dépassés (annual_closings), production bloquée ou en retard (production_periods),
+            anomalies déclarées manuellement.
+ Les seuils (jours) sont modifiables dans THRESHOLDS, en tête de src/missionsLogic.js.
+ Si une table source est absente, l'écran l'indique et calcule les autres alertes.
+
+LIMITES
+- Aucune réalisation de formalité, aucun dépôt, aucun calcul de date légale ni stockage de fichier.
+- Le temps est saisi manuellement ; seul l'auteur d'une saisie peut la modifier ou la supprimer.
+- Les dates d'échéance sont des dates de pilotage internes, à confirmer par le cabinet.
+- Pas encore de notifications e-mail ni de compteur d'alertes dans le menu (évolutions possibles).
+- Ne désactivez jamais RLS pour résoudre un problème d'accès.
+
+
+AJOUT 2.1 — RÉPARTITION DE MES DOSSIERS (Mon portefeuille clients)
+- Nouveaux fichiers : src/portfolioDistribution.js (+ test). Modifié : src/main.jsx, src/missions.css.
+- Aucune migration SQL : calcul à partir des dossiers déjà accessibles à l'utilisateur.
+- Périmètre = dossiers non archivés visibles par l'utilisateur (indépendant de la recherche).
+- Un dossier est compté une fois dans le périmètre ; il compte une fois par responsable affecté
+  (chef de mission, collaborateur, assistant, directeur de mission ; l'expert est exclu).
+- « Voir les dossiers » filtre la liste sur le responsable choisi (tous statuts non archivés).
+
+
+AJOUT 3.0 — DOSSIERS À SUIVRE (points de vigilance, plans de régularisation, honoraires, profil client)
+Nouveaux fichiers : supabase/migrations/20261125_novacab_dossiers_a_suivre.sql, src/followLogic.js (+ test), src/FollowPage.jsx, src/follow.css
+Modifié : src/main.jsx (menu « Dossiers à suivre » dans AUTRES MISSIONS, onglet « À suivre » dans la fiche client), package.json (0.3.0)
+
+INSTALLATION
+1. Sauvegarde, puis préproduction. Exécuter la migration 20261125_novacab_dossiers_a_suivre.sql (rejouable).
+   Prérequis : clients, team (auth_user_id, role, roles, statut, portefeuille_id), pilotage_can_access_client_id, novacab_touch_updated_at.
+2. Copier src/ puis : npm install && npm run build && npm test.
+3. Tests de droits à faire impérativement :
+   - Un point LCB-FT (toujours « restreint ») créé par un associé ne doit PAS être visible d'un collaborateur affecté au même dossier.
+   - Un collaborateur sans accès au dossier ne voit aucun point, facture ni profil.
+4. Rôles autorisés à voir les points restreints (fonction novacab_follow_can_see_restricted) : admin, super_admin, expert,
+   associé, direction, directeur, référent LCB-FT. Ajuster la liste dans la migration ET dans RESTRICTED_ROLES (src/FollowPage.jsx).
+
+PRINCIPES
+- Gravités : Information · Vigilance · Élevée (plan + échéance obligatoires) · Critique (escalade, suivi rapproché).
+- Un point peut être régularisé seulement si toutes les étapes du plan sont faites ou abandonnées ; la résolution est obligatoire.
+- Les points détectés automatiquement (honoraires échus, pièces, bilans, déclarations, temps) sont des PROPOSITIONS validées par un humain.
+- Les plans types (PLAYBOOKS dans followLogic.js) sont des trames internes à faire valider par le cabinet ; ce ne sont pas des délais légaux.
+- Seuils modifiables : FOLLOW_THRESHOLDS (followLogic.js).
+
+LIMITES
+- Les honoraires sont saisis à la main (Novacab suit le règlement, il ne facture pas).
+- Le journal d'accès aux points restreints est alimenté par l'application ; pour une exigence d'audit forte, ajouter un journal serveur.
+- LCB-FT : ne consigner que le statut de vigilance, jamais le contenu d'une déclaration de soupçon.
+- Les obligations de l'AGO ne sont pas encore intégrées à l'état « envers son entreprise ».

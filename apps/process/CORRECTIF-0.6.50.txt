@@ -1,0 +1,25 @@
+NOVACAB PROCESS — CORRECTIF 0.6.50
+
+1. PDF des rapports
+- Correction de l'impression : une règle globale du module Facturation masquait tout le document lors de l'impression.
+- Le rapport et ses descendants sont explicitement rendus visibles en impression.
+- Mise en page A4 portrait et tableaux autorisés à déborder sur plusieurs pages.
+
+2. Suppression individuelle d'une banque EBICS
+- L'action retire maintenant réellement la ligne EBICS sélectionnée.
+- Confirmation explicite et contrôle de l'identifiant et du portefeuille.
+- Les autres banques et le dossier client ne sont pas ciblés.
+- Les étapes, commentaires, événements et métadonnées de pièces jointes sont supprimés par les FK ON DELETE CASCADE existantes.
+- Les fichiers du stockage sont supprimés lorsque les droits de l'utilisateur le permettent.
+
+MIGRATION SUPABASE À APPLIQUER AVANT D'UTILISER LA SUPPRESSION :
+supabase/migrations/20261218_pilotage_ebics_bank_delete.sql
+
+Cette migration n'altère pas les tables partagées clients, team ou portefeuilles.
+Elle n'autorise la suppression que des procédures EBICS avec nom de banque, dans le portefeuille autorisé.
+
+VÉRIFICATIONS
+- 215 tests automatisés réussis.
+- Syntaxe JSX vérifiée par transpilation TypeScript.
+- Build Vite non exécuté : le binaire vite n'est pas présent dans l'environnement de préparation.
+- Migration non appliquée à Supabase par ce correctif.

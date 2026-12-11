@@ -1,0 +1,7 @@
+Novacab Process 0.6.121 — correctif du plantage Administration
+
+Cause : syncMessage était référencé dans plusieurs composants enfants (dont EbicsFrame) alors que son état est déclaré dans AdministrationHubPage.
+Correction : suppression des références locales hors du composant parent. Le message de synchronisation reste affiché au niveau de la page Administration.
+
+Validation : 382 tests exécutés, 381 réussis, 1 ignoré, 0 échec.
+Build Vite non exécuté dans cet environnement : dépendances npm non installées (vite absent).

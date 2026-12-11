@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const ui = fs.readFileSync('src/strategic/BudgetDataPanel.jsx', 'utf8');
+const dashboard = fs.readFileSync('src/strategic/StrategicDashboard.jsx', 'utf8');
+const migration = fs.readFileSync('supabase/migrations/20270106_process_client_budgets.sql', 'utf8');
+test('budget : aucune fonction d’import Excel, saisie et modification dans Novacab', () => {
+  assert.doesNotMatch(ui, /Analyser le fichier Excel|type="file"|parseBudgetWorkbook|upsert\(payload/);
+  assert.doesNotMatch(ui, /Saisie directe des budgets|budget-existing-summary|Actualiser|Budgets enregistrés|Total annuel HT|Total annuel TTC/);
+  assert.match(ui, /mergeBudgetServiceRows/);
+  assert.match(ui, /onRowsChange\?\.\(merged\)/);
+  assert.match(ui, /getAnnualBudgetServices/);
+  assert.match(ui, /fetchAllPages/);
+  assert.match(fs.readFileSync('src/utils/fetchAllPages.js', 'utf8'), /range\(from, from \+ pageSize - 1\)/);
+  assert.match(dashboard, /Créer le budget du dossier/);
+  assert.match(dashboard, /supabase\.from\('process_client_budgets'\)\.insert\(payload\)/);
+  assert.match(dashboard, /supabase\.from\('process_client_budgets'\)\.update/);
+  assert.doesNotMatch(dashboard, /Ce dossier Novacab est conservé dans le comparatif|Importez un fichier Excel/);
+  assert.doesNotMatch(dashboard, /Données Excel disponibles|Aucune correspondance Excel|Montants issus de l’onglet/);
+});
+test('budgets : table isolée du référentiel client et protégée par RLS', () => {
+  assert.match(migration, /create table if not exists public\.process_client_budgets/);
+  assert.match(migration, /enable row level security/);
+  assert.match(migration, /public\.process_is_admin\(portefeuille_id\)/);
+  assert.match(migration, /unique \(portefeuille_id, budget_year, client_name\)/);
+});
+test('budget : tableau détaille distinctement les prestations de paie, comptabilité et bilan', () => {
+  for (const field of ['payroll_ht','accounting_ht','bilan_ag_ht','bilan_ag_monthly_ht','annual_payroll_ht','annual_total_ht','annual_total_ttc']) assert.ok(dashboard.includes(`budget?.${field}`));
+  assert.match(dashboard, /monthlyBudgetDisplayValue\(budget,'total_accounting_monthly_ht'\)/);
+  assert.match(dashboard, /monthlyBudgetDisplayValue\(budget,'total_monthly_ht'\)/);
+  assert.match(dashboard, /Paie HT \/ mois/);
+  assert.match(dashboard, /Comptabilité HT \/ mois/);
+  assert.ok(dashboard.indexOf('<h4>Comptabilité — montants mensuels</h4>') < dashboard.indexOf('<h4>Paie — montants mensuels et annuels</h4>'));
+  const accountingSection = dashboard.split('<h4>Comptabilité — montants mensuels</h4>')[1].split('</section>')[0];
+  assert.match(accountingSection, /BOX HT/);
+  assert.doesNotMatch(accountingSection, /HT \/ an|TTC \/ an/);
+  assert.match(dashboard, /Total comptabilité avec AGO inclus HT \/ mois/);
+  assert.match(dashboard, /annual_total_ttc/);
+  assert.match(dashboard, /field === 'annual_total_ttc'/);
+  assert.match(dashboard, /ttcToHt/);
+  assert.match(dashboard, /annual_accounting_ttc/);
+  assert.match(dashboard, /annual_total_ttc/);
+  assert.match(dashboard, /Modifier \$\{label\}/);
+  assert.match(dashboard, /Bilan \+ AG HT/);
+});
+test('budget : interface dédiée avec filtres et synthèse financière', () => {
+  assert.match(dashboard, /budget-kpi-grid/);
+  assert.match(dashboard, /budget-filter-tabs/);
+  assert.match(dashboard, /Comparatif des budgets clients/);
+});

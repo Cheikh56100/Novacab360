@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi AGO</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><div class="brand"><img src="icons/icon48.png"><div><strong>Suivi AGO</strong><small>Infogreffe : SIREN → Entrée → Société → Comptes annuels</small></div></div><button id="settingsBtn" class="iconbtn" title="Réglages">⚙</button></header>
+<nav><button class="tab active" data-tab="dashboard">Tableau de bord</button><button class="tab" data-tab="clients">Portefeuille</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="settings">Réglages</button></nav>
+<main>
+<section id="dashboard" class="view active">
+ <div class="pagehead"><div><h1>Tableau de bord</h1><p>Infogreffe : recherche par SIREN, sélection de la société, puis consultation de la rubrique Comptes annuels.</p></div><button id="checkAll" class="primary">Lancer la campagne</button></div>
+ <div class="metrics"><article><span>Sociétés</span><b id="mClients">0</b></article><article><span>Contrôles effectués</span><b id="mPages">0</b></article><article><span>Résultats de dépôt</span><b id="mDocs">0</b></article><article><span>À vérifier</span><b id="mReview">0</b></article></div>
+ <div id="progress" class="notice" hidden></div>
+ <div class="panel"><div class="panelhead"><h2>Derniers résultats</h2><input id="quickSearch" placeholder="Rechercher un client ou SIREN"></div><div id="recentTable"></div></div>
+ <div class="notice"><b>Important</b><p>L'extension lit uniquement les informations affichées dans les pages ouvertes. Une page consultée ou un résultat absent ne prouve pas qu'un dépôt est absent. Les documents confidentiels, payants ou accessibles après connexion peuvent ne pas être visibles. Vérifiez les pièces dans leur contexte avant de conclure.</p></div>
+</section>
+<section id="clients" class="view"><div class="pagehead"><div><h1>Portefeuille</h1><p>Une fiche par SIREN. Import CSV UTF-8 ou ajout manuel.</p></div><div class="actions"><button id="importBtn">Importer CSV</button><button id="addBtn" class="primary">+ Ajouter</button><input id="csvFile" type="file" accept=".csv,.txt" hidden></div></div><div class="toolbar"><input id="clientSearch" placeholder="Filtrer par société ou SIREN"><button id="exportCsv">Exporter CSV</button><button id="exportJson">Sauvegarde JSON</button></div><div id="clientsTable" class="panel"></div></section>
+<section id="history" class="view"><div class="pagehead"><div><h1>Historique</h1><p>Traçabilité des recherches effectuées.</p></div><button id="clearHistory">Effacer l'historique</button></div><div id="historyTable" class="panel"></div></section>
+<section id="settings" class="view"><div class="pagehead"><div><h1>Réglages</h1><p>Paramètres de navigation et de contrôle.</p></div></div>
+ <div class="panel form"><label>Délai entre les pages (secondes)<input id="delay" type="number" min="3" max="30" value="6"></label><label>Durée d'attente après recherche (secondes)<input id="wait" type="number" min="4" max="25" value="8"></label><div class="row"><button id="saveSettings" class="primary">Enregistrer</button><span id="settingsStatus" class="muted"></span></div>
+ <div class="notice"><b>Connexion aux sites</b><p>Infogreffe est consulté selon le parcours public : recherche du SIREN, sélection de la société, puis rubrique Comptes annuels. Aucune connexion n’est demandée par défaut. Le contrôle est limité à Infogreffe pour cette phase de test.</p></div>
+ <p><a href="https://www.infogreffe.fr/recherche-entreprise-dirigeant/recherche-avancee" target="_blank" rel="noreferrer">Ouvrir la recherche Infogreffe ↗</a></p>
+ </div>
+ <div class="panel"><h2>Import CSV</h2><p>Colonnes reconnues : <code>siren</code>, <code>denomination</code> ou <code>nom</code>, <code>forme_juridique</code>, <code>date_cloture</code>, <code>collaborateur</code>. Séparateur virgule ou point-virgule. Excel : Enregistrer sous → CSV UTF-8.</p></div>
+</section>
+</main><div id="toast" role="status"></div>
+<dialog id="clientDialog"><form method="dialog" id="clientForm"><h2>Ajouter une société</h2><label>Dénomination<input id="newName" required></label><label>SIREN<input id="newSiren" inputmode="numeric" maxlength="9" required></label><label>Forme juridique (facultatif)<input id="newLegal"></label><label>Date de clôture (facultatif)<input id="newClose" type="date"></label><div class="row end"><button value="cancel">Annuler</button><button id="saveClient" value="default" class="primary">Ajouter</button></div></form></dialog>
+<script src="app.js"></script></body></html>

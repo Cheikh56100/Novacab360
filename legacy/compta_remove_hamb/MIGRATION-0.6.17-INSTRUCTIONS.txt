@@ -1,0 +1,8 @@
+NOVACAB COMPTA 0.6.17 — À FAIRE AVANT UTILISATION
+
+1. Déployer le code de cette archive.
+2. Dans Supabase > SQL Editor, exécuter le fichier supabase/migrations/20261127_novacab_compta_prospects_and_tax_checklists.sql.
+3. Recharger le schéma API si nécessaire (la migration envoie déjà NOTIFY pgrst).
+4. Vérifier avec un compte habilité : création d'un prospect, accès au menu Budget, initialisation et mise à jour d'une checklist fiscale.
+
+La migration ajoute les droits portefeuille pour ldm_prospects et la table tax_checklist_items. Elle ne supprime ni ne modifie les données clients existantes.

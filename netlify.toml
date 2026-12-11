@@ -1,0 +1,11 @@
+[build]
+  command = "npm install --no-audit --no-fund && npm run build:unified"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# Les réécritures SPA sont générées dans dist/_redirects par scripts/build-unified.mjs.
+# Renseigner VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY dans les variables Netlify.
+# Ne jamais exposer de clé service_role ni de secret serveur dans les variables VITE_*.

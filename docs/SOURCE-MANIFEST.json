@@ -1,0 +1,36 @@
+{
+  "source_archives": {
+    "apps/process": "Novacab-process-main.zip",
+    "apps/compta": "Novacab-compta-main.zip",
+    "extensions/suivi-avis": "Suivi-Avis-1.0.0(1).zip",
+    "extensions/suivi-ago": "Suivi_AGO_Infogreffe_Only_048.zip"
+  },
+  "original_versions": {
+    "process": "0.6.339",
+    "compta": "0.6.155",
+    "suivi_avis": "1.0.0",
+    "suivi_ago": "0.4.8"
+  },
+  "note": "Les sources historiques des quatre projets sont conservées. Les premières briques communes ont été extraites dans packages/ et les applications utilisent des façades de compatibilité. Les migrations centralisées listées dans supabase/migrations sont confirmées dans l'historique du projet Supabase partagé ; les historiques complets Process/Compta restent à réconcilier avant fusion globale. La règle hasFullDossierAccess est désormais centralisée dans @novacab/permissions et consommée par Process et Compta ; les filtres d’affectation propres aux applications restent distincts. Les mappings de lecture/écriture des prospects ldm_prospects sont mutualisés dans @novacab/clients/clientProspects ; Process conserve son champ de mode de facturation via une option explicite, Compta garde son contrat historique. Les API de création/ouverture des dossiers sont désormais centralisées dans @novacab/clients/clientCreationRepository : lecture, création, modification et suppression des prospects, vérification SIREN, ouverture, création du client, synchronisation initiale du budget et paramètres d’approbation. Les façades Process/Compta injectent leur client Supabase et conservent la différence explicite du mode de facturation. Les mappings du référentiel clients Novacab (client, équipe et profil de fusion) sont mutualisés dans @novacab/clients/novacabClientMapping ; Process conserve ses métadonnées supplémentaires via includeProcessFields, tandis que Compta conserve son contrat de données historique. Le filtrage complémentaire de Compta utilise désormais filterDossiersForMember de @novacab/permissions, avec périmètre portefeuille et affectations ; la RLS Supabase demeure l’autorité de sécurité. Le référentiel client canonique est maintenant partagé dans @novacab/clients/clientReference et clientReferenceRepository : identité juridique/NAF, contacts, dirigeants, bénéficiaires effectifs, quatre affectations, statuts et lecture de l’historique. Les façades de statut Process/Compta utilisent la règle CORE ; les panneaux d’affectation utilisent le dépôt partagé. Une migration de journalisation des changements de profil est préparée mais non appliquée ; elle nécessite validation de la signature de pilotage_can_access_client_id sur le projet cible. En v0.8.9, le bridge Process applique dès le chargement le même filtre central de portefeuille/rôle que Compta ; le diagnostic de dossiers écartés est corrigé. Les 58 divergences sont classées dans docs/AUDIT-DIVERGENCES-0.8.9.md ; les écarts fonctionnels (notamment signatures EBICS Process et source des tâches) sont conservés explicitement. En v0.8.10, les règles de transition et délégations sont mutualisées dans @novacab/workflows ; les libellés de fin de mission sont centralisés sans perdre les alias historiques. Les RPC pilotage_save_fin_mission et pilotage_archive_fin_mission_request rendent atomiques les écritures de fin de mission et leur journal, et les privilèges directs INSERT/UPDATE sont retirés aux rôles API ; la migration est livrée dans le source mais non appliquée au projet Supabase. L'audit a confirmé les contrôles serveur de passation, de validation distincte et de quatre yeux pour la suppression définitive. En v0.8.11, les règles de budget, calculs HT/TTC, agrégation des prestations versionnées et dépôt Supabase sont mutualisés dans @novacab/budgets ; les deux applications conservent des façades de compatibilité. Le sous-total comptabilité avec AGO inclus intègre comptabilité, BOX, bilan et AG/AGO tout en maintenant leur ventilation distincte. Contrôle Supabase en lecture seule : tables et RPC budget versionné présentes, RLS activée, écritures directes authentifiées interdites et RPC réservées à authenticated ; le Lot 5 SQL reste à réconcilier avec la définition distante avant tout nouveau déploiement. En v0.8.12, la réconciliation SQL du budget est documentée : la migration distante 20261210215852 est reconstituée dans supabase/migrations avec l'index partiel exact process_client_budget_services_one_active_per_service ; le Lot 5 historique est conservé dans supabase/reference/budgets en référence non exécutable. Les définitions live des deux RPC sont archivées dans un snapshot de référence et un script SQL de contrôle en lecture seule est fourni. Vérification Supabase du 11/12/2026 : 1 prestation et 1 événement, aucun dossier orphelin, doublon actif, intervalle invalide ou chevauchement historique. Aucune migration ni donnée n'a été modifiée. En v0.8.13, le package @novacab/billing mutualise les calculs commerciaux au centime, les lectures de devis/factures, les encaissements et la confirmation de rapprochement via les RPC Supabase existantes. Process et Compta utilisent le dépôt commun pour afficher les devis/factures des fiches clients ; Process l’utilise également pour le cockpit financier et le suivi des encaissements. La table historique fee_invoices reste identifiée comme source legacy à migrer après rapprochement des données ; aucune suppression ni copie automatique n’est faite. Les tests couvrent les calculs, soldes, retards, validations d’encaissement et le filtrage portefeuille/client du dépôt. Les suites finales comptent 66 tests CORE, 767 Process (1 ignoré) et 320 Compta, sans échec. Les builds Vite n’ont pas pu être lancés car les dépendances de build sont absentes de cet environnement.",
+  "active_inventory": {
+    "process_files": 872,
+    "compta_files": 580,
+    "common_paths": 165,
+    "identical_paths": 106,
+    "divergent_paths": 59,
+    "legacy_backup_isolated": "legacy/compta_remove_hamb"
+  },
+  "monorepo_version": "0.8.13",
+  "extracted_core_packages": [
+    "@novacab/auth",
+    "@novacab/billing",
+    "@novacab/budgets",
+    "@novacab/clients",
+    "@novacab/database",
+    "@novacab/notifications",
+    "@novacab/permissions",
+    "@novacab/tasks",
+    "@novacab/workflows"
+  ],
+  "last_source_audit": "2026-12-11"
+}

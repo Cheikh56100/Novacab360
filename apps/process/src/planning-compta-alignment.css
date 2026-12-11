@@ -1,0 +1,142 @@
+/* Alignement visuel strict du Planning Process sur le module Novacab Compta. */
+.planning-stats{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px 14px;gap:14px;margin-bottom:20px;box-shadow:var(--shadow)}
+.planning-stats .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:18px 19px;min-height:122px;box-shadow:var(--shadow)}
+.planning-stats .stat-label{font-size:11px;font-weight:600;color:var(--text-2)}
+.planning-stats .stat-value{font-size:27px;letter-spacing:-.8px;color:var(--text)}
+.planning-stats .stat-delta{font-size:10px;margin-top:5px}
+.planning-stats .stat-icon.blue{background:#e9f0fb;color:#5b80bb}
+.planning-stats .stat-icon.rose{background:#fbeded;color:#c87878}
+.planning-stats .stat-icon.violet{background:#eeedfa;color:#756bb4}
+.planning-stats .stat-icon.green{background:#e8f5ef;color:#4a9b7d}
+.planning-board{border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);background:var(--surface)}
+.planning-toolbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 16px;gap:13px}
+.planning-view-switch{background:var(--surface-soft);border:1px solid var(--border);border-radius:9px;padding:4px;gap:4px}
+.planning-view-switch button{border-radius:6px;padding:8px 10px;font-size:10px;font-weight:650;color:var(--muted)}
+.planning-view-switch button.on{background:var(--surface);color:var(--accent-text);box-shadow:var(--shadow)}
+.planning-filters{gap:8px}
+.planning-filters .search-box{border:1px solid var(--border);border-radius:8px;background:var(--surface-soft)}
+.planning-filters select{border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:10px}
+.planning-form{border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);background:var(--surface)}
+.planning-form-grid input,.planning-form-grid select,.planning-form-grid textarea{border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);color:var(--text)}
+.planning-task-row{border-bottom-color:var(--border-soft)}
+.planning-status{border-radius:999px}
+.planning-empty-state{background:var(--surface);border-radius:0 0 14px 14px}
+.planning-security-note{color:var(--muted)}
+:root[data-theme="dark"] .planning-stats .stat-icon.blue{background:#263d5b;color:#b8d2f5}
+:root[data-theme="dark"] .planning-stats .stat-icon.rose{background:#492f35;color:#f0b9b9}
+:root[data-theme="dark"] .planning-stats .stat-icon.violet{background:#352f54;color:#c9c0f4}
+:root[data-theme="dark"] .planning-stats .stat-icon.green{background:#173b35;color:#a9e7c8}
+@media(max-width:720px){.planning-stats{padding:9px;gap:9px}.planning-stats .stat-card{padding:13px;min-height:105px}}
+
+/* Reprise fidèle du cadre Planning & Échéances de Novacab Compta (0.6.255). */
+.planning-page{width:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:16px;color:var(--text,#263447)}
+.planning-page>.planning-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;margin:0;background:linear-gradient(115deg,#fff 0%,#f7f9fc 100%);border:1px solid #dfe6ef;border-radius:16px;box-shadow:0 5px 18px rgba(24,42,70,.045)}
+.planning-page>.planning-hero .eyebrow{color:#7586a7;letter-spacing:1.7px;margin-bottom:9px}
+.planning-page>.planning-hero h1{font:750 26px Manrope,sans-serif;letter-spacing:-1.1px;color:#172b45;margin:0}
+.planning-page>.planning-hero p{font-size:11px;line-height:1.6;color:#71819a;margin:7px 0 0}
+.planning-page>.planning-hero .primary-button{background:#071d43;border-radius:8px;padding:10px 15px;white-space:nowrap}
+.planning-page>.planning-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:11px;margin:0;background:#fff;border:1px solid #dfe6ef;border-radius:0;box-shadow:none}
+.planning-page>.planning-stats .stat-card{min-width:0;min-height:136px;padding:16px 17px;background:#fff;border:1px solid #dce4ee;border-radius:13px;box-shadow:0 3px 12px rgba(22,42,72,.035)}
+.planning-page>.planning-stats .stat-label{display:block;font-size:10px;font-weight:600;color:#273b56}
+.planning-page>.planning-stats .stat-value{display:block;font:700 24px Manrope,sans-serif;color:#152b48;margin-top:3px}
+.planning-page>.planning-stats .stat-delta{font-size:9px;color:#8b9ab0;margin-top:4px}
+.planning-page>.planning-board{margin:0;overflow:hidden;background:#fff;border:1px solid #dce4ee;border-radius:15px;box-shadow:0 5px 18px rgba(24,42,70,.045)}
+.planning-page>.planning-board .planning-toolbar{min-height:78px;padding:12px 14px;background:#fff;border-bottom:1px solid #e6ebf2}
+.planning-page>.planning-board .planning-view-switch{background:#f5f7fa;border-color:#dce4ee}
+.planning-page>.planning-board .planning-filters .search-box{background:#fff;border:1px solid #dce4ee;border-radius:9px;padding:0 10px}
+.planning-page>.planning-board .planning-filters select{background:#f8fafc;border:1px solid #dce4ee;border-radius:8px;color:#243951}
+.planning-page>.planning-board .planning-task-list{min-height:180px;padding:0 16px;background:#fff}
+.planning-page>.planning-board .planning-empty-state{min-height:180px;background:#fff;gap:8px}
+.planning-page>.planning-board .planning-empty-state .empty-icon{background:#f5f8fc;color:#7890b1}
+.planning-page>.planning-board .planning-empty-state>strong{font-size:12px;color:#263b57}
+.planning-page>.planning-board .planning-empty-state>span{font-size:9px;color:#8291a8}
+.planning-page>.planning-board .planning-board-footer{min-height:43px;padding:10px 14px;background:#fff;border-top:1px solid #e6ebf2;color:#8291a8}
+.planning-page>.planning-security-note{margin:0;padding:0 1px;color:#8291a8;font-size:9px;line-height:1.6}
+.planning-page .inline-error,.planning-page .success-message{margin:0}
+:root[data-theme="dark"] .planning-page>.planning-hero{background:linear-gradient(115deg,#172b43,#1d344e);border-color:#344b65}
+:root[data-theme="dark"] .planning-page>.planning-hero h1{color:#f1f5fa}
+:root[data-theme="dark"] .planning-page>.planning-hero p,:root[data-theme="dark"] .planning-page>.planning-hero .eyebrow{color:#a9bad0}
+:root[data-theme="dark"] .planning-page>.planning-stats,:root[data-theme="dark"] .planning-page>.planning-stats .stat-card,:root[data-theme="dark"] .planning-page>.planning-board,:root[data-theme="dark"] .planning-page>.planning-board .planning-toolbar,:root[data-theme="dark"] .planning-page>.planning-board .planning-task-list,:root[data-theme="dark"] .planning-page>.planning-board .planning-empty-state,:root[data-theme="dark"] .planning-page>.planning-board .planning-board-footer{background:#172b43;border-color:#344b65}
+:root[data-theme="dark"] .planning-page>.planning-stats .stat-label,:root[data-theme="dark"] .planning-page>.planning-stats .stat-value,:root[data-theme="dark"] .planning-page>.planning-board .planning-empty-state>strong{color:#e5edf7}
+:root[data-theme="dark"] .planning-page>.planning-board .planning-filters select{background:#203750;border-color:#3b536d;color:#e5edf7}
+@media(max-width:760px){.planning-page{gap:12px}.planning-page>.planning-hero{align-items:flex-start;flex-direction:column;padding:17px}.planning-page>.planning-hero .primary-button{align-self:stretch}.planning-page>.planning-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:8px}.planning-page>.planning-stats .stat-card{min-height:112px;padding:12px}.planning-page>.planning-board .planning-toolbar{min-height:0}}
+
+.planning-legacy-accessible{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* 0.6.256 — correctif de lisibilité : les variables génériques --surface/--border
+   ne sont pas définies dans Process. Toutes les surfaces du planning reçoivent
+   donc des couleurs explicites, indépendantes du thème global. */
+.planning-page>.planning-form{
+  display:grid!important;gap:18px!important;margin:0!important;padding:22px 24px!important;
+  background:#fff!important;border:1px solid #dce4ee!important;border-radius:15px!important;
+  box-shadow:0 5px 18px rgba(24,42,70,.055)!important;color:#243951!important;
+}
+.planning-page>.planning-form .panel-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;margin:0 0 2px!important;padding:0 0 14px!important;border-bottom:1px solid #e7edf4!important}
+.planning-page>.planning-form .panel-heading h3{font:750 16px Manrope,sans-serif!important;color:#172b45!important;margin:0!important}
+.planning-page>.planning-form .panel-heading p{font-size:11px!important;line-height:1.55!important;color:#78879d!important;margin:5px 0 0!important}
+.planning-page .planning-form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px 18px!important}
+.planning-page .planning-form-grid label{display:grid!important;align-content:start!important;gap:7px!important;min-width:0!important;color:#344761!important;font-size:11px!important;font-weight:650!important}
+.planning-page .planning-form-grid input,
+.planning-page .planning-form-grid select,
+.planning-page .planning-form-grid textarea{
+  display:block!important;width:100%!important;min-width:0!important;min-height:40px!important;
+  padding:9px 11px!important;border:1px solid #d6e0ec!important;border-radius:8px!important;
+  background:#fbfcfe!important;color:#243951!important;font:500 11px 'DM Sans',sans-serif!important;
+  box-shadow:inset 0 1px 2px rgba(20,40,70,.025)!important;outline:none!important;
+}
+.planning-page .planning-form-grid textarea{min-height:86px!important;resize:vertical!important;line-height:1.5!important}
+.planning-page .planning-form-grid input::placeholder,
+.planning-page .planning-form-grid textarea::placeholder{color:#9aa8ba!important;opacity:1!important}
+.planning-page .planning-form-grid input:focus,
+.planning-page .planning-form-grid select:focus,
+.planning-page .planning-form-grid textarea:focus{border-color:#6e91c5!important;box-shadow:0 0 0 3px rgba(82,126,190,.14)!important}
+.planning-page .planning-form .edit-action-buttons{display:flex!important;justify-content:flex-end!important;gap:9px!important;padding-top:14px!important;border-top:1px solid #e7edf4!important}
+.planning-page>.planning-board .planning-calendar{display:block!important;padding:18px 18px 20px!important;background:#fff!important}
+.planning-page>.planning-board .calendar-month-head{display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;margin:0 0 15px!important}
+.planning-page>.planning-board .calendar-month-head>strong{min-width:155px!important;text-align:center!important;color:#263b57!important;font:700 13px Manrope,sans-serif!important;text-transform:capitalize!important}
+.planning-page>.planning-board .calendar-month-head .secondary-button{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;padding:0!important;border:1px solid #dce4ee!important;border-radius:8px!important;background:#fff!important;color:#657994!important}
+.planning-page>.planning-board .calendar-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;overflow:hidden!important;border:1px solid #dce4ee!important;border-radius:10px!important;background:#fff!important}
+.planning-page>.planning-board .calendar-weekday{display:flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 5px!important;background:#f5f7fa!important;color:#62748d!important;font-size:10px!important;font-weight:700!important;border:0!important;border-right:1px solid #e3e9f1!important;border-bottom:1px solid #dce4ee!important}
+.planning-page>.planning-board .calendar-weekday:nth-child(7){border-right:0!important}
+.planning-page>.planning-board .calendar-day{display:block!important;min-width:0!important;min-height:112px!important;padding:8px!important;background:#fff!important;border:0!important;border-right:1px solid #e3e9f1!important;border-bottom:1px solid #e3e9f1!important}
+.planning-page>.planning-board .calendar-day:nth-child(7n){border-right:0!important}
+.planning-page>.planning-board .calendar-day:nth-last-child(-n+7){border-bottom:0!important}
+.planning-page>.planning-board .calendar-day.is-today{background:#f0f5fc!important}
+.planning-page>.planning-board .calendar-day-number{display:inline-grid!important;place-items:center!important;width:25px!important;height:25px!important;border-radius:50%!important;color:#405571!important;font-size:10px!important;font-weight:600!important}
+.planning-page>.planning-board .calendar-day.is-today .calendar-day-number{background:#087fce!important;color:#fff!important}
+.planning-page>.planning-board .calendar-day-tasks{display:grid!important;gap:4px!important;margin-top:6px!important}
+.planning-page>.planning-board .calendar-task{display:block!important;width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:5px 6px!important;border:1px solid #dce7f4!important;border-left:3px solid #6489bd!important;border-radius:5px!important;background:#f3f7fc!important;color:#294361!important;text-align:left!important;font-size:9px!important}
+.planning-page>.planning-board .calendar-day-tasks small{color:#75869d!important;font-size:9px!important}
+:root[data-theme="dark"] .planning-page>.planning-form{background:#172b43!important;border-color:#344b65!important;color:#e5edf7!important}
+:root[data-theme="dark"] .planning-page>.planning-form .panel-heading{border-color:#344b65!important}
+:root[data-theme="dark"] .planning-page>.planning-form .panel-heading h3,
+:root[data-theme="dark"] .planning-page .planning-form-grid label{color:#e5edf7!important}
+:root[data-theme="dark"] .planning-page>.planning-form .panel-heading p{color:#a9bad0!important}
+:root[data-theme="dark"] .planning-page .planning-form-grid input,
+:root[data-theme="dark"] .planning-page .planning-form-grid select,
+:root[data-theme="dark"] .planning-page .planning-form-grid textarea{background:#203750!important;border-color:#3b536d!important;color:#e5edf7!important}
+:root[data-theme="dark"] .planning-page .planning-form .edit-action-buttons{border-color:#344b65!important}
+:root[data-theme="dark"] .planning-page>.planning-board .planning-calendar,
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-day{background:#172b43!important}
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-grid{background:#172b43!important;border-color:#344b65!important}
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-weekday{background:#203750!important;color:#c3d0df!important;border-color:#344b65!important}
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-day{border-color:#344b65!important}
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-day-number,
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-month-head>strong{color:#e5edf7!important}
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-day.is-today{background:#203750!important}
+:root[data-theme="dark"] .planning-page>.planning-board .calendar-task{background:#203750!important;border-color:#3b536d!important;color:#e5edf7!important}
+@media(max-width:720px){
+ .planning-page .planning-form-grid{grid-template-columns:1fr!important}
+ .planning-page .planning-form-grid .planning-span-2{grid-column:auto!important}
+ .planning-page>.planning-board .calendar-day{min-height:82px!important;padding:5px!important}
+ .planning-page>.planning-board .calendar-weekday{min-height:32px!important;font-size:9px!important}
+}
+
+/* 0.6.329 — KPI planning interactifs, état sélectionné et accessibilité clavier. */
+.planning-page>.planning-stats .planning-stat-button{appearance:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.planning-page>.planning-stats .planning-stat-button:hover{border-color:#8ba9d0;box-shadow:0 5px 16px rgba(32,72,125,.10);transform:translateY(-1px)}
+.planning-page>.planning-stats .planning-stat-button:focus-visible{outline:3px solid #6d9bd0;outline-offset:2px}
+.planning-page>.planning-stats .planning-stat-button.is-selected{border-color:#6689bc;box-shadow:inset 0 0 0 1px #6689bc,0 3px 12px rgba(32,72,125,.08);background:#f5f8fd}
+.planning-page .planning-stat-hint{margin-top:auto;padding-top:7px;color:#6b88b2;font-size:9px;font-weight:650}
+:root[data-theme="dark"] .planning-page>.planning-stats .planning-stat-button.is-selected{background:#203750}
+:root[data-theme="dark"] .planning-page .planning-stat-hint{color:#a9bad0}

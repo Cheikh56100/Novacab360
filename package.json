@@ -1,0 +1,27 @@
+{
+  "name": "novacab-360",
+  "private": true,
+  "version": "0.8.23",
+  "type": "module",
+  "scripts": {
+    "dev:process": "npm --prefix apps/process run dev",
+    "dev:compta": "npm --prefix apps/compta run dev",
+    "build:process": "npm --prefix apps/process run build",
+    "build:compta": "npm --prefix apps/compta run build",
+    "test:process": "npm --prefix apps/process test",
+    "test:compta": "npm --prefix apps/compta test",
+    "audit:shared": "node scripts/audit-shared-files.mjs",
+    "test:core": "node --test packages/auth/tests/*.test.js packages/permissions/tests/*.test.js packages/database/tests/*.test.js packages/tasks/tests/*.test.js packages/clients/tests/*.test.js packages/budgets/tests/*.test.js packages/billing/tests/*.test.js packages/notifications/tests/*.test.js packages/workflows/tests/*.test.js packages/tax-notices/tests/*.test.js packages/annual-filings/tests/*.test.js",
+    "test:all": "npm run test:core && npm run test:process && npm run test:compta && npm run test:portal",
+    "dev:portal": "npm --prefix apps/portal run dev",
+    "build:portal": "npm --prefix apps/portal run build",
+    "build:unified": "node scripts/build-unified.mjs",
+    "test:portal": "node --test apps/portal/tests/*.test.js"
+  },
+  "workspaces": [
+    "apps/process",
+    "apps/compta",
+    "packages/*",
+    "apps/portal"
+  ]
+}

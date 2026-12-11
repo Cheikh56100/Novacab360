@@ -1,0 +1,46 @@
+﻿fichier;domaine;destination_cible;traitement;comparaison
+src/NotificationsPopover.jsx;Notifications / tâches;packages/notifications + packages/tasks;Définir un modèle d’événement commun;identique
+src/assignments/access.js;Identité / accès / droits;packages/auth + packages/permissions;"CORE candidat; vérifier RLS et comportement";identique
+src/bilans/SuiviBilansPage.jsx;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;divergent
+src/bilans/bilanExports.js;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;divergent
+src/bilans/bilans.css;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;identique
+src/bilans/bilansApi.js;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;divergent
+src/bilans/clientAssignments.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/bilans/exerciseScope.js;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;identique
+src/bilans/planningMetrics.js;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;identique
+src/bilans/xlsxImport.js;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;identique
+src/clientStatus.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/ClientCreationPage.jsx;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";divergent
+src/clients/ClientHealthProfileSection.jsx;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/ClientProfilePage.jsx;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";divergent
+src/clients/ClientTeamAssignmentsPanel.jsx;Identité / accès / droits;packages/auth + packages/permissions;"CORE candidat; vérifier RLS et comportement";identique
+src/clients/client-creation.css;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";divergent
+src/clients/client-profile.css;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";divergent
+src/clients/clientBillingRules.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/clientBudgetCalculations.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/clientCreationApi.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";divergent
+src/clients/clientHealthScore.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/clientKnowledgeDocuments.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/clientPortfolioExport.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/clientProfile.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";divergent
+src/clients/clientRiskInsights.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/nafActivity.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/clients/nafActivity.test.js;Clients / dossiers;packages/clients;"CORE candidat; conserver les règles propres aux modules";identique
+src/documentary/DocumentaryChecklistPage.jsx;Documents / lettres de mission;packages/documents;"Mutualiser stockage/contrats; garder workflows spécifiques";identique
+src/documentary/documentary.css;Documents / lettres de mission;packages/documents;"Mutualiser stockage/contrats; garder workflows spécifiques";identique
+src/dossierAccess.js;Identité / accès / droits;packages/auth + packages/permissions;"CORE candidat; vérifier RLS et comportement";identique
+src/notifications.css;Notifications / tâches;packages/notifications + packages/tasks;Définir un modèle d’événement commun;identique
+src/sharedTasksMapping.js;Notifications / tâches;packages/notifications + packages/tasks;Définir un modèle d’événement commun;identique
+src/sharedTasksRepository.js;Notifications / tâches;packages/notifications + packages/tasks;Définir un modèle d’événement commun;divergent
+src/strategic/BudgetDataPanel.jsx;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;identique
+src/strategic/BudgetServicesManager.jsx;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;identique
+src/strategic/budgetExports.js;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;identique
+src/strategic/budgetServiceAggregation.js;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;identique
+src/strategic/budgetServicesApi.js;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;identique
+src/strategic/budgetStatistics.js;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;identique
+src/strategic/budgetStatistics.test.js;Budgets / honoraires;service partagé à définir;Comparer calculs, périodes, historiques et règles;divergent
+src/strategic/budgetVatCalculations.js;Bilans / production;apps/compta + services partagés ciblés;Ne pas déplacer sans tests métier;identique
+src/supabase.js;Identité / accès / droits;packages/auth + packages/permissions;"CORE candidat; vérifier RLS et comportement";identique
+src/transitions/TransitionPage.jsx;Transitions / affectations;packages/workflows;Mutualiser les règles et payloads, conserver les écrans applicatifs;divergent
+src/transitions/delegationsApi.js;Transitions / affectations;packages/workflows;Mutualiser le client RPC par injection Supabase;identique
+src/closure/FinMissionPage.jsx;Fin de mission;packages/workflows + adaptateurs applicatifs;Mutualiser le vocabulaire et les RPC, conserver les interfaces et le format de date propre à chaque application;divergent

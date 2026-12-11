@@ -1,0 +1,17 @@
+{
+  "name": "@novacab/notifications",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./NotificationsPopover": "./src/NotificationsPopover.jsx",
+    "./PopsCenter": "./src/PopsCenter.jsx",
+    "./notifications.css": "./src/notifications.css",
+    "./pops.css": "./src/pops.css"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1",
+    "lucide-react": "^0.468.0"
+  }
+}

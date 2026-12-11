@@ -1,0 +1,16 @@
+NOVACAB PROCESS — VERSION 0.6.52
+
+Cette version ajoute la prise en compte des statuts des dossiers Novacab dans le moteur générique de procédures et les rapports de couverture.
+
+IMPORTANT : avant d'utiliser ces fonctions, appliquer la migration :
+supabase/migrations/20261220_pilotage_active_client_coverage.sql
+
+La migration ne modifie pas les tables partagées clients/team/portefeuilles. Elle ajoute un trigger sur clients qui suspend ou restaure les procédures Novacab Process selon le statut du dossier.
+
+Les rapports de couverture affichent le total du cabinet et le détail par collaborateur. Le dénominateur est le nombre de dossiers actifs Novacab. EBICS est compté une fois par dossier même si plusieurs banques sont enregistrées. Une banque EBICS doit être validée et active pour compter. Les autres procédures génériques comptent lorsqu'elles sont terminées.
+
+Les dossiers inactifs et en transfert sont exclus des dénominateurs. Les procédures génériques en cours sont suspendues automatiquement et restaurées au retour à l'état actif.
+
+Les modules autonomes (LCB-FT, lettres de mission, etc.) ne sont pas encore intégrés aux ratios de couverture : ils nécessitent une intégration dédiée à leurs tables métier.
+
+Contrôles : 219 tests réussis ; syntaxe JSX contrôlée ; build Vite non validé (binaire vite absent). Migration non exécutée.

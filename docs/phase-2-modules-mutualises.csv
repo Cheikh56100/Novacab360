@@ -1,0 +1,12 @@
+﻿Fichier;Package canonique;SHA-256;Comparaison Process;Comparaison Compta;Décision
+nafActivity.js;@novacab/clients;a201ae77fd557ef178532fb1bb4e15c77bed4cdd332691a22ec053120b0955e9;False;False;"Mutualisé; façades conservées"
+clientBillingRules.js;@novacab/clients;a7e679d329b0e7d8b02e0367d902ee72dc92d0b3b5a0c5779aa3c005d5711225;False;False;"Mutualisé; façades conservées"
+clientBudgetCalculations.js;@novacab/clients;70271c7db239c5b7740718dde5db4a50bee5a37e79890baeda23a4e541008cae;False;False;"Mutualisé; façades conservées"
+clientHealthScore.js;@novacab/clients;17271d416e64cc5367232d9718228528403c893862e639bdee7b87a0ed59e327;False;False;"Mutualisé; façades conservées"
+clientRiskInsights.js;@novacab/clients;fecb82dc6092a32a7540834b707be9adbd4929b24d6d015cd068d7e83b1fe722;False;False;"Mutualisé; façades conservées"
+clientPortfolioExport.js;@novacab/clients;f9fd6c56de4dde56a66ea812ebedb6d0cab73dd3af1c41a52a1adaf54bbe25f4;False;False;"Mutualisé; façades conservées"
+clientKnowledgeDocuments.js;@novacab/clients;893f4a2f6356f63f0322ebe51390117d62fab8a750095fb0b9ed347a9ced9289;False;False;"Mutualisé; façades conservées"
+NotificationsPopover.jsx;@novacab/notifications;591f0236efb20d54a3e2dd2e45b76ae839f53551285c40cb8e40daf3b5947118;source process;source process;"Composant/style partagé; façades conservées"
+PopsCenter.jsx;@novacab/notifications;f952e066fb82117ae92727ad6e302ba77405d46a76ea4504d5fb614500c3f32a;source process;source process;"Composant/style partagé; façades conservées"
+notifications.css;@novacab/notifications;0bac07b9b80deba071be9cedcbe4cf31c5e6e310df0bf7a239c991180d5aa7f8;source process;source process;"Composant/style partagé; façades conservées"
+pops.css;@novacab/notifications;3e6c1a18372faca3077c484f4489c56b4d7993e4e134a705c54c527b70e83d3c;source process;source process;"Composant/style partagé; façades conservées"

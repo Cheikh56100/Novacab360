@@ -1,0 +1,13 @@
+{
+  "name": "@novacab/budgets",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./annualBillingDisplay": "./src/annualBillingDisplay.js",
+    "./budgetServiceAggregation": "./src/budgetServiceAggregation.js",
+    "./budgetVatCalculations": "./src/budgetVatCalculations.js",
+    "./budgetServicesRepository": "./src/budgetServicesRepository.js"
+  }
+}

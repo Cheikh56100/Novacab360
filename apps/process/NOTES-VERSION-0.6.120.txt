@@ -1,0 +1,13 @@
+NOVACAB PROCESS — VERSION 0.6.120
+Correctif de synchronisation EBICS Novacab → Novacab Process
+
+- Le bouton « Actualiser » de l’espace Administration relit d’abord le référentiel Novacab.
+- Les banques présentes dans administration.tools.ebicsBanks sont rapprochées des suivis EBICS Process.
+- Les nouvelles banques sont créées ; les banques existantes sont mises à jour, y compris en cas de changement de nom lorsque l’identifiant source est disponible.
+- Les informations bancaires, comptes, procédures, dates et statuts issus de Novacab sont actualisés.
+- Les étapes, commentaires et responsables gérés dans Process ne sont pas écrasés pour les suivis existants.
+- Une banque absente de la source n’est pas supprimée automatiquement afin de préserver l’historique.
+- Aucune nouvelle migration SQL n’est requise : la synchronisation réutilise la fonction d’import EBICS déjà installée.
+
+Tests : 380 réussis, 1 ignoré, 0 échec.
+La compilation Vite reste à exécuter dans un environnement avec les dépendances npm installées.

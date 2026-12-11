@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Suivi AGO",
+  "short_name": "Suivi AGO",
+  "version": "0.4.8",
+  "description": "Contrôle des comptes annuels sur Infogreffe uniquement : SIREN, sélection de la société, Comptes annuels, Déposé / Non déposé sur 5 exercices.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.infogreffe.fr/*",
+    "https://infogreffe.fr/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Suivi AGO",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.infogreffe.fr/*",
+        "https://infogreffe.fr/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

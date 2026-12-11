@@ -1,0 +1,36 @@
+/* Novacab Compta — DOSSIERS À SUIVRE (complète missions.css, mêmes variables de thème) */
+.fw-panel{margin-top:16px}
+.fw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:1100px){.fw-grid{grid-template-columns:1fr}}
+.fw-card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.fw-card header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fw-card header h4{margin:0;font-size:13px;flex:1}
+.fw-kv{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fw-kv li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.fw-kv li>span{font-size:12px;color:var(--muted);font-weight:600}
+.fw-kv li>small{grid-column:1/-1;font-size:11px;color:var(--muted)}
+.fw-kv select{font-size:12px;max-width:170px}
+.fw-notes{grid-template-columns:1fr!important}
+.fw-notes textarea{width:100%;font-size:12px;resize:vertical}
+.fw-block{margin-top:20px}
+.fw-block h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px}
+.fw-list{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
+.fw-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--surface);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.fw-flag{display:block}
+.fw-flag.fw-closed{opacity:.7}
+.fw-flag-top{display:flex;justify-content:space-between;gap:12px;cursor:pointer;align-items:flex-start}
+.fw-flag-top small{display:block}
+.fw-flag-side{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted)}
+.fw-flag-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}
+.fw-flag-body h5{margin:12px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.fw-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fw-step{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center}
+.fw-step select{font-size:12px}
+.fw-step.st-fait .fw-step-label{text-decoration:line-through;color:var(--muted)}
+.fw-step.st-abandonne .fw-step-label{color:var(--muted);font-style:italic}
+.fw-addstep,.fw-addinvoice{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}
+.fw-addstep input[type=text],.fw-addstep input:not([type]){flex:1;min-width:200px}
+.fw-addinvoice label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted)}
+.fw-actions{margin-top:12px;flex-wrap:wrap}
+.fw-check{display:flex;align-items:center;gap:8px;font-size:13px}
+.fw-check input{width:auto}

@@ -1,0 +1,33 @@
+{
+  "name": "novacab-compta",
+  "private": true,
+  "version": "0.6.157",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@novacab/auth": "*",
+    "@novacab/database": "*",
+    "@novacab/permissions": "*",
+    "@novacab/tasks": "*",
+    "@supabase/supabase-js": "^2.112.3",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@novacab/clients": "*",
+    "@novacab/notifications": "*",
+    "@novacab/workflows": "*",
+    "@novacab/budgets": "*",
+    "@novacab/billing": "*",
+    "@novacab/annual-filings": "*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "esbuild": "^0.25.0",
+    "vite": "^6.4.5"
+  }
+}

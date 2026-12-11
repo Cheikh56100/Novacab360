@@ -1,0 +1,1777 @@
+{
+  "source": "acces-et-codes-cabinet-2026-11-24.xlsx",
+  "passwords_imported": false,
+  "security_question_answers_imported": false,
+  "clients": [
+    {
+      "siren": "825238132",
+      "client_name": "4MATH",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "QONTO",
+          "username": "",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "812763340",
+      "client_name": "A&D RESTOS",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "BOUCHIKH AHMED",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email: bbmuret@gmail.com"
+        }
+      ]
+    },
+    {
+      "siren": "439166653",
+      "client_name": "ACMD ASSOC CULTURELLE DES MAGHREBIENS DUGNY",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "QONTO",
+          "username": "",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "931778112",
+      "client_name": "AE BAT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "elbaz.aebat@gmail.com",
+          "url": "https://www.cibtp-idf.fr",
+          "notes": "https://www.cibtp-idf.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "488698960",
+      "client_name": "ALLO SOS MOTO",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "ABRUNHOSA PAULO",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "326627247",
+      "client_name": "APEL",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "apel93@wanadoo.fr",
+          "url": "",
+          "notes": "N° adhérent: 32662724700033"
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — APST",
+          "username": "apel93@wanadoo.fr",
+          "url": "",
+          "notes": "N° adhérent: apel93@wanadoo.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — CONSTRUCTYS IDF",
+          "username": "identifiant 119810",
+          "url": "",
+          "notes": "N° adhérent: identifiant 119810 | Email récup: apel93@wanadoo.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "nabil.baloul1",
+          "url": "",
+          "notes": "Email: apel93@wanadoo.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "845319680",
+      "client_name": "ATELIER GOURMAND",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "MAAZOUZI KAMAL",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "993062835",
+      "client_name": "AU COIN DU PAIN",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "CREDIT MUTUEL DE BRETAGNE",
+          "username": "",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "804359362",
+      "client_name": "BANGLA.COM",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "azim.uddin",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "UDDIN AZIM",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — HUMANIS",
+          "username": "704835605",
+          "url": "",
+          "notes": "Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "830473351",
+      "client_name": "BENGAL COIFFURE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "sailesh.shil",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "851770354",
+      "client_name": "BHUVI BEAUTE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "chaitaliben.patel",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "PATEL CHAITALIBEN",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "930591714",
+      "client_name": "BOUCHERIE SERAS",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DIABIRA LASANA",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "891458457",
+      "client_name": "CENTRAL'AUTO",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "YOUNSI RACHID",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "819855727",
+      "client_name": "CHARLOTTE FRANCISCO",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "BRED Banque populaire",
+          "username": "shirlfrancois",
+          "url": "https://www.bred.fr/authentification/c55ce8c000344ae68d07c0380e63a06e",
+          "notes": "https://www.bred.fr/authentification/c55ce8c000344ae68d07c0380e63a06e"
+        },
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "FRANCOIS TOUSSAINT SHIRLEY",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "789814399",
+      "client_name": "CHATSN TRANSPORT",
+      "entries": [
+        {
+          "category": "comptabilite",
+          "platform": "AS24",
+          "username": "717895",
+          "url": "https://extranet.as24.com/extranet/fr/home",
+          "notes": "https://extranet.as24.com/extranet/fr/home email : chatsn.transport@gmail.com"
+        },
+        {
+          "category": "comptabilite",
+          "platform": "SY by CEGEDIM",
+          "username": "chatsn.transport@gmail.com",
+          "url": "",
+          "notes": "Factures Ventes"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "AMIRI CHERIF",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "981110026",
+      "client_name": "DAKAROIS KITCHEN",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "LCL",
+          "username": "2971665189",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "YEASMEN MOSSAMMAT TAMANNA",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "849091400",
+      "client_name": "DAVIDSEN",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "NAI AMRUTBHAI",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "809583669",
+      "client_name": "DIALLO KAMION",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "Net entreprise",
+          "username": "80958366900043",
+          "url": "",
+          "notes": "Nom : DIALLO Prénom : KAMION"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DIALLO Kamion",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "fiscal",
+          "platform": "https://cfspart-idp.impots.gouv.fr/oauth2/authorize?authType=sso&response_type=code&nonce=NTU1Hnnh74PuFKp89dZ7FQ&redirect_uri=https%3A%2F%2Fcfspart.impots.gouv.fr%2F%3Fopenidconnectcallback%3D1&prompt=login&client_id=52ed02940b0f1c57512f2d6fd064dddffccdea03&state=ac4e72a5d36aa43e969abd7e7b9a74da6529aeab6b87336e34f20811f65198ef&scope=openid+profile+authChoice+otpEscape",
+          "username": "2092520018057",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "autres",
+          "platform": "AGA ANGIIL",
+          "username": "15592",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "fiscal",
+          "platform": "https://cfspart-idp.impots.gouv.fr/oauth2/authorize?authType=sso&response_type=code&nonce=NTU1Hnnh74PuFKp89dZ7FQ&redirect_uri=https%3A%2F%2Fcfspart.impots.gouv.fr%2F%3Fopenidconnectcallback%3D1&prompt=login&client_id=52ed02940b0f1c57512f2d6fd064dddffccdea03&state=ac4e72a5d36aa43e969abd7e7b9a74da6529aeab6b87336e34f20811f65198ef&scope=openid+profile+authChoice+otpEscape",
+          "username": "2092520018057",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "autres",
+          "platform": "AGA ANGIIL",
+          "username": "15592",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "890451271",
+      "client_name": "DIAMOND SUSHI",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "COTIZEN.FR — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: EMAIL CLIENT"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DA CUNHA ANTHONY",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — AKTOO",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: diamondsushi95@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — HUMANIS",
+          "username": "300504619",
+          "url": "",
+          "notes": "N° adhérent: 300504378"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "anthony.dacunha1",
+          "url": "",
+          "notes": "Email: 8YRF283MC8"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "850096587",
+      "client_name": "ECO NOISY TRANSPORT",
+      "entries": [
+        {
+          "category": "comptabilite",
+          "platform": "SY by Cegedim",
+          "username": "econoisy.transport@gmail.com",
+          "url": "",
+          "notes": "Factures Ventes email : econoisy.transport@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DERBAL MAAMAR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "898044110",
+      "client_name": "FAIM DE SEMAINE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "OURIMCHI HICHAM",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — AKTOO",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: faimdesemaine0@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "Hicham.ourimchi",
+          "url": "https://sylae.asp-public.fr",
+          "notes": "https://sylae.asp-public.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "538695313",
+      "client_name": "FBA BAT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "AKETA RICK",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN | Email récup: laurie.soares@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "893192138",
+      "client_name": "FOURNIL JEAN XXIII",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "CREDIT AGRICOLE",
+          "username": "96416686383",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "banque",
+          "platform": "Banque postale",
+          "username": "2554907713",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — SMIA",
+          "username": "arame.mbengue@axe-experts.com",
+          "url": "",
+          "notes": "N° adhérent: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "ZARROUG FATHI",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "803649110",
+      "client_name": "GALLERY BOUNAN CH",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "BOUNAN CHARLY",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "791864317",
+      "client_name": "GROUPE PNS",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DIAKITE HABI",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — AKTOO",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: groupepns@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "933355679",
+      "client_name": "GTM",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "GUEDIRI",
+          "url": "",
+          "notes": "N° adhérent: 93335567900012 | Email récup: Gtm93@tun"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: GUEDIRI | Email récup: Gtm93@tun@?"
+        }
+      ]
+    },
+    {
+      "siren": "931787204",
+      "client_name": "I PRO BATIMENT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN | Email récup: iprobatiment24@gmail.com"
+        }
+      ]
+    },
+    {
+      "siren": "941381568",
+      "client_name": "INIT SERVICES",
+      "entries": [
+        {
+          "category": "comptabilite",
+          "platform": "Acces drive",
+          "username": "",
+          "url": "https://drive.google.com/drive/folders/1oBvPZT-pQwLzEZ8J-dMrFQMLXjaOuqa_",
+          "notes": "https://drive.google.com/drive/folders/1oBvPZT-pQwLzEZ8J-dMrFQMLXjaOuqa_"
+        },
+        {
+          "category": "autres",
+          "platform": "IMPOTS.GOUV",
+          "username": "initservices.business@gmail.com",
+          "url": "https://cfspro-idp.impots.gouv.fr/oauth2/authorize?scope=openid+profile+email+info&nonce=JQKN0FpvgXoyUkkUwMD_QA&state=1789049619_2582&response_type=code&client_id=id_cfspro_prod&redirect_uri=https%3A%2F%2Fcfspro.impots.gouv.fr%2F%3Fopenidconnectcallback%3D1",
+          "notes": "https://cfspro-idp.impots.gouv.fr/oauth2/authorize?scope=openid+profile+email+info&nonce=JQKN0FpvgXoyUkkUwMD_QA&state=1789049619_2582&response_type=code&client_id=id_cfspro_prod&redirect_uri=https%3A%2F%2Fcfspro.impots.gouv.fr%2F%3Fopenidconnectcallback%3D1"
+        }
+      ]
+    },
+    {
+      "siren": "842455537",
+      "client_name": "KAILEY RENOVATION",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "SOCIETE GENERALE",
+          "username": "52723783",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "christophe.amarjitkumar",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "arame.mbengue@xpertiz-sup.com",
+          "url": "https://www.cibtp-idf.fr",
+          "notes": "https://www.cibtp-idf.fr"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "AMARJIT KUMAR CHRISTOPHE",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN | Email récup: kaileyrenovation@gmail.com"
+        }
+      ]
+    },
+    {
+      "siren": "884824566",
+      "client_name": "KD",
+      "entries": [
+        {
+          "category": "comptabilite",
+          "platform": "SAGE",
+          "username": "Sajid_anil@hotmail.fr",
+          "url": "https://id.sage.com/u/login/sage/identifier?context_id=9ruvamjyxvn8r6ax8oairq2vwliyvggt&client_id=mMOffBTNjrvc7E7n977Tq9UTk8oGjHRG",
+          "notes": "https://id.sage.com/u/login/sage/identifier?context_id=9ruvamjyxvn8r6ax8oairq2vwliyvggt&client_id=mMOffBTNjrvc7E7n977Tq9UTk8oGjHRG"
+        },
+        {
+          "category": "banque",
+          "platform": "Qonto",
+          "username": "Sajid_anil@hotmail.fr",
+          "url": "https://app.qonto.com/signin",
+          "notes": "https://app.qonto.com/signin"
+        },
+        {
+          "category": "banque",
+          "platform": "Crédit agricole",
+          "username": "97569455867",
+          "url": "https://www.credit-agricole.fr/ca-briepicardie/professionnel.html",
+          "notes": "https://www.credit-agricole.fr/ca-briepicardie/professionnel.html"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "RAZA SAJID",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "894352939",
+      "client_name": "KHOUJABAT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "khoujabat@gmail.com",
+          "url": "",
+          "notes": "N° adhérent: 2220770-00152"
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — APST",
+          "username": "0034206",
+          "url": "",
+          "notes": "N° adhérent: 0034206"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "KHOUJA BACH LOTFI",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — CONSTRUCTYS IDF",
+          "username": "identifiant : 1604901",
+          "url": "",
+          "notes": "N° adhérent: identifiant : 1604901 | Email récup: khoujabat@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "",
+          "url": "https://sylae.asp-public.fr",
+          "notes": "https://sylae.asp-public.fr"
+        }
+      ]
+    },
+    {
+      "siren": "984628628",
+      "client_name": "L'EPI D'OR",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "La banque postale",
+          "username": "2993488139",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "833393598",
+      "client_name": "LA BONNE EPOQUE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "lotfi.akkari",
+          "url": "",
+          "notes": "Email récup: sadiayounous@hotmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — MALAKOFF HUMANIS",
+          "username": "300407683",
+          "url": "",
+          "notes": "N° adhérent: 300407570 | Email récup: sadiayounus@hotmail.com | Email organisme: Ouizna BELABBAS <ouizna.belabbas@malakoffhumanis.com>"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "934480039",
+      "client_name": "LE JUSTE PRIX",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "Banque populaire",
+          "username": "24218669240",
+          "url": "https://www.icgauth.banquepopulaire.fr/se-connecter/identifier",
+          "notes": "https://www.icgauth.banquepopulaire.fr/se-connecter/identifier Etablissement : Rive de paris"
+        },
+        {
+          "category": "banque",
+          "platform": "Qonto",
+          "username": "Contact@kingdestock.fr",
+          "url": "https://app.qonto.com/signin",
+          "notes": "https://app.qonto.com/signin - Compte clôturé"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "837752062",
+      "client_name": "LE PETIT MARCHE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "benoit.grobocopatel",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — AMET",
+          "username": "EICJFJ",
+          "url": "",
+          "notes": "N° adhérent: EICJFJ | Email récup: falosmalto@hotmail.fr"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "HAICHE FARID",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — AG2R",
+          "username": "3zkxp5",
+          "url": "",
+          "notes": "N° adhérent: 0LX4868P"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "830376653",
+      "client_name": "LEMNISCATE SOFTWARE",
+      "entries": [
+        {
+          "category": "comptabilite",
+          "platform": "Drive",
+          "username": "",
+          "url": "https://drive.google.com/drive/u/1/folders/1yF1qFXuH5d5YSa-XTVyJDg5NZW5GWo6b",
+          "notes": "https://drive.google.com/drive/u/1/folders/1yF1qFXuH5d5YSa-XTVyJDg5NZW5GWo6b"
+        }
+      ]
+    },
+    {
+      "siren": "904900065",
+      "client_name": "LO NAFI",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "nafi.lo",
+          "url": "https://sylae.asp-public.fr",
+          "notes": "https://sylae.asp-public.fr"
+        }
+      ]
+    },
+    {
+      "siren": "843437724",
+      "client_name": "MAC CHICKEN",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "stephane.younus",
+          "url": "",
+          "notes": "Email récup: younus.stephane@gmail.com"
+        }
+      ]
+    },
+    {
+      "siren": "940912835",
+      "client_name": "MB LAUNDRY",
+      "entries": [
+        {
+          "category": "comptabilite",
+          "platform": "STRIPE",
+          "username": "Mb.laundryfrance@gmail.com",
+          "url": "https://stripe.com/fr",
+          "notes": "https://stripe.com/fr VENTES"
+        },
+        {
+          "category": "banque",
+          "platform": "CAISSE D'EPARGNE",
+          "username": "757017120",
+          "url": "https://www.icgauth.caisse-epargne.fr/se-connecter/identifier",
+          "notes": "https://www.icgauth.caisse-epargne.fr/se-connecter/identifier"
+        }
+      ]
+    },
+    {
+      "siren": "951966795",
+      "client_name": "MED FOOD",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "SABI ABDELHAMID",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "983592122",
+      "client_name": "MEYO",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "CAMARA YOUSSOUF",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "989941216",
+      "client_name": "MFC DISTRIBUTION",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "Qonto",
+          "username": "pakboy6087@gmail.com",
+          "url": "https://app.qonto.com/signin",
+          "notes": "https://app.qonto.com/signin"
+        }
+      ]
+    },
+    {
+      "siren": "840772172",
+      "client_name": "MIX TRAVAUX IDF",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "contact@mixtravauxidf.com",
+          "url": "https://www.cibtp-idf.fr",
+          "notes": "https://www.cibtp-idf.fr"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN | Email récup: contact@mixtravauxidf.com"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email: contact@mixtravauxidf.com"
+        }
+      ]
+    },
+    {
+      "siren": "893029538",
+      "client_name": "MS TRANS (MTRANS SERVICES",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "512395823",
+      "client_name": "NICK SERVICES",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "INACK INACK EMMANUEL",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "819586017",
+      "client_name": "NIRALI",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "sunilkumar.maisuria",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "MAISURIA GAYTRI",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — HUMANIS",
+          "username": "704465470",
+          "url": "",
+          "notes": "N° adhérent: 2285482 | Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "880336128",
+      "client_name": "NISHA ESTHETIQUE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "929695120",
+      "client_name": "ON EST LA",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "RAZA AFAK",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "893767798",
+      "client_name": "OZONE HYGIENE ENVIRONNEMENT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DIOUWARA MUSTAPHA",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "803981943",
+      "client_name": "PARIS CASH AND CARRY",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "harun.miah",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "RANA SHOEL",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "797918489",
+      "client_name": "PERI ALIMENTATION",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "idir.haiche1",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "HAICHE IDIR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — AG2R",
+          "username": "o5vn7f",
+          "url": "",
+          "notes": "N° adhérent: 0EN2750P"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "928971233",
+      "client_name": "PLACE COLETTE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "TSHITENGA FRANCESCO",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "830830170",
+      "client_name": "POWERFIT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "idir.haiche",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "HAICHE IDIR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — OPCOMMERCE",
+          "username": "847096",
+          "url": "",
+          "notes": "N° adhérent: 847096 | Email récup: FALOSMALTO@hotmail.fr"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — AG2R",
+          "username": "gcdkrg",
+          "url": "",
+          "notes": "N° adhérent: 0LE9976P"
+        }
+      ]
+    },
+    {
+      "siren": "884284324",
+      "client_name": "RAMY 37",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "COTIZEN.FR — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "MAMOUNI MANSOUR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — AKTOO",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: mansour9430@hotmail.fr"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "mansour.mamouni",
+          "url": "",
+          "notes": "Email: mansour9430@hotmail.fr"
+        }
+      ]
+    },
+    {
+      "siren": "921174686",
+      "client_name": "RED LIFE FRANCE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "JOYEN MEHDI",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "103229209",
+      "client_name": "REPAIR MASTER",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "505007765",
+      "client_name": "RMDT/MADOU",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "URSSAF",
+          "username": "50500776500033",
+          "url": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "siren": "822915989",
+      "client_name": "SABP",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "egp.entreprise@gmail.com",
+          "url": "",
+          "notes": "N° adhérent: 2144848 001 81"
+        },
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte (ancien registre)",
+          "username": "50163000ADMIN",
+          "url": "https://www.cibtp-idf.fr",
+          "notes": "https://www.cibtp-idf.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN"
+        }
+      ]
+    },
+    {
+      "siren": "920863982",
+      "client_name": "SAINT AMBROISE SAS",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "COTIZEN.FR — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "TSHITENGA FRANCESCO",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — HUMANIS",
+          "username": "",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "940616766",
+      "client_name": "SAISANTHU SOCIETE DE NETTOYAGE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "SENTHURAN SANTHUJAN",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "920826591",
+      "client_name": "SHAH JALAL 76",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "MALEK ABDUL",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "534331368",
+      "client_name": "SHIV-SAI",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "navnitkumar.patel",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "COTIZEN.FR — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "PATEL NAVNITKUMAR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — AKTOO",
+          "username": "563629.001",
+          "url": "",
+          "notes": "N° adhérent: 563629.001 | Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — HUMANIS",
+          "username": "203061373",
+          "url": "",
+          "notes": "N° adhérent: 203061373 | Email récup: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "navnitkumar.patel1",
+          "url": "https://sylae.asp-public.fr",
+          "notes": "https://sylae.asp-public.fr"
+        }
+      ]
+    },
+    {
+      "siren": "788795631",
+      "client_name": "SPEKCOM",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "KOKILARUBAN SUNDARALINGAM",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "832559884",
+      "client_name": "STARTED FROM THE BOTTOM FACILITY SERVICES",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "david.dasilva20",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DA SILVA DAVID",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "793336025",
+      "client_name": "SUSHI KID",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "Caisse d'epargne",
+          "username": "755730767",
+          "url": "https://www.caisse-epargne.fr/ile-de-france/professionnels/",
+          "notes": "https://www.caisse-epargne.fr/ile-de-france/professionnels/"
+        },
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "axel.moussin",
+          "url": "",
+          "notes": "Email récup: sushistorylisses@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "COTIZEN.FR — Compte principal",
+          "username": "",
+          "url": "https://www.cotizen.fr",
+          "notes": "https://www.cotizen.fr"
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — ASTE",
+          "username": "16584",
+          "url": "",
+          "notes": "N° adhérent: 16584 | Email récup: Y672Kkef"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "MOUSSIN AXEL",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "OPCO — ATKO",
+          "username": "1069955.002",
+          "url": "",
+          "notes": "N° adhérent: 1069955.002 | Email récup: sushistorylisses@gmail.com"
+        },
+        {
+          "category": "social",
+          "platform": "RETRAITE MUTUELLE PREVOYANCE — HUMANIS",
+          "username": "204109316",
+          "url": "",
+          "notes": "N° adhérent: 204109316 | Email récup: laurie.soares@axe-experts.com | Email organisme: aherard@malakoffhumanis.com"
+        },
+        {
+          "category": "social",
+          "platform": "SYLAE — Compte principal",
+          "username": "axel.moussin",
+          "url": "https://sylae.asp-public.fr",
+          "notes": "https://sylae.asp-public.fr"
+        }
+      ]
+    },
+    {
+      "siren": "838588929",
+      "client_name": "SYSTEME AUTOMATIQUE ET SECURITE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "CARTE BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Email récup: STISAS.ENTREPRISE@gmail.com."
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "TISS SAMIR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "994752236",
+      "client_name": "TASTY BON FOOD",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "LCL",
+          "username": "8944176716",
+          "url": "https://monespace.lcl.fr/connexion",
+          "notes": "https://monespace.lcl.fr/connexion"
+        }
+      ]
+    },
+    {
+      "siren": "883337503",
+      "client_name": "TMS CONCEPT",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "mohamed.mahdjoub1",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "CARTE BTP — Compte principal",
+          "username": "tms-883337503",
+          "url": "",
+          "notes": "Email récup: laurie.soares@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "CIBTP — Compte principal",
+          "username": "contact.tmsconcept@gmail.com",
+          "url": "https://www.cibtp-idf.fr",
+          "notes": "https://www.cibtp-idf.fr"
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — APST",
+          "username": "32719",
+          "url": "",
+          "notes": "N° adhérent: 32719"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "MAHDJOUB MOHAMED",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        },
+        {
+          "category": "social",
+          "platform": "PRO BTP — Compte principal",
+          "username": "",
+          "url": "",
+          "notes": "Profil délégation: ADMIN | Email récup: laurie.soares@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "880081633",
+      "client_name": "TRANS ELITE",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "URSSAF — Compte principal",
+          "username": "",
+          "url": "https://www.urssaf.fr",
+          "notes": "https://www.urssaf.fr"
+        }
+      ]
+    },
+    {
+      "siren": "833083546",
+      "client_name": "WANDEE",
+      "entries": [
+        {
+          "category": "banque",
+          "platform": "BANQUE POPULAIRE RIVE DE PARIS",
+          "username": "C1736519",
+          "url": "https://www.banquepopulaire.fr/rivesparis/",
+          "notes": "https://www.banquepopulaire.fr/rivesparis/"
+        },
+        {
+          "category": "social",
+          "platform": "ACTIVITE PARTIELLE — Compte principal",
+          "username": "prapas.didelet",
+          "url": "",
+          "notes": ""
+        },
+        {
+          "category": "social",
+          "platform": "MEDECINE DU TRAVAIL — ACMS",
+          "username": "arame.mbengue@axe-experts.com",
+          "url": "",
+          "notes": "N° adhérent: arame.mbengue@axe-experts.com"
+        },
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "DIDELET PRAPAS",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    },
+    {
+      "siren": "844162396",
+      "client_name": "ZIANIDES",
+      "entries": [
+        {
+          "category": "social",
+          "platform": "NET ENTREPRISE — Compte principal",
+          "username": "ZIANE NADIR",
+          "url": "https://www.net-entreprises.fr",
+          "notes": "https://www.net-entreprises.fr"
+        }
+      ]
+    }
+  ]
+}

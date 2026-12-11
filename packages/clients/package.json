@@ -1,0 +1,24 @@
+{
+  "name": "@novacab/clients",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./nafActivity": "./src/nafActivity.js",
+    "./clientBillingRules": "./src/clientBillingRules.js",
+    "./clientBudgetCalculations": "./src/clientBudgetCalculations.js",
+    "./clientHealthScore": "./src/clientHealthScore.js",
+    "./clientRiskInsights": "./src/clientRiskInsights.js",
+    "./clientPortfolioExport": "./src/clientPortfolioExport.js",
+    "./clientKnowledgeDocuments": "./src/clientKnowledgeDocuments.js",
+    "./clientIdentity": "./src/clientIdentity.js",
+    "./clientProfile": "./src/clientProfile.js",
+    "./clientProspects": "./src/clientProspects.js",
+    "./clientCreationRepository": "./src/clientCreationRepository.js",
+    "./novacabClientMapping": "./src/novacabClientMapping.js",
+    "./clientReference": "./src/clientReference.js",
+    "./clientReferenceRepository": "./src/clientReferenceRepository.js",
+    "./clientStatus": "./src/clientStatus.js"
+  }
+}
