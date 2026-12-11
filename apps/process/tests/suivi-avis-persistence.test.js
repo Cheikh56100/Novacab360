@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const page = await readFile(new URL('../src/tax-notices/SuiviAvisPage.jsx', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../../../supabase/migrations/20261211003500_novacab360_suivi_avis_persistence.sql', import.meta.url), 'utf8');
+const styles = await readFile(new URL('../src/tax-notices/suivi-avis.css', import.meta.url), 'utf8');
 
 test('Suivi Avis restaure le dernier import depuis Supabase et utilise la RPC sécurisée pour importer', () => {
   assert.match(page, /from\('novacab_tax_notice_imports'\)/);
@@ -44,4 +45,16 @@ test('Les alertes temps réel ne publient que les métadonnées des imports, jam
   const realtime = await readFile(new URL('../../../supabase/migrations/20261211010000_novacab_suivi_avis_realtime.sql', import.meta.url), 'utf8');
   assert.match(realtime, /ALTER PUBLICATION supabase_realtime ADD TABLE public\.novacab_tax_notice_imports/);
   assert.doesNotMatch(realtime, /ADD TABLE public\.novacab_tax_notice_records/);
+});
+
+test('phase 1 : navigation limitée à trois onglets et indicateurs du tableau de bord cliquables', () => {
+  assert.match(page, /Vue d'ensemble/);
+  assert.match(page, />Dossiers/);
+  assert.match(page, />Imports/);
+  assert.match(page, /tax-notices-tabs/);
+  assert.match(page, /setActiveTab\('dossiers'\)/);
+  assert.match(page, /setFilter\('urgent'\)/);
+  assert.match(page, /setFilter\('unpaid'\)/);
+  assert.match(page, /setFilter\('unmatched'\)/);
+  assert.match(styles, /--nc-brand-500/);
 });

@@ -96,3 +96,59 @@ export async function fingerprintTaxNoticeExport(rawText) {
   const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawText));
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
 }
+
+
+const noticeIdentity = notice => [
+  notice?.taxe, notice?.annee, notice?.reference, notice?.numeroAvis,
+  notice?.commune, notice?.nic, notice?.role,
+].map(value => text(value).toLowerCase()).join('|');
+
+/** Compare two imported snapshots. Only source-provided fields are compared. */
+export function compareTaxNoticeSnapshots(previousDossiers = [], currentDossiers = []) {
+  const previous = new Map((previousDossiers || []).map(row => [text(row.siren), row]));
+  const current = new Map((currentDossiers || []).map(row => [text(row.siren), row]));
+  const newDossiers = [...current.keys()].filter(siren => !previous.has(siren));
+  const disappearedDossiers = [...previous.keys()].filter(siren => !current.has(siren));
+  const newAvis = [];
+  const modifiedAvis = [];
+  const disappearedAvis = [];
+  const unchangedAvis = [];
+  const dossierSirens = [...new Set([...previous.keys(), ...current.keys()])];
+
+  for (const siren of dossierSirens) {
+    const before = previous.get(siren);
+    const after = current.get(siren);
+    const beforeAvis = Array.isArray(before?.avis) ? before.avis : [];
+    const afterAvis = Array.isArray(after?.avis) ? after.avis : [];
+    const index = new Map();
+    for (const avis of beforeAvis) {
+      const key = noticeIdentity(avis);
+      if (!key.replace(/\|/g, '')) continue;
+      const list = index.get(key) || [];
+      list.push(avis);
+      index.set(key, list);
+    }
+    const consumed = new Set();
+    for (const avis of afterAvis) {
+      const key = noticeIdentity(avis);
+      const candidates = index.get(key) || [];
+      const match = candidates.find(item => !consumed.has(item));
+      if (!match) { newAvis.push({ siren, dossier: after?.nom || siren, avis }); continue; }
+      consumed.add(match);
+      const fields = ['montant', 'montantAPayer', 'etatPaiement', 'libellePaiement', 'montantAnneePrecedente', 'variation', 'anomalies'];
+      const changes = fields.filter(field => JSON.stringify(match?.[field] ?? null) !== JSON.stringify(avis?.[field] ?? null));
+      if (changes.length) modifiedAvis.push({ siren, dossier: after?.nom || siren, before: match, after: avis, fields: changes });
+      else unchangedAvis.push({ siren, avis });
+    }
+    for (const avis of beforeAvis) {
+      if (!consumed.has(avis) && !afterAvis.some(item => item === avis)) {
+        const key = noticeIdentity(avis);
+        const matches = (index.get(key) || []).filter(item => item === avis);
+        if (matches.length && !afterAvis.some(item => noticeIdentity(item) === key)) disappearedAvis.push({ siren, dossier: before?.nom || siren, avis });
+        else if (matches.length && matches.every(item => !consumed.has(item))) disappearedAvis.push({ siren, dossier: before?.nom || siren, avis });
+      }
+    }
+  }
+  return { newDossiers, disappearedDossiers, newAvis, modifiedAvis, disappearedAvis, unchangedAvis,
+    counts: { newDossiers: newDossiers.length, disappearedDossiers: disappearedDossiers.length, newAvis: newAvis.length, modifiedAvis: modifiedAvis.length, disappearedAvis: disappearedAvis.length, unchangedAvis: unchangedAvis.length } };
+}

@@ -2,3 +2,52 @@
 
 .tax-notices-dismiss{margin-left:auto;border:0;background:transparent;color:inherit;cursor:pointer}.tax-notices-footnote{margin:0;color:#64748b;font-size:12px}.tax-notices-actions button:disabled{opacity:.6;cursor:not-allowed}
 .tax-notices-live{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #d6e5fa;border-radius:10px;background:#f2f7ff;color:#244b78;font-size:13px}.tax-notices-live button{margin-left:auto;border:0;background:transparent;color:inherit;cursor:pointer}.tax-notices-toolbar select{max-width:210px}.tax-notices-clickable-row{cursor:pointer}.tax-notices-clickable-row:hover{background:#f7faff}.tax-notices-detail{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:18px}.tax-notices-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.tax-notices-detail-head h2{margin:4px 0;font-size:19px}.tax-notices-detail-head small,.tax-notices-muted{color:#64748b}.tax-notices-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tax-notices-detail-grid>article{min-width:0;border:1px solid #edf0f4;border-radius:9px;padding:12px}.tax-notices-detail-grid h3{margin:0 0 10px;font-size:14px}.tax-notices-detail-item{display:flex;flex-direction:column;gap:4px;padding:9px 0;border-top:1px solid #edf0f4;font-size:12px}.tax-notices-detail-item:first-of-type{border-top:0}.tax-notices-detail-item span{font-weight:600}.tax-notices-detail-item small{color:#64748b;line-height:1.4}@media(max-width:850px){.tax-notices-detail-grid{grid-template-columns:1fr}.tax-notices-toolbar select{max-width:none;flex:1}}
+
+/* Phase 1 — dashboard and compact three-tab navigation; palette inherited from NOVACAB DS. */
+.tax-notices-tabs{display:flex;gap:4px;border-bottom:1px solid var(--nc-border,#dce3ec);padding:0 4px;overflow-x:auto}
+.tax-notices-tabs button{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--nc-text-muted,#64748b);padding:12px 16px 10px;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}
+.tax-notices-tabs button.active{color:var(--nc-brand-700,#24466b);border-bottom-color:var(--nc-brand-500,#3976b9)}
+.tax-notices-tabs button span{margin-left:5px;font-size:11px;opacity:.75}
+.tax-notices-overview,.tax-notices-imports-panel{display:flex;flex-direction:column;gap:18px}
+.tax-notices-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tax-notices-section-heading h2{margin:4px 0;font-size:21px;color:var(--nc-text,#172033)}
+.tax-notices-section-heading p{margin:4px 0 0;color:var(--nc-text-muted,#64748b);font-size:13px}
+.tax-notices-kpis button,.tax-notices-kpis .tax-notices-kpi-static{background:var(--nc-surface,#fff);border:1px solid var(--nc-border,#e5eaf0);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:7px;min-width:0;text-align:left;color:inherit;font:inherit}
+.tax-notices-kpis button{cursor:pointer;transition:border-color .15s,transform .15s}
+.tax-notices-kpis button:hover{border-color:var(--nc-brand-500,#3976b9);transform:translateY(-1px)}
+.tax-notices-kpis button span,.tax-notices-kpis .tax-notices-kpi-static span,.tax-notices-kpis small{color:var(--nc-text-muted,#64748b);font-size:12px}
+.tax-notices-kpis button strong,.tax-notices-kpis .tax-notices-kpi-static strong{font-size:25px;letter-spacing:-.5px;color:var(--nc-text,#172033)}
+.tax-notices-overview-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tax-notices-overview-bottom section,.tax-notices-import-card{background:var(--nc-surface,#fff);border:1px solid var(--nc-border,#e5eaf0);border-radius:12px;padding:17px}
+.tax-notices-overview-bottom h3{margin:0 0 12px;font-size:14px}
+.tax-notices-overview-bottom p{margin:8px 0 0;color:var(--nc-text-muted,#64748b);font-size:13px}
+.tax-notices-progress{height:9px;border-radius:20px;background:var(--nc-surface-muted,#edf1f6);overflow:hidden}
+.tax-notices-progress span{display:block;height:100%;border-radius:20px;background:var(--nc-brand-500,#3976b9)}
+.tax-notices-import-card{display:grid;grid-template-columns:2fr repeat(3,minmax(120px,1fr));gap:14px;align-items:center}
+.tax-notices-import-card h3{margin:5px 0;font-size:17px}.tax-notices-import-card p{margin:0;color:var(--nc-text-muted,#64748b);font-size:12px}
+.tax-notices-import-card-stats{display:flex;flex-direction:column;gap:5px;min-width:0}.tax-notices-import-card-stats strong{font-size:16px;overflow-wrap:anywhere}.tax-notices-import-card-stats span{font-size:11px;color:var(--nc-text-muted,#64748b)}
+@media(max-width:850px){.tax-notices-import-card{grid-template-columns:repeat(2,minmax(0,1fr))}.tax-notices-overview-bottom{grid-template-columns:1fr}}
+@media(max-width:520px){.tax-notices-import-card{grid-template-columns:1fr}.tax-notices-tabs button{padding-left:10px;padding-right:10px}}
+
+.tax-notices-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.tax-notices-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tax-notices-detail-grid-expanded{grid-template-columns:repeat(2,minmax(0,1fr))}.tax-notices-detail-grid-expanded>article{align-self:start}.tax-notices-detail-item strong{overflow-wrap:anywhere}@media(max-width:850px){.tax-notices-detail-grid-expanded{grid-template-columns:1fr}}
+.tax-notices-history-list{display:flex;flex-direction:column;gap:9px;margin:16px 0 24px}.tax-notices-history-list>article{display:grid;grid-template-columns:minmax(220px,2fr) 1fr 1fr auto;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--nc-border,#dce3ed);border-radius:12px;background:var(--nc-surface,#fff)}.tax-notices-history-list>article.current{border-color:var(--nc-brand-500,#3266a8);box-shadow:inset 3px 0 0 var(--nc-brand-500,#3266a8)}.tax-notices-history-list article>div{display:flex;flex-direction:column;gap:4px}.tax-notices-history-list small{color:var(--nc-text-muted,#64748b);font-size:12px}.tax-notices-compare{padding:18px;border:1px solid var(--nc-border,#dce3ed);border-radius:14px;background:var(--nc-surface,#fff)}.tax-notices-compare-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:12px}.tax-notices-compare-controls label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}.tax-notices-compare-controls select{min-height:40px;padding:8px 10px;border:1px solid var(--nc-border,#cbd5e1);border-radius:8px;background:var(--nc-surface,#fff);color:var(--nc-text,#1e293b)}.tax-notices-compare-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.tax-notices-compare-kpis article{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--nc-border,#dce3ed);border-radius:10px}.tax-notices-compare-kpis span{font-size:12px;color:var(--nc-text-muted,#64748b)}.tax-notices-compare-kpis strong{font-size:22px;color:var(--nc-text,#1e293b)}.tax-notices-compare-results{display:grid;gap:12px}.tax-notices-compare-results section{padding:12px;border-radius:10px;background:var(--nc-surface-subtle,#f5f8fc)}.tax-notices-compare-results h4{margin:0 0 8px}.tax-notices-compare-results p{margin:6px 0;font-size:13px}@media(max-width:760px){.tax-notices-history-list>article{grid-template-columns:1fr 1fr}.tax-notices-compare-controls{grid-template-columns:1fr}.tax-notices-compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tax-notices-workflow{margin-top:22px;padding:20px;border:1px solid var(--nc-border, #d9e0e8);border-radius:14px;background:var(--nc-surface, #fff)}
+.tax-notices-work-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.tax-notices-work-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:650;color:var(--nc-text-secondary,#536273)}
+.tax-notices-work-form label:first-child,.tax-notices-work-form label:nth-child(2){grid-column:span 2}
+.tax-notices-work-form input,.tax-notices-work-form textarea,.tax-notices-work-form select,.tax-notices-work-item select,.tax-notices-work-comments input{width:100%;min-width:0;border:1px solid var(--nc-border,#d9e0e8);border-radius:8px;padding:9px 10px;background:var(--nc-surface,#fff);color:var(--nc-text,#172b43);font:inherit}
+.tax-notices-work-form label small{font-weight:400;color:var(--nc-text-muted,#748195)}
+.tax-notices-work-list{display:grid;gap:12px}
+.tax-notices-work-item{padding:14px;border:1px solid var(--nc-border,#d9e0e8);border-radius:10px;background:var(--nc-surface-subtle,#f8fafc)}
+.tax-notices-work-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.tax-notices-work-item-head>div{display:grid;gap:5px}.tax-notices-work-item-head small{color:var(--nc-text-muted,#748195)}.tax-notices-work-item-head select{max-width:170px}
+.tax-notices-work-item>p{margin:10px 0;color:var(--nc-text-secondary,#536273);white-space:pre-wrap}
+.tax-notices-work-comments{display:grid;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--nc-border,#d9e0e8)}
+.tax-notices-work-comments>p{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:13px}.tax-notices-work-comments>p small{white-space:nowrap;color:var(--nc-text-muted,#748195)}
+.tax-notices-work-comments form{display:flex;gap:8px}.tax-notices-work-comments button{border:0;border-radius:8px;padding:8px 12px;background:var(--nc-brand-700,#244767);color:white;font-weight:650;cursor:pointer}
+@media(max-width:700px){.tax-notices-work-form{grid-template-columns:1fr}.tax-notices-work-form label:first-child,.tax-notices-work-form label:nth-child(2){grid-column:auto}.tax-notices-work-item-head{flex-direction:column}.tax-notices-work-item-head select{max-width:none}.tax-notices-work-comments>p{flex-direction:column;gap:2px}.tax-notices-work-comments form{flex-direction:column}}
+.tax-notices-work-controls{display:flex;gap:7px;min-width:0}.tax-notices-work-controls select{max-width:180px}.tax-notices-work-alert{display:flex;align-items:center;gap:6px;margin-top:10px;padding:7px 9px;border-radius:7px;background:var(--nc-warning-soft,#fff5df);color:var(--nc-warning-text,#805500);font-size:12px;font-weight:650}
+@media(max-width:700px){.tax-notices-work-controls{width:100%;flex-direction:column}.tax-notices-work-controls select{max-width:none}}
