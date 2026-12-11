@@ -85,3 +85,15 @@
 - `node --check` package métier : réussi.
 - Transpilation JSX TypeScript : 0 diagnostic.
 - Build Vite complet et exécution PostgreSQL de la migration non réalisés dans cet environnement.
+
+## 0.8.36 — Refonte visuelle Suivi Avis
+- Création d'un bandeau d'en-tête dédié à la fiscalité locale, aligné sur l'identité bleu ardoise NOVACAB.
+- Refonte des indicateurs : cartes plus structurées, accents colorés issus du design system, hiérarchie typographique renforcée et formes moins génériques.
+- Refonte de la fiche fiscale : identité du dossier, statut de rapprochement, indicateurs rapides et panneaux thématiques pour avis, créances/AMR, actions et locaux fonciers.
+- Les données métier, les filtres, les règles de rapprochement et les droits d'accès restent inchangés.
+
+## 0.8.37 — Filtre CFE et PDF CFE dans NOVACAB
+- Ajout d'une vue CFE uniquement : dossiers avec avis CFE et/ou créances dont l'impôt source est explicitement CFE. Les autres taxes restent consultables en revenant à « Toutes les taxes ».
+- L'extension Suivi Avis passe en 1.0.1 : l'export manuel joint les PDF CFE disponibles localement (limite 15 Mo par PDF) ; les PDF d'autres impôts ne sont pas inclus.
+- NOVACAB importe les PDF CFE dans un bucket Supabase Storage privé et propose leur consultation depuis la fiche fiscale.
+- Ajout d'une migration dédiée avec RLS par dossier pour les métadonnées et les objets Storage. Migration à appliquer avant l'activation des consultations PDF en préproduction.

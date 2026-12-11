@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Suivi Avis",
   "short_name": "Suivi Avis",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Taxe foncière et CFE de tous vos clients : avis, paiements et dettes lus sur impots.gouv, triés par urgence, avec export vers l'application de suivi des dossiers. Données sur le poste. Dérivé de Relève (EUPL 1.2).",
   "minimum_chrome_version": "116",
   "permissions": [

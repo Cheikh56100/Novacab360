@@ -48,3 +48,7 @@ Les champs vides sont omis. Les montants sont des nombres en euros ; les dates s
 
 ## Limite
 Les clés `siren` sont les SIREN des dossiers lus sur impots.gouv. Faire la correspondance avec vos codes dossier côté application (le champ `code` n'est rempli que si le fichier des dossiers a été importé dans Suivi Avis).
+
+## Pièces jointes PDF CFE (extension NOVACAB)
+
+L'export manuel JSON ajoute, lorsque les fichiers sont présents dans le stockage local de l'extension, un tableau racine `documents`. Il ne contient que les PDF des avis identifiés comme CFE. Chaque entrée comporte `siren`, `avisId`, `taxe: CFE`, `annee`, `fileName`, `mimeType` et `base64`. Les autres avis et les créances des autres impôts restent dans les données métier sans pièce jointe. Les fichiers sont importés dans le bucket privé NOVACAB après rapprochement non ambigu avec un dossier.

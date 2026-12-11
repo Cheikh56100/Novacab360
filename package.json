@@ -1,7 +1,7 @@
 {
   "name": "novacab-360",
   "private": true,
-  "version": "0.8.35",
+  "version": "0.8.37",
   "type": "module",
   "scripts": {
     "dev:process": "npm --prefix apps/process run dev",

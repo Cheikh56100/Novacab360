@@ -69,6 +69,45 @@ const ACX = (() => {
     return JSON.parse(JSON.stringify(out)); // retire les valeurs undefined
   }
 
+
+  // Export complémentaire des PDF CFE conservés dans IndexedDB sur le poste.
+  // Les autres taxes restent dans l'export JSON, mais leurs PDF ne sont pas joints.
+  async function buildWithCfePdfs(data, opts = {}) {
+    const out = build(data, opts);
+    const avisCfe = (out.dossiers || []).flatMap(d => (d.avis || [])
+      .filter(a => String(a.taxe || '').toUpperCase().includes('CFE'))
+      .map(a => ({ siren: d.siren, avis: a })));
+    const documents = [];
+    let skippedTooLarge = 0;
+    const toBase64 = async value => {
+      if (!value) return '';
+      const blob = value instanceof Blob ? value : new Blob([value], { type: 'application/pdf' });
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    };
+    for (const { siren, avis } of avisCfe) {
+      if (!avis.id || !avis.pdf) continue;
+      const saved = await ACDB.get('pdfs', avis.id);
+      if (!saved?.blob) continue;
+      const blob = saved.blob instanceof Blob ? saved.blob : new Blob([saved.blob], { type: 'application/pdf' });
+      if (blob.size > 15 * 1024 * 1024) { skippedTooLarge++; continue; }
+      documents.push({
+        siren, avisId: avis.id, taxe: 'CFE', annee: avis.annee || '',
+        fileName: `CFE_${avis.annee || 'annee'}_${siren}_${String(avis.reference || avis.id).replace(/[^a-zA-Z0-9_-]/g, '').slice(-24)}.pdf`,
+        mimeType: 'application/pdf',
+        base64: await toBase64(blob),
+      });
+    }
+    out.documents = documents;
+    out.documentsMeta = { included: documents.length, skippedTooLarge, scope: 'CFE uniquement' };
+    return out;
+  }
+
   // L'adresse de l'application de suivi doit rester sur ce poste : http(s)://localhost ou 127.0.0.1 uniquement
   function urlAutorisee(u) {
     try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) && ['localhost', '127.0.0.1'].includes(x.hostname) ? x.href : ''; } catch { return ''; }
@@ -86,6 +125,6 @@ const ACX = (() => {
     return { ok: true, octets: body.length, at: Date.now() };
   }
 
-  return { SCHEMA, build, pousser, urlAutorisee };
+  return { SCHEMA, build, buildWithCfePdfs, pousser, urlAutorisee };
 })();
 if (typeof self !== 'undefined') self.ACX = ACX;

@@ -1000,8 +1000,9 @@ function bindReglages() {
   };
   $('#pontExport').onclick = async () => {
     const j = new Date(), d = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, '0')}-${String(j.getDate()).padStart(2, '0')}`;
-    download(JSON.stringify(ACX.build(await ACDB.loadAll()), null, 1), `Suivi-Avis-export-${d}.json`, 'application/json');
-    toast('Export enregistré dans vos Téléchargements');
+    const exported = await ACX.buildWithCfePdfs(await ACDB.loadAll());
+    download(JSON.stringify(exported, null, 1), `Suivi-Avis-export-${d}.json`, 'application/json');
+    toast(`Export enregistré · ${exported.documents.length} PDF CFE joint(s)`);
   };
   $('#saveDette').onclick = () => save({ seuilDette: Math.max(0, +$('#sDette').value || 0) });
   $('#amrOn').onchange = (ev) => save({ amr: ev.target.checked }, ev.target.checked ? 'Documents à payer : lus à la prochaine mise à jour' : 'Documents à payer : non lus');
