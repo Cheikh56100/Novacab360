@@ -128,34 +128,17 @@ table td { border-bottom-color: #f0f1f4; }
   --nc-focus-ring: 0 0 0 3px rgba(86, 101, 142, .14);
 }
 
-/* 1. Navigation, menu latéral et en-têtes */
-.sidebar {
-  background: #fff;
-  border-right-color: var(--nc-border);
-  box-shadow: 2px 0 12px rgba(36, 45, 61, .025);
-}
+/* 1. Navigation, menu latéral et en-têtes
+   Les couleurs du menu latéral restent pilotées par chaque application :
+   Process conserve son dégradé navy/cyan historique et Compta ses brand-overrides.
+   Le socle partagé ne doit jamais repeindre la sidebar ni son item actif. */
 .brand-mark,
 .brand-n-mark {
   box-shadow: 0 4px 12px rgba(36, 43, 67, .13);
 }
-.nav-label {
-  color: #9299aa;
-  letter-spacing: 1.25px;
-}
 .nav-item {
   min-height: 38px;
-  border: 1px solid transparent;
   transition: background-color .16s ease, color .16s ease, border-color .16s ease;
-}
-.nav-item:hover {
-  background: #f5f6fa;
-  border-color: #eceef4;
-}
-.nav-item.selected {
-  background: #eef0f8;
-  border-color: #e2e6f1;
-  color: #37466f;
-  box-shadow: inset 3px 0 0 #56658e;
 }
 .topbar {
   min-height: 67px;
@@ -414,3 +397,57 @@ button:disabled { cursor: not-allowed; }
   .content-wrap { padding: 0 !important; }
   .panel, .stat-card { box-shadow: none !important; }
 }
+
+
+/* NOVACAB 360 — signature commune de navigation : navy / cyan Process.
+   Règles volontairement placées en fin de feuille pour neutraliser les anciens thèmes
+   clairs de Process et les divergences historiques de Compta. */
+:root {
+  --nc-sidebar-start: #061a36;
+  --nc-sidebar-mid: #082c50;
+  --nc-sidebar-end: #063b68;
+  --nc-sidebar-active-start: #0788d6;
+  --nc-sidebar-active-end: #06a9ef;
+}
+.sidebar {
+  background: linear-gradient(180deg,var(--nc-sidebar-start) 0%,var(--nc-sidebar-mid) 58%,var(--nc-sidebar-end) 100%) !important;
+  border-right: 1px solid #0d4772 !important;
+  color: #eaf4ff !important;
+  box-shadow: 8px 0 28px rgba(6,26,54,.10);
+}
+.sidebar .brand,
+.sidebar .brand strong,
+.sidebar .brand small,
+.sidebar .brand-wordmark strong,
+.sidebar .brand-wordmark small,
+.sidebar .user-card strong,
+.sidebar .user-card small { color: #fff !important; }
+.sidebar .brand small,
+.sidebar .brand-wordmark small { color: #c9d9ed !important; }
+.sidebar .brand-mark:not(.brand-logo) { background: linear-gradient(145deg,#0877c9,#08a7ee) !important; color:#fff !important; }
+.sidebar .workspace-switch { background:rgba(255,255,255,.06) !important; border:1px solid rgba(91,154,201,.34) !important; color:#fff !important; }
+.sidebar .workspace-switch strong,
+.sidebar .workspace-switch small { color:#fff !important; }
+.sidebar .workspace-switch small { opacity:.76; }
+.sidebar .workspace-avatar { background:#0b5c91 !important; color:#fff !important; }
+.sidebar .workspace-switch > svg { color:#b9d8f0 !important; }
+.sidebar .nav-label { color:#8eb5d6 !important; }
+.sidebar .nav-item { color:#d5e5f5 !important; background:transparent !important; }
+.sidebar .nav-item svg { color:#9ec5e5 !important; }
+.sidebar .nav-item:hover { background:rgba(255,255,255,.09) !important; color:#fff !important; }
+.sidebar .nav-item.selected,
+.sidebar .nav-item[aria-current="page"] {
+  background:linear-gradient(90deg,var(--nc-sidebar-active-start),var(--nc-sidebar-active-end)) !important;
+  color:#fff !important;
+  box-shadow:0 5px 16px rgba(0,158,234,.25);
+  font-weight:750;
+}
+.sidebar .nav-item.selected svg,
+.sidebar .nav-item[aria-current="page"] svg { color:#fff !important; }
+.sidebar .nav-count { background:rgba(255,255,255,.16) !important; color:#fff !important; }
+.sidebar .sidebar-bottom { background:linear-gradient(180deg,var(--nc-sidebar-mid),var(--nc-sidebar-start)) !important; border-top:1px solid rgba(255,255,255,.10); }
+.sidebar .user-card { border-top-color:rgba(255,255,255,.14) !important; }
+.sidebar .user-avatar { background:#0b5c91 !important; color:#fff !important; }
+.sidebar .icon-button { color:#c5d9ec !important; }
+.sidebar .icon-button:hover { background:rgba(255,255,255,.12) !important; color:#fff !important; }
+.sidebar .product-label { background:linear-gradient(90deg,#0877c9,#08a7ee) !important; color:#fff !important; }

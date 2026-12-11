@@ -56,3 +56,93 @@
 .status-screen{background:#f6f7f9}
 .status-symbol{background:#eef0f8;color:#56658e}
 @media(max-width:760px){.portal-topbar{height:70px}.portal-main{padding-top:32px}.welcome-block{padding-bottom:29px}.module-card{min-height:198px}.module-tag{max-width:48%;text-align:right;line-height:1.35}}
+
+
+/* NOVACAB 360 — portail premium aligné sur l'identité navy/cyan de Process */
+:root { --portal-navy:#061a36; --portal-navy-2:#082c50; --portal-blue:#0788d6; --portal-cyan:#06a9ef; --portal-ink:#172b49; --portal-muted:#687b94; }
+.portal-shell {
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(8,136,214,.10),transparent 30%),
+    linear-gradient(180deg,#f3f7fc 0%,#edf2f8 100%);
+}
+.portal-topbar {
+  height:76px; padding-inline:clamp(22px,5vw,76px);
+  background:rgba(255,255,255,.97); border-bottom:1px solid #dfe7f1;
+  box-shadow:0 4px 18px rgba(6,26,54,.045); position:relative; z-index:2;
+}
+.brand { gap:13px; }
+.brand-mark { background:linear-gradient(145deg,#061a36,#0b4a7c); border-radius:12px; box-shadow:0 7px 18px rgba(6,26,54,.20); }
+.brand b { color:var(--portal-navy); letter-spacing:1.55px; }
+.brand small { color:#71839b; }
+.secure-label { padding:9px 12px; border:1px solid #dcebe6; background:#f4faf7; border-radius:999px; color:#496b60; }
+.user-chip { padding:5px 10px 5px 5px; border:1px solid #e3eaf3; border-radius:999px; background:#fff; }
+.avatar { background:#e8f2fb; color:#14588a; }
+.icon-button { border-color:#dfe7f1; color:#526985; box-shadow:0 2px 6px rgba(6,26,54,.035); }
+.portal-main { max-width:1420px; padding:42px clamp(22px,4vw,58px) 28px; }
+.welcome-block {
+  position:relative; overflow:hidden; min-height:190px; padding:32px 38px;
+  border:1px solid #123f68; border-radius:20px;
+  background:linear-gradient(112deg,#061a36 0%,#082c50 58%,#07588a 100%);
+  box-shadow:0 16px 38px rgba(6,26,54,.15); margin-bottom:34px;
+}
+.welcome-block::before,.welcome-block::after { content:""; position:absolute; border:1px solid rgba(255,255,255,.11); border-radius:50%; pointer-events:none; }
+.welcome-block::before { width:330px;height:330px;right:5%;top:-210px;box-shadow:0 0 0 38px rgba(255,255,255,.035),0 0 0 78px rgba(255,255,255,.025); }
+.welcome-block::after { width:190px;height:190px;right:22%;bottom:-145px; }
+.welcome-block > div:first-child { position:relative;z-index:1; }
+.welcome-block .eyebrow { color:#9ed8f7; letter-spacing:1.65px; }
+.welcome-block h1 { color:#fff; font-size:clamp(30px,3.4vw,42px); margin:14px 0 9px; }
+.welcome-block p { color:#d0e0ef; font-size:14px; }
+.welcome-mark { position:absolute; right:7%; top:50%; transform:translateY(-50%); z-index:1; width:94px;height:94px;border:1px solid rgba(255,255,255,.18);border-radius:25px;background:rgba(255,255,255,.10);color:#c6eaff;backdrop-filter:blur(8px); }
+.module-section { margin-top:0; }
+.section-heading { align-items:center; margin-bottom:18px; }
+.section-heading h2 { color:var(--portal-navy);font-size:21px;letter-spacing:-.35px; }
+.section-heading p { color:#71839b;font-size:12px; }
+.module-count { background:#e5f3fc;color:#12669d;border:1px solid #cce6f6;padding:8px 13px; }
+.module-grid { gap:17px; }
+.module-card {
+  min-height:226px; padding:24px 25px 19px; border:1px solid #dce6f0; border-radius:16px;
+  box-shadow:0 5px 18px rgba(17,48,80,.055); background:#fff;
+}
+.module-card:not(.module-disabled):hover { transform:translateY(-4px);border-color:#8fc9e9;box-shadow:0 16px 30px rgba(7,86,139,.13); }
+.module-card:not(.module-disabled)::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; border-radius:16px 0 0 16px; background:linear-gradient(180deg,var(--portal-blue),var(--portal-cyan)); opacity:0; transition:opacity .18s ease; }
+.module-card:not(.module-disabled):hover::before { opacity:1; }
+.module-icon { width:48px;height:48px;border-radius:14px;margin-bottom:17px; }
+.module-icon.blue { background:#e6f3fc;color:#087fbe; }
+.module-icon.violet { background:#edf0fb;color:#506ba8; }
+.module-icon.cyan { background:#e4f6f8;color:#218b9b; }
+.module-icon.amber { background:#fff4e3;color:#b77a25; }
+.module-tag { top:29px;right:25px;color:#71839b;font-size:10px; }
+.module-card h3 { color:#102c4d;font-size:18px;margin-bottom:8px; }
+.module-card p { color:#647891;font-size:12px;line-height:1.65;max-width:470px; }
+.module-footer { border-top:1px solid #e8eef5;color:#087fc2;padding-top:14px;font-size:12px; }
+.module-disabled { opacity:1;background:linear-gradient(145deg,#f9fbfd,#f2f5f9);border:1px dashed #c8d4e2;box-shadow:none; }
+.module-disabled .module-tag { color:#71839b; }
+.module-disabled h3 { color:#53657c; }
+.module-disabled p { color:#7e8da0; }
+.module-disabled .module-footer { color:#71839b; }
+.module-disabled .module-icon { filter:saturate(.7); }
+.portal-info { margin-top:25px;padding:17px 20px;border:1px solid #cfe5f1;background:linear-gradient(90deg,#eef8fd,#f5fafc);border-radius:13px; }
+.info-icon { color:#087fbe; }
+.portal-info b { color:#164e75; }
+.portal-info p { color:#607e94; }
+.portal-footer { border-top-color:#dce5ef;color:#8291a3; }
+.login-shell { background:#f4f7fb; }
+.login-panel { max-width:470px; }
+.login-submit { background:linear-gradient(90deg,#087fc5,#079fe3);box-shadow:0 7px 16px rgba(7,136,214,.20); }
+.login-submit:hover { background:linear-gradient(90deg,#066eaa,#0788d6); }
+.login-aside { background:linear-gradient(145deg,#061a36 0%,#082c50 62%,#07588a 100%); }
+.aside-kicker { color:#9ed8f7; }
+.aside-points svg { color:#69c7ee; }
+.status-screen { background:linear-gradient(180deg,#f3f7fc,#eaf1f8); }
+.status-symbol { background:#e4f3fc;color:#087fbe; }
+@media(max-width:760px) {
+  .portal-topbar { padding-inline:16px; }
+  .secure-label { display:none; }
+  .portal-main { padding:25px 15px 20px; }
+  .welcome-block { min-height:174px;padding:25px 22px;border-radius:16px;margin-bottom:27px; }
+  .welcome-mark { width:58px;height:58px;right:20px;opacity:.65; }
+  .welcome-block h1 { max-width:75%;font-size:29px; }
+  .welcome-block p { max-width:78%;font-size:12px; }
+  .module-card { min-height:205px;padding:21px; }
+  .module-tag { max-width:47%;text-align:right;line-height:1.35; }
+}

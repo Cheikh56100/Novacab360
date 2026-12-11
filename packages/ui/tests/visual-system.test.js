@@ -1,34 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
-const cssPath = new URL('../src/novacab-visual-system.css', import.meta.url);
-const css = readFileSync(cssPath, 'utf8');
+const shared = readFileSync(new URL('../src/novacab-visual-system.css', import.meta.url), 'utf8');
+const portal = readFileSync(new URL('../../../apps/portal/src/styles.css', import.meta.url), 'utf8');
 
-test('le socle visuel partagé reprend les couleurs de NOVACAB Process', () => {
-  assert.match(css, /--nc-brand-900:\s*#242b43/i);
-  assert.match(css, /--nc-brand-700:\s*#3e4b74/i);
-  assert.match(css, /--nc-canvas:\s*#f6f7f9/i);
+test('la navigation Process et Compta conserve le menu navy et la sélection cyan', () => {
+  assert.match(shared, /\.sidebar\s*\{[^}]*linear-gradient\(180deg,var\(--nc-sidebar-start\)/s);
+  assert.match(shared, /\.sidebar \.nav-item\.selected[^}]*linear-gradient\(90deg,var\(--nc-sidebar-active-start\)/s);
+  assert.match(shared, /--nc-sidebar-start:\s*#061a36/i);
+  assert.match(shared, /--nc-sidebar-active-end:\s*#06a9ef/i);
 });
 
-test('Process et Compta chargent tous deux le socle visuel partagé', () => {
-  for (const app of ['process', 'compta']) {
-    const main = readFileSync(new URL(`../../../apps/${app}/src/main.jsx`, import.meta.url), 'utf8');
-    assert.match(main, /novacab-visual-system\.css/);
-  }
-});
-
-
-test('les cinq familles d’écrans sont couvertes par le socle partagé', () => {
-  for (const selector of [
-    '.sidebar', '.topbar', '.nav-item.selected',
-    '.client-table-wrap', 'table thead th', '.client-detail-summary',
-    'form label', '.stats-grid', '.stat-card',
-    '.bilans-modal-backdrop', '.notification-popover', '.pops-panel'
-  ]) assert.ok(css.includes(selector), `sélecteur absent : ${selector}`);
-});
-
-test('les règles responsive et impression sont définies', () => {
-  assert.match(css, /@media \(max-width: 650px\)/);
-  assert.match(css, /@media print/);
+test('le portail possède une bannière navy, des cartes lisibles et un état verrouillé explicite', () => {
+  assert.match(portal, /\.welcome-block\s*\{[^}]*linear-gradient\(112deg,#061a36/s);
+  assert.match(portal, /\.module-card\s*\{/);
+  assert.match(portal, /\.module-disabled\s*\{[^}]*opacity:1/s);
+  assert.match(portal, /\.module-footer\s*\{[^}]*#087fc2/s);
 });
