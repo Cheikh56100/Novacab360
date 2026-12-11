@@ -32,12 +32,11 @@ mkdirSync(path.join(output, 'compta'), { recursive: true });
 cpSync(path.join(root, 'apps/process/dist'), path.join(output, 'process'), { recursive: true });
 cpSync(path.join(root, 'apps/compta/dist'), path.join(output, 'compta'), { recursive: true });
 
+// SPA rewrites only. Avoid forced 301 redirects.
 writeFileSync(path.join(output, '_redirects'), [
-  '/process  /process/  301!',
-  '/compta   /compta/   301!',
   '/process/* /process/index.html 200',
-  '/compta/*  /compta/index.html  200',
-  '/*         /index.html         200',
+  '/compta/* /compta/index.html 200',
+  '/* /index.html 200',
   '',
 ].join('\n'));
 
