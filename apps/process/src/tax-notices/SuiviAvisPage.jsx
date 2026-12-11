@@ -329,7 +329,7 @@ export default function SuiviAvisPage({ workspace, session }) {
       }
       let uploadedDocuments = 0;
       let skippedDocuments = Number(sourcePayload.documentsMeta?.skippedTooLarge || 0);
-      if (!result?.duplicate && sourceDocuments.length) {
+      if (result?.import_id && sourceDocuments.length) {
         const matched = matchTaxNoticeClients(parsed.dossiers, clients);
         const matchedBySiren = new Map(matched.filter(row => row.client?.id).map(row => [row.siren, String(row.client.id)]));
         for (const documentRow of sourceDocuments) {

@@ -74,11 +74,33 @@ const ACX = (() => {
   // Les autres taxes restent dans l'export JSON, mais leurs PDF ne sont pas joints.
   async function buildWithCfePdfs(data, opts = {}) {
     const out = build(data, opts);
+    // Inclure aussi les anciens avis CFE présents localement avec leur PDF,
+    // même s'ils ne font pas partie de la campagne courante exportée par build().
+    const outputDossiers = new Map((out.dossiers || []).map(d => [String(d.siren), d]));
+    for (const localAvis of (data.avis || [])) {
+      if (String(localAvis.taxe || '').toUpperCase() !== 'CFE' || !localAvis.siren) continue;
+      const localPdf = await ACDB.get('pdfs', localAvis.id);
+      if (!localPdf?.blob) continue;
+      let target = outputDossiers.get(String(localAvis.siren));
+      if (!target) {
+        const sourceDossier = (data.dossiers || []).find(d => String(d.siren) === String(localAvis.siren)) || {};
+        target = { siren: String(localAvis.siren), nom: localAvis.nom || sourceDossier.nom || '', avis: [], creances: [], amr: [], actions: [], locauxVl: [] };
+        out.dossiers.push(target);
+        outputDossiers.set(String(localAvis.siren), target);
+      }
+      if (!(target.avis || []).some(a => String(a.id) === String(localAvis.id))) {
+        target.avis ||= [];
+        target.avis.push(avisExport(localAvis));
+      }
+    }
     const avisCfe = (out.dossiers || []).flatMap(d => (d.avis || [])
-      .filter(a => String(a.taxe || '').toUpperCase().includes('CFE'))
+      .filter(a => String(a.taxe || '').toUpperCase() === 'CFE' ||
+        String(a.id || '').toUpperCase().startsWith('CFE|'))
       .map(a => ({ siren: d.siren, avis: a })));
     const documents = [];
     let skippedTooLarge = 0;
+    let missingLocalPdf = 0;
+    let eligibleCfe = 0;
     const toBase64 = async value => {
       if (!value) return '';
       const blob = value instanceof Blob ? value : new Blob([value], { type: 'application/pdf' });
@@ -90,10 +112,13 @@ const ACX = (() => {
       }
       return btoa(binary);
     };
+    // Lire le magasin PDF une seule fois : cela évite de dépendre d'un indicateur
+    // hasPdf parfois absent sur des avis anciens alors que le fichier est bien conservé.
+    const localPdfs = new Map((await ACDB.all('pdfs')).map(row => [String(row.id), row]));
     for (const { siren, avis } of avisCfe) {
-      if (!avis.id || !avis.pdf) continue;
-      const saved = await ACDB.get('pdfs', avis.id);
-      if (!saved?.blob) continue;
+      eligibleCfe++;
+      const saved = localPdfs.get(String(avis.id));
+      if (!saved?.blob) { if (avis.pdf || avis.id) missingLocalPdf++; continue; }
       const blob = saved.blob instanceof Blob ? saved.blob : new Blob([saved.blob], { type: 'application/pdf' });
       if (blob.size > 15 * 1024 * 1024) { skippedTooLarge++; continue; }
       documents.push({
@@ -104,7 +129,13 @@ const ACX = (() => {
       });
     }
     out.documents = documents;
-    out.documentsMeta = { included: documents.length, skippedTooLarge, scope: 'CFE uniquement' };
+    out.documentsMeta = {
+      included: documents.length,
+      eligibleCfe,
+      missingLocalPdf,
+      skippedTooLarge,
+      scope: 'CFE uniquement',
+    };
     return out;
   }
 

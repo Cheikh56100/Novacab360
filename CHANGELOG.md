@@ -97,3 +97,12 @@
 - L'extension Suivi Avis passe en 1.0.1 : l'export manuel joint les PDF CFE disponibles localement (limite 15 Mo par PDF) ; les PDF d'autres impôts ne sont pas inclus.
 - NOVACAB importe les PDF CFE dans un bucket Supabase Storage privé et propose leur consultation depuis la fiche fiscale.
 - Ajout d'une migration dédiée avec RLS par dossier pour les métadonnées et les objets Storage. Migration à appliquer avant l'activation des consultations PDF en préproduction.
+
+
+## 0.8.38 — Fiabilisation de l'import des PDF CFE
+- L'extension joint les PDF CFE réellement présents dans IndexedDB, même si le marqueur `hasPdf` de l'avis est absent.
+- L'export inclut les anciens avis CFE ayant un PDF local, même hors de la campagne courante.
+- Le résumé d'export distingue les PDF joints, les avis sans fichier local et les fichiers trop volumineux.
+- NOVACAB retente l'intégration documentaire lors d'un nouvel import d'un JSON déjà connu, afin de réparer un transfert de PDF incomplet sans dupliquer les instantanés fiscaux.
+- Aucun changement de schéma ni nouvelle migration Supabase.
+- Contrôles : syntaxe JavaScript vérifiée ; test ciblé export CFE avec avis ancien et avis TVA exclu réussi ; validation JSON des manifestes/package.

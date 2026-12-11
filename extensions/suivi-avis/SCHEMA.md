@@ -52,3 +52,6 @@ Les clés `siren` sont les SIREN des dossiers lus sur impots.gouv. Faire la corr
 ## Pièces jointes PDF CFE (extension NOVACAB)
 
 L'export manuel JSON ajoute, lorsque les fichiers sont présents dans le stockage local de l'extension, un tableau racine `documents`. Il ne contient que les PDF des avis identifiés comme CFE. Chaque entrée comporte `siren`, `avisId`, `taxe: CFE`, `annee`, `fileName`, `mimeType` et `base64`. Les autres avis et les créances des autres impôts restent dans les données métier sans pièce jointe. Les fichiers sont importés dans le bucket privé NOVACAB après rapprochement non ambigu avec un dossier.
+
+
+Depuis la version 1.0.2, l'export recherche les pièces directement dans le magasin IndexedDB `pdfs`, sans dépendre uniquement du marqueur `hasPdf`, et joint aussi les anciens avis CFE disposant d'un fichier local. Le résumé `documentsMeta` expose `eligibleCfe`, `included`, `missingLocalPdf` et `skippedTooLarge`.
