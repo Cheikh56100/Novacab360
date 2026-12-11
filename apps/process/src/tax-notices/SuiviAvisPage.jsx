@@ -28,6 +28,15 @@ export default function SuiviAvisPage({ workspace, session }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [workItems, setWorkItems] = useState([]);
+  const [dossierView, setDossierView] = useState('table');
+  const [workFilter, setWorkFilter] = useState('all');
+  const [workAssigneeFilter, setWorkAssigneeFilter] = useState('all');
+  const [responsibleFilter, setResponsibleFilter] = useState('all');
+  const [debtFilter, setDebtFilter] = useState('all');
+  const [sortKey, setSortKey] = useState('name');
+  const [sortDirection, setSortDirection] = useState('asc');
+  const [page, setPage] = useState(1);
+  const pageSize = 20;
   const [teamMembers, setTeamMembers] = useState([]);
   const [workTitle, setWorkTitle] = useState('');
   const [workDescription, setWorkDescription] = useState('');
@@ -99,52 +108,60 @@ export default function SuiviAvisPage({ workspace, session }) {
     return () => { alive = false; };
   }, [portefeuilleId]);
 
-  useEffect(() => {
-    let alive = true;
-    if (!selectedRow?.novacabClientId || !supabase) { setWorkItems([]); return undefined; }
-    supabase.from('novacab_tax_notice_work_items').select('id,title,description,status,priority,due_date,assigned_to,created_by,updated_by,created_at,updated_at')
-      .eq('client_id', String(selectedRow.novacabClientId)).eq('siren', selectedRow.siren).order('updated_at', { ascending: false })
-      .then(({ data: items, error: itemsError }) => { if (alive) { if (!itemsError) setWorkItems(items || []); else setError(itemsError.message || 'Chargement du suivi impossible.'); } });
-    return () => { alive = false; };
-  }, [selectedRow?.novacabClientId, selectedRow?.siren]);
+  const loadAllWorkItems = useCallback(async () => {
+    if (!supabase || !portefeuilleId) { setWorkItems([]); return; }
+    const { data: items, error: itemsError } = await supabase
+      .from('novacab_tax_notice_work_items')
+      .select('id,portefeuille_id,client_id,siren,title,description,status,priority,due_date,assigned_to,created_by,updated_by,created_at,updated_at')
+      .eq('portefeuille_id', String(portefeuilleId))
+      .order('updated_at', { ascending: false });
+    if (itemsError) throw itemsError;
+    setWorkItems(items || []);
+  }, [portefeuilleId]);
 
   useEffect(() => {
     let alive = true;
-    const ids = workItems.map(item => item.id);
-    if (!ids.length || !supabase) { setWorkComments({}); return undefined; }
-    supabase.from('novacab_tax_notice_work_comments').select('id,work_item_id,body,created_by,created_at')
-      .in('work_item_id', ids).order('created_at', { ascending: true })
-      .then(({ data: comments, error: commentsError }) => {
-        if (!alive) return;
-        if (commentsError) { setError(commentsError.message || 'Chargement des commentaires impossible.'); return; }
-        const grouped = {};
-        (comments || []).forEach(comment => { (grouped[comment.work_item_id] ||= []).push(comment); });
-        setWorkComments(grouped);
-      });
+    loadAllWorkItems().catch(e => { if (alive) setError(e?.message || 'Chargement des actions impossible.'); });
     return () => { alive = false; };
-  }, [workItems]);
+  }, [loadAllWorkItems, userId]);
+
+  // Synchronise les actions et écoute la notification personnelle créée côté base.
+  useEffect(() => {
+    if (!supabase || !portefeuilleId || !userId) return undefined;
+    const channel = supabase.channel(`suivi-avis-work-${String(portefeuilleId)}-${userId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'novacab_tax_notice_work_items', filter: `portefeuille_id=eq.${String(portefeuilleId)}` }, () => {
+        loadAllWorkItems().catch(e => setError(e?.message || 'Actualisation des actions impossible.'));
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'process_admin_notifications', filter: `user_id=eq.${userId}` }, payload => {
+        const incoming = payload?.new;
+        if (!incoming || !String(incoming.event_type || '').startsWith('tax_notice.')) return;
+        setLiveNotice(`${incoming.title || 'Nouvelle notification'}${incoming.message ? ` — ${incoming.message}` : ''}`);
+      }).subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [portefeuilleId, userId, loadAllWorkItems]);
+
 
   async function saveWorkItem(item = null, overrides = {}) {
-    if (!selectedRow?.novacabClientId) return;
+    const targetRow = item ? rows.find(row => String(row.novacabClientId) === String(item.client_id)) : selectedRow;
+    if (!item && !targetRow?.novacabClientId) return;
+    if (item && (!item.client_id || !item.siren)) return;
     setWorkSaving(true); setError('');
     try {
       const payload = {
         p_action_id: item?.id || null,
-        p_client_id: String(selectedRow.novacabClientId),
-        p_siren: selectedRow.siren,
+        p_client_id: String(item?.client_id || targetRow?.novacabClientId || ''),
+        p_siren: item?.siren || targetRow?.siren,
         p_title: overrides.title ?? item?.title ?? workTitle,
         p_description: overrides.description ?? item?.description ?? workDescription,
         p_status: overrides.status ?? item?.status ?? 'a_traiter',
         p_priority: Number(overrides.priority ?? item?.priority ?? workPriority),
-        p_due_date: overrides.due_date !== undefined ? (overrides.due_date || null) : (item?.due_date || workDueDate || null),
-        p_assigned_to: overrides.assigned_to !== undefined ? (overrides.assigned_to || null) : (item?.assigned_to || workAssignee || null),
+        p_due_date: overrides.due_date !== undefined ? (overrides.due_date || null) : (item ? (item.due_date || null) : (workDueDate || null)),
+        p_assigned_to: overrides.assigned_to !== undefined ? (overrides.assigned_to || null) : (item ? (item.assigned_to || null) : (workAssignee || null)),
       };
       const { error: saveError } = await supabase.rpc('pilotage_upsert_tax_notice_work_item', payload);
       if (saveError) throw saveError;
       setWorkTitle(''); setWorkDescription(''); setWorkDueDate(''); setWorkPriority('3'); setWorkAssignee('');
-      const { data: refreshed, error: refreshError } = await supabase.from('novacab_tax_notice_work_items').select('id,title,description,status,priority,due_date,assigned_to,created_by,updated_by,created_at,updated_at').eq('client_id', String(selectedRow.novacabClientId)).eq('siren', selectedRow.siren).order('updated_at', { ascending: false });
-      if (refreshError) throw refreshError;
-      setWorkItems(refreshed || []);
+      await loadAllWorkItems();
       setNotice(item ? 'Suivi de l’action mis à jour.' : 'Action de suivi créée.');
     } catch (e) { setError(e?.message || 'Enregistrement de l’action impossible.'); }
     finally { setWorkSaving(false); }
@@ -165,7 +182,7 @@ export default function SuiviAvisPage({ workspace, session }) {
     finally { setWorkSaving(false); }
   }
 
-  // Notification temps réel : seuls les métadonnées d'un nouvel import sont écoutés.
+  // Realtime : métadonnées d'import et changements d'actions, jamais le contenu fiscal détaillé.
   useEffect(() => {
     if (!supabase || !portefeuilleId || !userId) return undefined;
     const channel = supabase.channel(`suivi-avis-imports-${String(portefeuilleId)}-${userId}`)
@@ -180,15 +197,74 @@ export default function SuiviAvisPage({ workspace, session }) {
 
   const rows = useMemo(() => matchTaxNoticeClients(data?.dossiers || [], clients), [data, clients]);
   const stats = useMemo(() => summarizeTaxNotices(data || {}), [data]);
+  const today = new Date().toISOString().slice(0, 10);
+  const clientById = new Map(rows.filter(row => row.novacabClientId).map(row => [String(row.novacabClientId), row]));
+  const getDossierResponsible = row => {
+    const client = row?.client || {};
+    const source = client.data || {};
+    const id = client.collaborateur_id || client.responsable_id || client.collaborateurId
+      || source.collaborateur_id || source.responsable_id || source.collaborateurId || source.responsableId || null;
+    const name = client.collab || client.collaborateur || client.responsable
+      || source.collab || source.collaborateur || source.responsable || source.nomCollaborateur || '';
+    const teamMember = teamMembers.find(person =>
+      (id && (String(person.id) === String(id) || String(person.auth_user_id) === String(id)))
+      || (name && String(person.nom || '').trim().toLowerCase() === String(name).trim().toLowerCase())
+    );
+    return { id: teamMember?.id || id, name: teamMember?.nom || name || (id ? 'Collaborateur attribué' : 'Non renseigné') };
+  };
+  const workStats = useMemo(() => ({
+    total: workItems.length,
+    inProgress: workItems.filter(item => item.status === 'en_cours').length,
+    overdue: workItems.filter(item => item.status !== 'terminee' && item.due_date && item.due_date < today).length,
+    unassigned: workItems.filter(item => !item.assigned_to && item.status !== 'terminee').length,
+    mine: workItems.filter(item => item.assigned_to === userId && item.status !== 'terminee').length,
+  }), [workItems, today, userId]);
+  const workItemsVisible = workItems.filter(item => {
+    const row = clientById.get(String(item.client_id));
+    const q = query.trim().toLowerCase();
+    const matchesQuery = !q || `${item.title} ${item.siren} ${row?.nom || ''} ${row?.client?.nom || ''}`.toLowerCase().includes(q);
+    const matchesStatus = workFilter === 'all' || (workFilter === 'mine' && item.assigned_to === userId && item.status !== 'terminee') || (workFilter === 'overdue' && item.status !== 'terminee' && item.due_date && item.due_date < today) || (workFilter === 'unassigned' && !item.assigned_to && item.status !== 'terminee') || item.status === workFilter;
+    const matchesAssignee = workAssigneeFilter === 'all' || (workAssigneeFilter === 'none' ? !item.assigned_to : item.assigned_to === workAssigneeFilter);
+    return matchesQuery && matchesStatus && matchesAssignee;
+  });
   const visible = rows.filter(row => {
     const q = query.trim().toLowerCase();
     const matchesQuery = !q || `${row.nom} ${row.siren} ${row.code || ''} ${row.client?.nom || ''}`.toLowerCase().includes(q);
-    const matchesFilter = filter === 'all' || (filter === 'unmatched' && !row.client) || (filter === 'urgent' && (row.actions || []).some(action => Number(action.urgence) >= 7)) || (filter === 'unpaid' && (row.avis || []).some(avis => avis.etatPaiement === 'impaye'));
+    const matchesFilter = filter === 'all' || (filter === 'unmatched' && !row.client) || (filter === 'urgent' && (row.actions || []).some(action => Number(action.urgence) >= 7)) || (filter === 'unpaid' && (row.avis || []).some(avis => avis.etatPaiement === 'impaye')) || (filter === 'withAvis' && (row.avis || []).length > 0);
     const matchesYear = yearFilter === 'all' || (row.avis || []).some(avis => String(avis.annee || '') === yearFilter);
     const matchesTax = taxFilter === 'all' || (row.avis || []).some(avis => String(avis.taxe || '').toUpperCase().includes(taxFilter));
-    return matchesQuery && matchesFilter && matchesYear && matchesTax;
+    const dossierResponsible = getDossierResponsible(row);
+    const matchesResponsible = responsibleFilter === 'all'
+      || (responsibleFilter === 'none' && !dossierResponsible.id)
+      || (dossierResponsible.id && String(dossierResponsible.id) === String(responsibleFilter));
+    const hasDebt = (row.creances || []).length > 0;
+    const hasAmr = (row.amr || []).length > 0;
+    const matchesDebt = debtFilter === 'all' || (debtFilter === 'debt' && hasDebt) || (debtFilter === 'amr' && hasAmr) || (debtFilter === 'debt_amr' && (hasDebt || hasAmr));
+    return matchesQuery && matchesFilter && matchesYear && matchesTax && matchesResponsible && matchesDebt;
+  }).sort((a,b) => {
+    const av = sortKey === 'avis' ? (a.avis || []).length : sortKey === 'siren' ? a.siren : sortKey === 'name' ? (a.client?.nom || a.nom || '') : sortKey === 'debt' ? (a.creances || []).length + (a.amr || []).length : 0;
+    const bv = sortKey === 'avis' ? (b.avis || []).length : sortKey === 'siren' ? b.siren : sortKey === 'name' ? (b.client?.nom || b.nom || '') : sortKey === 'debt' ? (b.creances || []).length + (b.amr || []).length : 0;
+    return (typeof av === 'string' ? av.localeCompare(bv, 'fr') : av - bv) * (sortDirection === 'asc' ? 1 : -1);
   });
+  const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+  const pageRows = visible.slice((page - 1) * pageSize, page * pageSize);
   const selectedRow = visible.find(row => row.siren === selectedSiren) || rows.find(row => row.siren === selectedSiren) || null;
+  useEffect(() => {
+    const ids = selectedRow ? workItems.filter(item => String(item.client_id) === String(selectedRow.novacabClientId)).map(item => item.id) : [];
+    let alive = true;
+    if (!ids.length || !supabase) { setWorkComments({}); return undefined; }
+    supabase.from('novacab_tax_notice_work_comments').select('id,work_item_id,body,created_by,created_at')
+      .in('work_item_id', ids).order('created_at', { ascending: true })
+      .then(({ data: comments, error: commentsError }) => {
+        if (!alive) return;
+        if (commentsError) { setError(commentsError.message || 'Chargement des commentaires impossible.'); return; }
+        const grouped = {};
+        (comments || []).forEach(comment => { (grouped[comment.work_item_id] ||= []).push(comment); });
+        setWorkComments(grouped);
+      });
+    return () => { alive = false; };
+  }, [selectedRow?.novacabClientId, workItems]);
+
   const years = [...new Set(rows.flatMap(row => (row.avis || []).map(avis => String(avis.annee || '')).filter(Boolean)))].sort().reverse();
 
   async function importFile(file) {
@@ -266,18 +342,25 @@ export default function SuiviAvisPage({ workspace, session }) {
         <div className="tax-notices-section-heading"><div><span className="eyebrow">PILOTAGE FISCAL</span><h2>Vue d'ensemble</h2><p>Indicateurs calculés à partir du dernier import accessible.</p></div><button className="secondary-button" onClick={() => setActiveTab('dossiers')}>Consulter les dossiers</button></div>
         <div className="tax-notices-kpis">
           <button type="button" onClick={() => { setFilter('all'); setActiveTab('dossiers'); }}><span>Dossiers importés</span><strong>{stats.dossiers}</strong><small>Campagne {data.annee || '—'}</small></button>
-          <button type="button" onClick={() => { setFilter('all'); setActiveTab('dossiers'); }}><span>Avis recensés</span><strong>{stats.avis}</strong><small>{stats.avisImpayes} avis signalés impayés</small></button>
+          <button type="button" onClick={() => { setFilter('withAvis'); setDossierView('table'); setPage(1); setActiveTab('dossiers'); }}><span>Avis recensés</span><strong>{stats.avis}</strong><small>{stats.avisImpayes} avis signalés impayés · filtrer les dossiers avec avis</small></button>
           <button type="button" onClick={() => { setFilter('urgent'); setActiveTab('dossiers'); }}><span>Actions urgentes</span><strong>{stats.actionsUrgentes}</strong><small>Urgence source ≥ 7 · cliquer pour filtrer</small></button>
           <button type="button" onClick={() => { setFilter('unpaid'); setActiveTab('dossiers'); }}><span>Avis impayés</span><strong>{stats.avisImpayes}</strong><small>Selon le statut transmis par la source</small></button>
           <button type="button" onClick={() => { setFilter('unmatched'); setActiveTab('dossiers'); }}><span>Dossiers à rapprocher</span><strong>{rows.filter(row => !row.client).length}</strong><small>Sans correspondance unique dans NOVACAB</small></button>
+          <button type="button" onClick={() => { setWorkFilter('en_cours'); setDossierView('actions'); setActiveTab('dossiers'); }}><span>Actions NOVACAB en cours</span><strong>{workStats.inProgress}</strong><small>Actions opérationnelles en cours de traitement</small></button>
+          <button type="button" onClick={() => { setWorkFilter('overdue'); setDossierView('actions'); setActiveTab('dossiers'); }}><span>Actions NOVACAB en retard</span><strong>{workStats.overdue}</strong><small>Échéance dépassée, hors actions terminées</small></button>
+          <button type="button" onClick={() => { setWorkFilter('unassigned'); setDossierView('actions'); setActiveTab('dossiers'); }}><span>Actions non affectées</span><strong>{workStats.unassigned}</strong><small>À prendre en charge</small></button>
           <article className="tax-notices-kpi-static"><span>Créances et AMR importés</span><strong>{euro(stats.montantCreances + stats.montantAmr)}</strong><small>Montants déclarés dans l'export, non assimilés automatiquement à des dettes exigibles</small></article>
         </div>
-        <div className="tax-notices-overview-bottom"><section><h3>Situation des rapprochements</h3><div className="tax-notices-progress"><span style={{width: `${rows.length ? rows.filter(row => row.client).length / rows.length * 100 : 0}%`}}/></div><p>{rows.filter(row => row.client).length} rapproché(s) · {rows.filter(row => !row.client).length} à vérifier</p></section><section><h3>À surveiller</h3><p>{stats.actionsUrgentes} action(s) avec urgence source ≥ 7</p><p>{stats.avisImpayes} avis marqués impayés dans l'export</p></section></div>
+        <div className="tax-notices-overview-bottom"><section><h3>Situation des rapprochements</h3><div className="tax-notices-progress"><span style={{width: `${rows.length ? rows.filter(row => row.client).length / rows.length * 100 : 0}%`}}/></div><p>{rows.filter(row => row.client).length} rapproché(s) · {rows.filter(row => !row.client).length} à vérifier</p></section><section><h3>À surveiller</h3><p>{stats.actionsUrgentes} action(s) avec urgence source ≥ 7</p><p>{stats.avisImpayes} avis marqués impayés dans l'export</p><p>{workStats.inProgress} action(s) NOVACAB en cours · {workStats.overdue} en retard</p></section></div>
       </div>}
       {activeTab === 'dossiers' && <>
-      <div className="tax-notices-toolbar"><label className="tax-notices-search"><Search size={16}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Rechercher un client, un SIREN…"/></label><select aria-label="Filtrer par situation" value={filter} onChange={event => setFilter(event.target.value)}><option value="all">Tous les dossiers</option><option value="urgent">Actions urgentes</option><option value="unpaid">Avis impayés</option><option value="unmatched">Non rapprochés</option></select><select aria-label="Filtrer par année" value={yearFilter} onChange={event => setYearFilter(event.target.value)}><option value="all">Toutes les années</option>{years.map(year => <option key={year} value={year}>{year}</option>)}</select><select aria-label="Filtrer par taxe" value={taxFilter} onChange={event => setTaxFilter(event.target.value)}><option value="all">Toutes les taxes</option><option value="CFE">CFE</option><option value="TF">Taxe foncière</option></select><button type="button" className="secondary-button" onClick={() => downloadTaxNoticeWorkbook(visible, { campaignYear: data.annee, importedAt: lastImport?.created_at ? new Date(lastImport.created_at).toLocaleString('fr-FR') : '', sourceGeneratedAt: data.genereLe ? new Date(data.genereLe).toLocaleString('fr-FR') : '' })} disabled={!visible.length}><FileSpreadsheet size={16}/> Exporter Excel ({visible.length})</button></div>
-      <div className="tax-notices-table-wrap"><table className="tax-notices-table"><thead><tr><th>Dossier</th><th>SIREN</th><th>Avis</th><th>Actions</th><th>Créances</th><th>Rapprochement</th></tr></thead><tbody>{visible.map(row => <tr key={row.siren} className="tax-notices-clickable-row" onClick={() => setSelectedSiren(row.siren)} tabIndex={0} onKeyDown={event => { if (event.key === 'Enter') setSelectedSiren(row.siren); }}><td><strong>{row.client?.nom || row.nom}</strong><small>{row.code || row.client?.code || 'Code dossier non fourni'}</small></td><td className="mono">{row.siren}</td><td>{(row.avis || []).length}<small>{(row.avis || []).filter(item => item.etatPaiement === 'impaye').length} impayé(s)</small></td><td>{(row.actions || []).length}<small>{(row.actions || []).filter(item => Number(item.urgence) >= 7).length} urgente(s)</small></td><td>{euro((row.creances || []).reduce((sum, item) => sum + Number(item.solde || 0), 0) + (row.amr || []).reduce((sum, item) => sum + Number(item.montant || 0), 0))}</td><td><span className={`tax-notices-match ${row.client ? 'matched' : 'unmatched'}`}>{row.client ? 'Dossier NOVACAB trouvé' : 'À rapprocher'}</span></td></tr>)}</tbody></table>{visible.length === 0 && <div className="tax-notices-no-result">Aucun dossier ne correspond aux filtres.</div>}</div>
-      {selectedRow && <section className="tax-notices-detail"><div className="tax-notices-detail-head"><div><div className="eyebrow">FICHE FISCALE DU DOSSIER</div><h2>{selectedRow.client?.nom || selectedRow.nom}</h2><small>SIREN {selectedRow.siren} · {selectedRow.client ? 'Dossier NOVACAB rapproché' : 'Dossier non rapproché'}</small></div><button className="secondary-button" onClick={() => setSelectedSiren(null)}><X size={15}/> Fermer</button></div><div className="tax-notices-detail-grid tax-notices-detail-grid-expanded">
+      <div className="tax-notices-subnav"><button className={dossierView === 'table' ? 'active' : ''} onClick={() => setDossierView('table')}>Répertoire des dossiers <span>{visible.length}</span></button><button className={dossierView === 'actions' ? 'active' : ''} onClick={() => setDossierView('actions')}>Mes actions / Pilotage <span>{workStats.total}</span></button></div>
+      {dossierView === 'table' ? <>
+      <div className="tax-notices-toolbar"><label className="tax-notices-search"><Search size={16}/><input value={query} onChange={event => {setQuery(event.target.value);setPage(1);}} placeholder="Rechercher un client, un SIREN…"/></label><select aria-label="Filtrer par situation" value={filter} onChange={event => {setFilter(event.target.value);setPage(1);}}><option value="all">Tous les dossiers</option><option value="withAvis">Avec avis</option><option value="urgent">Actions urgentes source</option><option value="unpaid">Avis impayés</option><option value="unmatched">Non rapprochés</option></select><select aria-label="Filtrer par responsable" value={responsibleFilter} onChange={event => {setResponsibleFilter(event.target.value);setPage(1);}}><option value="all">Tous responsables</option><option value="none">Avec action non affectée</option> {teamMembers.map(person => <option key={person.id} value={person.id}>{person.nom}</option>)}</select><select aria-label="Filtrer par créance ou AMR" value={debtFilter} onChange={event => {setDebtFilter(event.target.value);setPage(1);}}><option value="all">Créances / AMR : tous</option><option value="debt">Avec créance</option><option value="amr">Avec AMR</option><option value="debt_amr">Avec créance ou AMR</option></select><select aria-label="Filtrer par année" value={yearFilter} onChange={event => {setYearFilter(event.target.value);setPage(1);}}><option value="all">Toutes les années</option>{years.map(year => <option key={year} value={year}>{year}</option>)}</select><select aria-label="Filtrer par taxe" value={taxFilter} onChange={event => {setTaxFilter(event.target.value);setPage(1);}}><option value="all">Toutes les taxes</option><option value="CFE">CFE</option><option value="TF">Taxe foncière</option></select><select aria-label="Trier les dossiers" value={`${sortKey}:${sortDirection}`} onChange={event => {const [key,direction]=event.target.value.split(':');setSortKey(key);setSortDirection(direction);}}><option value="name:asc">Nom A → Z</option><option value="name:desc">Nom Z → A</option><option value="siren:asc">SIREN croissant</option><option value="avis:desc">Plus d'avis</option><option value="debt:desc">Plus de créances / AMR</option></select><button type="button" className="secondary-button" onClick={() => downloadTaxNoticeWorkbook(visible, { campaignYear: data.annee, importedAt: lastImport?.created_at ? new Date(lastImport.created_at).toLocaleString('fr-FR') : '', sourceGeneratedAt: data.genereLe ? new Date(data.genereLe).toLocaleString('fr-FR') : '' })} disabled={!visible.length}><FileSpreadsheet size={16}/> Exporter Excel ({visible.length})</button></div>
+      <div className="tax-notices-table-wrap"><table className="tax-notices-table"><thead><tr><th>Dossier</th><th>SIREN</th><th>Responsable</th><th>Statut traitement</th><th>Avis</th><th>Actions source</th><th>Créances / AMR</th><th>Rapprochement</th></tr></thead><tbody>{pageRows.map(row => {const rowWork=workItems.filter(item=>String(item.client_id)===String(row.novacabClientId));const responsible=getDossierResponsible(row);const latestStatus=rowWork.find(item=>item.status!=='terminee')?.status || rowWork[0]?.status;return <tr key={row.siren} className="tax-notices-clickable-row" onClick={() => setSelectedSiren(row.siren)} tabIndex={0} onKeyDown={event => { if (event.key === 'Enter') setSelectedSiren(row.siren); }}><td><strong>{row.client?.nom || row.nom}</strong><small>{row.code || row.client?.code || 'Code dossier non fourni'}</small></td><td className="mono">{row.siren}</td><td>{responsible.name}</td><td>{latestStatus ? ({a_traiter:'À traiter',en_cours:'En cours',en_attente:'En attente',terminee:'Terminée'}[latestStatus]) : '—'}</td><td>{(row.avis || []).length}<small>{(row.avis || []).filter(item => item.etatPaiement === 'impaye').length} impayé(s)</small></td><td>{(row.actions || []).length}<small>{(row.actions || []).filter(item => Number(item.urgence) >= 7).length} urgente(s)</small></td><td>{(row.creances||[]).length} créance(s) · {(row.amr||[]).length} AMR</td><td><span className={`tax-notices-match ${row.client ? 'matched' : 'unmatched'}`}>{row.client ? 'Dossier NOVACAB trouvé' : 'À rapprocher'}</span></td></tr>;})}</tbody></table>{visible.length === 0 && <div className="tax-notices-no-result">Aucun dossier ne correspond aux filtres.</div>}</div>
+      <div className="tax-notices-pagination"><span>{visible.length ? `${(page-1)*pageSize+1}–${Math.min(page*pageSize,visible.length)} sur ${visible.length} dossiers` : '0 dossier'}</span><div><button className="secondary-button" disabled={page<=1} onClick={()=>setPage(value=>Math.max(1,value-1))}>Précédent</button><span>Page {Math.min(page,pageCount)} / {pageCount}</span><button className="secondary-button" disabled={page>=pageCount} onClick={()=>setPage(value=>Math.min(pageCount,value+1))}>Suivant</button></div></div>
+      </> : <section className="tax-notices-action-centre"><div className="tax-notices-toolbar"><label className="tax-notices-search"><Search size={16}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Rechercher une action, un dossier, un SIREN…"/></label><select value={workFilter} onChange={event=>setWorkFilter(event.target.value)} aria-label="Filtrer les actions"><option value="all">Toutes les actions</option><option value="mine">Mes actions ouvertes</option><option value="overdue">En retard</option><option value="unassigned">Non affectées</option><option value="a_traiter">À traiter</option><option value="en_cours">En cours</option><option value="en_attente">En attente</option><option value="terminee">Terminées</option></select><select value={workAssigneeFilter} onChange={event=>setWorkAssigneeFilter(event.target.value)} aria-label="Collaborateur affecté"><option value="all">Tous les collaborateurs</option><option value="none">Non affectées</option>{teamMembers.map(person=><option key={person.auth_user_id} value={person.auth_user_id}>{person.nom}</option>)}</select></div><div className="tax-notices-work-summary"><article><span>Mes actions ouvertes</span><strong>{workStats.mine}</strong></article><article><span>En cours</span><strong>{workStats.inProgress}</strong></article><article><span>En retard</span><strong>{workStats.overdue}</strong></article><article><span>Non affectées</span><strong>{workStats.unassigned}</strong></article></div><div className="tax-notices-work-list">{workItemsVisible.map(item=>{const row=clientById.get(String(item.client_id));return <article key={item.id} className="tax-notices-work-item"><div className="tax-notices-work-item-head"><div><strong>{item.title}</strong><small>{row?.client?.nom || row?.nom || 'Dossier non présent dans le dernier import'} · SIREN {item.siren} · {item.due_date?`Échéance ${item.due_date}`:'Sans échéance'} · {teamMembers.find(person=>person.auth_user_id===item.assigned_to)?.nom || (item.assigned_to?'Collaborateur affecté':'Non affectée')}</small></div><div className="tax-notices-work-controls"><select aria-label={`Affectation de ${item.title}`} value={item.assigned_to||''} disabled={workSaving} onChange={event=>saveWorkItem(item,{assigned_to:event.target.value})}><option value="">Non affectée</option>{teamMembers.map(person=><option key={person.id} value={person.auth_user_id}>{person.nom}</option>)}</select><select aria-label={`Statut de ${item.title}`} value={item.status} disabled={workSaving} onChange={event=>saveWorkItem(item,{status:event.target.value})}><option value="a_traiter">À traiter</option><option value="en_cours">En cours</option><option value="en_attente">En attente</option><option value="terminee">Terminée</option></select>{row&&<button className="secondary-button" onClick={()=>{setSelectedSiren(row.siren);setDossierView('table');}}>Ouvrir dossier</button>}</div></div>{item.priority>=7 || (item.due_date && item.due_date<today && item.status!=='terminee') ? <div className="tax-notices-work-alert"><AlertCircle size={14}/>{item.priority>=7?'Priorité élevée':''}{item.due_date && item.due_date<today && item.status!=='terminee'?' · En retard':''}</div>:null}{item.description&&<p>{item.description}</p>}</article>;})}{!workItemsVisible.length&&<p className="tax-notices-muted">Aucune action ne correspond aux filtres.</p>}</div></section>}
+      {selectedRow && <section className="tax-notices-detail"><div className="tax-notices-detail-head"><div><div className="eyebrow">FICHE FISCALE DU DOSSIER</div><h2>{selectedRow.client?.nom || selectedRow.nom}</h2><small>SIREN {selectedRow.siren} · {selectedRow.client ? 'Dossier NOVACAB rapproché' : 'Dossier non rapproché'}</small></div><button className="secondary-button" onClick={() => setSelectedSiren(null)}><X size={15}/> Fermer</button></div><details className="tax-notices-detail-disclosure"><summary>Afficher la fiche fiscale, le suivi opérationnel et les commentaires</summary><div className="tax-notices-detail-grid tax-notices-detail-grid-expanded">
         <article><h3>Identité du dossier</h3><div className="tax-notices-detail-item"><strong>{selectedRow.nom || 'Nom non fourni'}</strong><span>SIREN {selectedRow.siren}</span><small>Code dossier : {selectedRow.code || 'Non fourni'} · Collaborateur source : {selectedRow.collaborateur || selectedRow.collab || 'Non fourni'}</small><small>E-mail : {selectedRow.email || 'Non fourni'}</small><small>Comptes fiscaux consultés : {(selectedRow.comptes || []).length ? selectedRow.comptes.join(', ') : 'Non précisés'}</small><small>Rapprochement NOVACAB : {selectedRow.client ? (selectedRow.client.nom || selectedRow.client.name || 'Dossier rapproché') : 'Aucun rattachement unique'}</small></div><div className="tax-notices-detail-item"><strong>Traçabilité de l'import</strong><small>Campagne : {data.annee || 'Non précisée'} · Fichier généré : {data.genereLe ? new Date(data.genereLe).toLocaleString('fr-FR') : 'Date non fournie'}</small><small>Enregistrement du dossier : {selectedRow._importRecordCreatedAt ? new Date(selectedRow._importRecordCreatedAt).toLocaleString('fr-FR') : (lastImport?.created_at ? new Date(lastImport.created_at).toLocaleString('fr-FR') : 'Non disponible')}</small></div></article>
         <article><h3>Avis fiscaux ({(selectedRow.avis || []).length})</h3>{(selectedRow.avis || []).map((item,index) => <div className="tax-notices-detail-item" key={item.id || `${item.taxe}-${item.annee}-${index}`}><strong>{item.taxe || 'Avis'} · {item.annee || 'Année inconnue'}{item.acompte ? ' · Acompte' : ''}</strong><span>Montant : {euro(item.montant)} · À payer : {euro(item.montantAPayer)}</span><small>Commune : {item.commune || '—'} · NIC : {item.nic || '—'}</small><small>Référence : {item.reference || '—'} · Rôle : {item.role || '—'}</small><small>Échéance : {item.dateLimite || '—'} · Prélèvement : {item.prelevement || 'Non précisé'}</small><small>État : {item.etatPaiement || 'Non précisé'} · Paiement : {item.paiement || '—'}</small>{item.montantN1 !== undefined && <small>Montant année précédente : {euro(item.montantN1)}</small>}{item.variation?.verdict && <small>Variation : {item.variation.verdict} {item.variation.pct !== undefined ? `(${item.variation.pct} %)` : ''}</small>}{item.cfe?.anomalies?.length > 0 && <small>Anomalies CFE : {item.cfe.anomalies.join(' · ')}</small>}{item.pdf !== undefined && <small>PDF disponible dans la source : {item.pdf ? 'Oui' : 'Non'}</small>}</div>)}{!(selectedRow.avis || []).length && <p className="tax-notices-muted">Aucun avis fiscal.</p>}</article>
         <article><h3>Créances et AMR</h3>{(selectedRow.creances || []).map((item,index) => <div className="tax-notices-detail-item" key={`c-${index}`}><strong>{item.impot || 'Créance'} · {item.annee || ''}</strong><span>Solde : {euro(item.solde)} · Montant dû : {euro(item.montantDu)}</span><small>{item.nature || ''} · Commune : {item.commune || '—'} · Échéance : {item.dateLimite || '—'}</small></div>)}{(selectedRow.amr || []).map((item,index) => <div className="tax-notices-detail-item" key={`a-${index}`}><strong>AMR {item.numero || ''}</strong><span>Montant : {euro(item.montant)}</span><small>SIRET : {item.siret || '—'}</small></div>)}{!(selectedRow.creances || []).length && !(selectedRow.amr || []).length && <p className="tax-notices-muted">Aucune créance ni AMR.</p>}</article>
@@ -294,14 +377,14 @@ export default function SuiviAvisPage({ workspace, session }) {
             <label>Affecter à un collaborateur<select value={workAssignee} onChange={event => setWorkAssignee(event.target.value)}><option value="">Non affectée</option>{teamMembers.map(person => <option key={person.id} value={person.auth_user_id}>{person.nom}</option>)}</select><small>L’affectation est réservée aux profils habilités à gérer le portefeuille.</small></label>
             <button className="primary-button" type="submit" disabled={workSaving || workTitle.trim().length < 2}>{workSaving ? 'Enregistrement…' : 'Créer une action'}</button>
           </form>
-          <div className="tax-notices-work-list">{workItems.map(item => <article key={item.id} className="tax-notices-work-item"><div className="tax-notices-work-item-head"><div><strong>{item.title}</strong><small>Priorité {item.priority}/10 · {item.due_date ? `Échéance ${item.due_date}` : 'Sans échéance'} · {teamMembers.find(person => person.auth_user_id === item.assigned_to)?.nom || (item.assigned_to ? 'Collaborateur affecté' : 'Non affectée')}</small></div><div className="tax-notices-work-controls"><select aria-label={`Affectation de ${item.title}`} value={item.assigned_to || ''} disabled={workSaving} onChange={event => saveWorkItem(item, { assigned_to: event.target.value })}><option value="">Non affectée</option>{teamMembers.map(person => <option key={person.id} value={person.auth_user_id}>{person.nom}</option>)}</select><select aria-label={`Statut de ${item.title}`} value={item.status} disabled={workSaving} onChange={event => saveWorkItem(item, { status: event.target.value })}><option value="a_traiter">À traiter</option><option value="en_cours">En cours</option><option value="en_attente">En attente</option><option value="terminee">Terminée</option></select></div></div>
+          <div className="tax-notices-work-list">{workItems.filter(item => String(item.client_id) === String(selectedRow.novacabClientId)).map(item => <article key={item.id} className="tax-notices-work-item"><div className="tax-notices-work-item-head"><div><strong>{item.title}</strong><small>Priorité {item.priority}/10 · {item.due_date ? `Échéance ${item.due_date}` : 'Sans échéance'} · {teamMembers.find(person => person.auth_user_id === item.assigned_to)?.nom || (item.assigned_to ? 'Collaborateur affecté' : 'Non affectée')}</small></div><div className="tax-notices-work-controls"><select aria-label={`Affectation de ${item.title}`} value={item.assigned_to || ''} disabled={workSaving} onChange={event => saveWorkItem(item, { assigned_to: event.target.value })}><option value="">Non affectée</option>{teamMembers.map(person => <option key={person.id} value={person.auth_user_id}>{person.nom}</option>)}</select><select aria-label={`Statut de ${item.title}`} value={item.status} disabled={workSaving} onChange={event => saveWorkItem(item, { status: event.target.value })}><option value="a_traiter">À traiter</option><option value="en_cours">En cours</option><option value="en_attente">En attente</option><option value="terminee">Terminée</option></select></div></div>
             {(item.priority >= 7 || (item.due_date && item.due_date < new Date().toISOString().slice(0,10) && item.status !== 'terminee')) && <div className="tax-notices-work-alert"><AlertCircle size={14}/>{item.priority >= 7 ? 'Priorité élevée' : 'Échéance dépassée'}{item.due_date && item.due_date < new Date().toISOString().slice(0,10) && item.status !== 'terminee' ? ' · En retard' : ''}</div>}
             {item.description && <p>{item.description}</p>}
             <div className="tax-notices-work-comments">{(workComments[item.id] || []).map(comment => <p key={comment.id}><span>{comment.body}</span><small>{new Date(comment.created_at).toLocaleString('fr-FR')}</small></p>)}<form onSubmit={event => { event.preventDefault(); addWorkComment(item.id); }}><input value={commentDrafts[item.id] || ''} onChange={event => setCommentDrafts(current => ({ ...current, [item.id]: event.target.value }))} maxLength={4000} placeholder="Ajouter un commentaire…"/><button type="submit" disabled={workSaving || !String(commentDrafts[item.id] || '').trim()}>Commenter</button></form></div>
-          </article>)}{!workItems.length && <p className="tax-notices-muted">Aucune action de suivi NOVACAB créée pour ce dossier.</p>}</div>
+          </article>)}{!workItems.some(item => String(item.client_id) === String(selectedRow.novacabClientId)) && <p className="tax-notices-muted">Aucune action de suivi NOVACAB créée pour ce dossier.</p>}</div>
         </>}
-      </section></section>}
-      {calendar.length > 0 && <section className="tax-notices-calendar"><h2><CalendarDays size={18}/> Prochaines échéances importées</h2><div>{calendar.slice().sort((a,b) => String(a.date).localeCompare(String(b.date))).slice(0,8).map((item,index) => <article key={`${item.date}-${index}`}><strong>{dateLabel(item.date)}</strong><span>{item.titre}</span><small>{item.jours === undefined ? '' : item.jours < 0 ? `En retard de ${Math.abs(item.jours)} jour(s)` : item.jours === 0 ? "Aujourd'hui" : `Dans ${item.jours} jour(s)`}</small></article>)}</div></section>}
+      </section></details></section>}
+      {calendar.length > 0 && <details className="tax-notices-calendar"><summary><CalendarDays size={18}/> Prochaines échéances importées ({calendar.length})</summary><div>{calendar.slice().sort((a,b) => String(a.date).localeCompare(String(b.date))).slice(0,8).map((item,index) => <article key={`${item.date}-${index}`}><strong>{dateLabel(item.date)}</strong><span>{item.titre}</span><small>{item.jours === undefined ? '' : item.jours < 0 ? `En retard de ${Math.abs(item.jours)} jour(s)` : item.jours === 0 ? "Aujourd'hui" : `Dans ${item.jours} jour(s)`}</small></article>)}</div></details>}
       </>}
       {activeTab === 'imports' && <section className="tax-notices-imports-panel"><div className="tax-notices-section-heading"><div><span className="eyebrow">SOURCES ET TRAÇABILITÉ</span><h2>Historique des imports</h2><p>Chaque import est un instantané indépendant. Les données antérieures ne sont jamais remplacées.</p></div><button className="primary-button" onClick={() => inputRef.current?.click()} disabled={saving}><FileUp size={16}/> Importer un export</button></div>
         <div className="tax-notices-history-list">{importHistory.map(item => <article key={item.id} className={item.id === lastImport?.id ? 'current' : ''}><div><strong>Campagne {item.campaign_year || 'non précisée'}</strong><small>{new Date(item.created_at).toLocaleString('fr-FR')} · fichier source {item.source_generated_at ? new Date(item.source_generated_at).toLocaleDateString('fr-FR') : 'sans date'}</small></div><div><strong>{item.saved_count}</strong><small>dossiers conservés</small></div><div><strong>{item.ignored_count}</strong><small>ignorés selon droits</small></div><button className="secondary-button" onClick={async () => { try { await loadImport(item.id); setActiveTab('dossiers'); setSelectedSiren(null); } catch (e) { setError(e?.message || 'Chargement impossible.'); } }}>Consulter</button></article>)}{!importHistory.length && <p className="tax-notices-muted">Aucun import enregistré.</p>}</div>

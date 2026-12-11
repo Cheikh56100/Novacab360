@@ -26,7 +26,7 @@
 
 Fichier : `supabase/migrations/20261211160000_novacab_suivi_avis_workflow.sql`.
 
-**État : préparée uniquement, non exécutée.** Ne pas déployer le front-end v0.8.33 avant application et validation de la migration sur un environnement de recette.
+**État : appliquée directement au projet Supabase `ybewryneaksqhtlagvxk` le 11/12/2026.** Les tests multi-profils restent nécessaires avant mise en production.
 
 ## Recette obligatoire avant production
 
@@ -47,3 +47,11 @@ Fichier : `supabase/migrations/20261211160000_novacab_suivi_avis_workflow.sql`.
 - `node --check` du package métier réussi.
 - Transpilation syntaxique JSX TypeScript : 0 diagnostic.
 - Build Vite complet et exécution PostgreSQL de la migration non réalisés dans cet environnement.
+
+## Correctif 0.8.34 — notifications d'affectation
+
+- La notification est persistée dans `process_admin_notifications` par un trigger SQL lors d'une nouvelle affectation ou réaffectation.
+- Le canal Realtime écoute les notifications destinées à l'utilisateur connecté et les changements de la file d'actions.
+- Seule la table opérationnelle des actions est ajoutée à `supabase_realtime`. Les avis fiscaux, enregistrements détaillés et commentaires ne sont pas publiés.
+- Migration complémentaire : `20261211170000_novacab_suivi_avis_assignment_notifications.sql`.
+- Cette migration complémentaire est préparée dans le dépôt, mais n'a pas été appliquée à Supabase. Elle doit être appliquée avant de valider les notifications en environnement de recette.

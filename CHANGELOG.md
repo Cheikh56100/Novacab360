@@ -1,3 +1,47 @@
+## 0.8.35 — Cloisonnement des dossiers AGE / AGO par collaborateur
+
+- Applique dans AGE / AGO le même filtrage des dossiers que dans les autres écrans NOVACAB, dans Compta comme dans Process.
+- Les collaborateurs ne voient que les dossiers qui leur sont affectés selon les règles communes de NOVACAB ; les profils d'administration et de direction conservent leur périmètre global autorisé.
+- Les procédures enregistrées ne sont affichées que si le dossier correspondant appartient au périmètre de l'utilisateur connecté ; les lignes orphelines ou hors périmètre sont écartées de l'interface.
+- La sécurité côté base reste assurée par la politique RLS existante `pilotage_can_access_client_id` sur `pilotage_ago_records` ; aucune nouvelle migration Supabase n'est requise pour ce correctif.
+- Aucun changement des données AGO ni du workflow de validation en quatre yeux.
+
+## 0.8.34 — Suivi Avis : pilotage transversal et densification
+
+- Ajoute une vue de pilotage des actions NOVACAB dans l'onglet Dossiers, sans créer de quatrième onglet : mes actions ouvertes, actions en retard, non affectées et filtres par statut/collaborateur.
+- Ajoute les KPI d'actions en cours, en retard et non affectées à la vue d'ensemble ; les KPI Dossiers importés et Avis recensés appliquent désormais des filtres distincts.
+- Enrichit le répertoire avec responsable, statut de traitement, filtres responsable/créance/AMR, tri et pagination de 20 lignes.
+- Ajoute la synchronisation Realtime des créations/modifications d'actions et une alerte dans le module lorsqu'une action est affectée ou mise à jour pour le collaborateur connecté.
+- Rend la fiche détaillée et le calendrier repliables pour réduire la longueur de la page.
+- Remplace les couleurs hexadécimales de la feuille Suivi Avis par les tokens du Design System NOVACAB.
+- Supprime le script temporaire `patch_phase3.py` de la racine.
+- Complète le changelog avec les versions 0.8.28 à 0.8.31.
+- Ajoute une migration complémentaire préparée pour créer une notification personnelle lors d'une affectation/réaffectation et publier uniquement la file d'actions dans Realtime. Cette migration complémentaire n'est pas appliquée à Supabase.
+
+## 0.8.28 — Portail et identité NOVACAB
+
+- Améliore l'accueil du portail NOVACAB 360 et harmonise l'identité visuelle de Process et Compta.
+- Préserve la navigation bleu nuit/bleu ardoise de NOVACAB Process et les états actifs bleus.
+- Aucun changement de modèle métier ni migration Supabase.
+
+## 0.8.29 — Suivi Avis phase 1 : vue d'ensemble
+
+- Refonte de la vue d'ensemble Suivi Avis et mise en place de trois onglets : Vue d'ensemble, Dossiers et Imports.
+- Ajoute des indicateurs de pilotage et des filtres activables depuis les KPI.
+- Aucun changement Supabase.
+
+## 0.8.30 — Suivi Avis phase 2 : fiche dossier
+
+- Enrichit la fiche dossier à partir des instantanés déjà importés : identité, avis fiscaux, créances, AMR, actions source et locaux fonciers.
+- Conserve le rapprochement par SIREN et n'effectue pas de rattachement automatique en cas d'ambiguïté.
+- Aucun changement Supabase.
+
+## 0.8.31 — Suivi Avis phase 3 : historique et comparaison
+
+- Ajoute l'historique des imports et la comparaison de deux instantanés.
+- Distingue les nouveaux avis, avis modifiés, avis absents du nouvel import et dossiers absents du nouvel import.
+- Les données historiques restent conservées ; aucune migration Supabase.
+
 
 ## 0.8.26 — Harmonisation visuelle transversale
 
@@ -34,7 +78,7 @@
 - Affectation aux collaborateurs actifs du portefeuille ; l'affectation est réservée côté serveur aux profils disposant du périmètre complet.
 - Ajout de commentaires horodatés, en ajout uniquement.
 - Ajout d'une migration dédiée avec RLS sur les deux nouvelles tables ; lecture limitée au périmètre dossier et écritures exclusivement par RPC SECURITY DEFINER.
-- Aucune migration exécutée et aucune modification de la base Supabase. Recette multi-profils obligatoire avant application.
+- Migration appliquée directement au projet Supabase `ybewryneaksqhtlagvxk` le 11/12/2026. La recette multi-profils reste obligatoire avant mise en production.
 
 ### Vérifications phase 5
 - Tests ciblés phase 5, persistance et package métier : 22 réussis.
