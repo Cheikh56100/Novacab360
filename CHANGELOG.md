@@ -1,3 +1,10 @@
+## 0.8.41 — Suivi fiscal et séparation CFE / créances
+
+- Renommage de l’interface « Suivi Avis » en « Suivi fiscal » dans le menu Process, l’en-tête, les messages et l’export Excel. Le format d’import et les identifiants techniques restent inchangés pour préserver la compatibilité avec l’extension existante.
+- Dans la fiche dossier, séparation des avis CFE et de leurs PDF dans une carte dédiée « CFE », distincte de la carte « Créances et AMR ».
+- Ajout d’un filtre indépendant par impôt dans « Créances et AMR » : toutes les créances/AMR, impôts détectés dans les données, ou impôt non précisé. Les AMR sans rattachement fiscal explicite ne sont pas classés arbitrairement.
+- Les autres avis fiscaux restent visibles dans une carte distincte.
+
 ## 0.8.35 — Cloisonnement des dossiers AGE / AGO par collaborateur
 
 - Applique dans AGE / AGO le même filtrage des dossiers que dans les autres écrans NOVACAB, dans Compta comme dans Process.
@@ -106,3 +113,15 @@
 - NOVACAB retente l'intégration documentaire lors d'un nouvel import d'un JSON déjà connu, afin de réparer un transfert de PDF incomplet sans dupliquer les instantanés fiscaux.
 - Aucun changement de schéma ni nouvelle migration Supabase.
 - Contrôles : syntaxe JavaScript vérifiée ; test ciblé export CFE avec avis ancien et avis TVA exclu réussi ; validation JSON des manifestes/package.
+
+## 0.8.39 — Suppression sécurisée des imports Suivi Avis
+- Suppression des imports réservée aux administrateurs via une RPC serveur avec contrôle du portefeuille.
+- Suppression transactionnelle des PDF associés dans le bucket privé, des métadonnées et des enregistrements fiscaux liés à l'instantané.
+- Bouton « Supprimer » ajouté à chaque import dans l'historique, avec confirmation explicite.
+- Les autres imports et les dossiers clients restent inchangés.
+- Migration appliquée au projet Supabase connecté ; contrôles de présence et d'exécution à effectuer après déploiement.
+
+## 0.8.40 — Allègement de la fiche fiscale Suivi Avis
+- Suppression du cadre « SUIVI OPÉRATIONNEL » dans la fiche fiscale du dossier (création d’actions, affectations et commentaires depuis ce cadre).
+- Conservation des avis, créances, AMR, actions importées et locaux fonciers.
+- Libellé de la section repliable simplifié en « Informations fiscales et avis ».

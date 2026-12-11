@@ -155,7 +155,7 @@ export default function App() {
   const modules = [
     { id: 'compta', title: 'NOVACAB Compta', description: 'Gestion comptable, dossiers clients, suivi annuel et production.', icon: Building2, href: COMPTA_URL, available: moduleAccess.compta, tone: 'blue', tag: 'Espace collaborateur' },
     { id: 'process', title: 'NOVACAB Process', description: 'Pilotage du cabinet, administration, missions et organisation.', icon: BriefcaseBusiness, href: PROCESS_URL, available: moduleAccess.process, tone: 'violet', tag: 'Espace administration' },
-    { id: 'avis', title: 'Suivi Avis', description: 'Consultation des avis, échéances fiscales et actions à suivre.', icon: FileSearch, href: safeTarget(PROCESS_URL, 'suivi-avis'), available: moduleAccess.taxNotices, tone: 'cyan', tag: 'Module intégré à Process' },
+    { id: 'avis', title: 'Suivi fiscal', description: 'Consultation des avis fiscaux, créances, AMR, échéances et documents.', icon: FileSearch, href: safeTarget(PROCESS_URL, 'suivi-avis'), available: moduleAccess.taxNotices, tone: 'cyan', tag: 'Module intégré à Process' },
     { id: 'ago', title: 'Suivi AGE / AGO', description: 'Assemblées, échéances et suivi des formalités annuelles.', icon: CalendarCheck, href: safeTarget(PROCESS_URL, 'age-ago'), available: moduleAccess.annualFilings, tone: 'amber', tag: 'Module intégré à Process' },
   ];
 

@@ -50,7 +50,7 @@ export function buildTaxNoticeWorkbook(rows = [], metadata = {}) {
   return {
     sheets: [
       { name: 'Synthèse', filter: false, rows: [
-        ['Suivi Avis — export des résultats filtrés'],
+        ['Suivi fiscal — export des résultats filtrés'],
         ['Campagne', value(metadata.campaignYear)],
         ['Import enregistré le', value(metadata.importedAt)],
         ['Fichier source généré le', value(metadata.sourceGeneratedAt)],
