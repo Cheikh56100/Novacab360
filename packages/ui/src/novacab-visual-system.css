@@ -1,0 +1,416 @@
+/* NOVACAB 360 — socle visuel partagé, dérivé de l'identité NOVACAB Process.
+   Couche additive : ne remplace ni les règles métier ni les mises en page propres aux modules. */
+:root {
+  --nc-brand-950: #202536;
+  --nc-brand-900: #242b43;
+  --nc-brand-800: #303e66;
+  --nc-brand-700: #3e4b74;
+  --nc-brand-600: #56658e;
+  --nc-brand-500: #68769c;
+  --nc-brand-100: #eef0f8;
+  --nc-brand-050: #f7f8fb;
+  --nc-canvas: #f6f7f9;
+  --nc-surface: #ffffff;
+  --nc-border: #e9ebf0;
+  --nc-border-soft: #eff0f3;
+  --nc-text: #242b3e;
+  --nc-text-secondary: #596174;
+  --nc-muted: #858c9a;
+  --nc-success: #3b9a78;
+  --nc-warning: #c49653;
+  --nc-danger: #c87878;
+  --nc-radius-sm: 8px;
+  --nc-radius-md: 11px;
+  --nc-radius-lg: 14px;
+  --nc-shadow-card: 0 2px 8px rgba(36, 45, 61, .045);
+  --nc-shadow-float: 0 12px 30px rgba(36, 45, 61, .10);
+}
+
+/* Typographie et surfaces communes */
+body { color: var(--nc-text); background: var(--nc-canvas); }
+.page-heading h1,
+.module-placeholder h1,
+.simple-page h1,
+.panel-heading h3,
+.panel h2,
+.panel h3 { color: var(--nc-text); }
+.page-heading .eyebrow,
+.eyebrow { color: var(--nc-brand-500); }
+.panel,
+.stat-card,
+.profile-section-card,
+.client-directory,
+.module-intro,
+.build-card {
+  border-color: var(--nc-border);
+  box-shadow: var(--nc-shadow-card);
+}
+.panel { border-radius: var(--nc-radius-md); }
+.stat-card { border-radius: var(--nc-radius-md); }
+
+/* Actions communes : même bleu ardoise que Process */
+.primary-button,
+.login-submit,
+button.primary,
+button[data-variant="primary"] {
+  background-color: var(--nc-brand-700);
+  border-color: var(--nc-brand-700);
+}
+.primary-button:hover,
+.login-submit:hover,
+button.primary:hover,
+button[data-variant="primary"]:hover {
+  background-color: var(--nc-brand-800);
+  border-color: var(--nc-brand-800);
+}
+.secondary-button,
+.back-link,
+.text-button { color: var(--nc-brand-600); }
+.secondary-button:hover,
+.back-link:hover,
+.text-button:hover { color: var(--nc-brand-800); }
+
+/* Champs, filtres et zones de saisie */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  accent-color: var(--nc-brand-600);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: #8995b7;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(86, 101, 142, .12);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--nc-brand-700); }
+
+/* Navigation par onglets et filtres */
+[role="tablist"] button[aria-selected="true"],
+[role="tablist"] button.active,
+.fiscal-main-tabs button.active,
+.client-view-switch button.selected {
+  color: var(--nc-brand-800);
+  border-color: #cfd5e5;
+  background: var(--nc-brand-100);
+}
+
+/* Tableaux : contraste des en-têtes et survol discret */
+table thead th {
+  color: #788196;
+  border-bottom-color: var(--nc-border);
+}
+table tbody tr:hover { background-color: #f8f9fc; }
+table td { border-bottom-color: #f0f1f4; }
+
+/* Focus clavier visible et homogène */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #8794b7;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   NOVACAB 360 — harmonisation transversale des cinq familles d'écrans
+   Couche de présentation uniquement : aucun état, parcours ou droit modifié.
+   -------------------------------------------------------------------------- */
+:root {
+  --nc-control-height: 38px;
+  --nc-page-gutter: 28px;
+  --nc-focus-ring: 0 0 0 3px rgba(86, 101, 142, .14);
+}
+
+/* 1. Navigation, menu latéral et en-têtes */
+.sidebar {
+  background: #fff;
+  border-right-color: var(--nc-border);
+  box-shadow: 2px 0 12px rgba(36, 45, 61, .025);
+}
+.brand-mark,
+.brand-n-mark {
+  box-shadow: 0 4px 12px rgba(36, 43, 67, .13);
+}
+.nav-label {
+  color: #9299aa;
+  letter-spacing: 1.25px;
+}
+.nav-item {
+  min-height: 38px;
+  border: 1px solid transparent;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.nav-item:hover {
+  background: #f5f6fa;
+  border-color: #eceef4;
+}
+.nav-item.selected {
+  background: #eef0f8;
+  border-color: #e2e6f1;
+  color: #37466f;
+  box-shadow: inset 3px 0 0 #56658e;
+}
+.topbar {
+  min-height: 67px;
+  background: rgba(255,255,255,.97);
+  border-bottom-color: var(--nc-border);
+  box-shadow: 0 2px 9px rgba(36,45,61,.025);
+  backdrop-filter: blur(12px);
+}
+.breadcrumbs strong { color: #343d55; }
+.suite-search,
+.dossier-mode-switch,
+.profile-trigger,
+.suite-icon-button {
+  border-radius: 9px;
+}
+.suite-search:focus-within { border-color: #aab4cf; box-shadow: var(--nc-focus-ring); }
+.profile-trigger:hover,
+.suite-icon-button:hover { background: #f4f5f9; }
+.content-wrap { padding-top: 28px; }
+.page-heading { margin-bottom: 21px; }
+.page-heading h1,
+.module-placeholder h1,
+.simple-page h1 { letter-spacing: -.75px; }
+
+/* 2. Tableaux, listes et répertoires clients */
+.panel,
+.client-directory,
+.client-detail-summary,
+.client-lifecycle-panel,
+.portfolio-panel,
+.planning-board,
+.fiscal-table-panel,
+.bilans-list {
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow-card);
+}
+.client-directory-heading,
+.portfolio-toolbar,
+.panel-heading,
+.overview-panel-heading {
+  gap: 12px;
+}
+.client-table-wrap,
+.client-portfolio-table,
+.finance-table-wrap,
+.nc-table-wrap,
+.adm-table-wrap,
+.platform-table-wrap,
+.bilans-table-wrap,
+.indicator-detail-table-wrap {
+  border: 1px solid var(--nc-border-soft);
+  border-radius: 10px;
+  overflow: auto;
+  background: #fff;
+}
+table,
+.client-table,
+.client-portfolio-table,
+.finance-table,
+.nc-table,
+.adm-table,
+.platform-table,
+.bilans-main-table,
+.budget-detail-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+table thead th,
+.client-table thead th,
+.finance-table thead th,
+.nc-table thead th,
+.adm-table thead th,
+.platform-table thead th {
+  background: #f7f8fb;
+  color: #69738a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .25px;
+  border-bottom: 1px solid #e6e9f0;
+}
+table tbody td { color: #4f586c; }
+table tbody tr:last-child td { border-bottom: 0; }
+table tbody tr:hover td { background: #f8f9fc; }
+.client-table tbody tr,
+.client-portfolio-table tbody tr { transition: background-color .14s ease; }
+.client-table-identity strong,
+.vat-client-name { color: #303a54; }
+.client-directory-summary,
+.portfolio-status-grid { margin-bottom: 14px; }
+.client-detail-tabs,
+.suivi-annuel-tabs,
+.tax-section-tabs { border-radius: 11px; }
+.client-detail-tab,
+.suivi-annuel-tab,
+.tax-section-tab { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+
+/* 3. Fiches clients et formulaires */
+.client-detail-summary,
+.profile-summary,
+.profile-section-card,
+.profile-section,
+.client-detail-panel {
+  border-color: var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+}
+.client-detail-identity { gap: 14px; }
+.client-detail-avatar { box-shadow: inset 0 0 0 1px rgba(86,101,142,.08); }
+.client-detail-field,
+.profile-section-card { background: #fff; }
+form label,
+.client-detail-field label,
+.vault-form-grid label,
+.planning-form-grid label { color: #687187; }
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.vault-form-grid input,
+.vault-form-grid select,
+.vault-form-grid textarea,
+.planning-form-grid input,
+.planning-form-grid select,
+.planning-form-grid textarea {
+  min-height: var(--nc-control-height);
+  border-color: #dfe3eb;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #343d53;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+textarea { min-height: 88px; }
+input::placeholder,
+textarea::placeholder { color: #a0a7b5; }
+input:focus,
+select:focus,
+textarea:focus,
+.vault-form-grid input:focus,
+.planning-form-grid input:focus { border-color: #8995b7; box-shadow: var(--nc-focus-ring); }
+button.primary-button,
+button.primary,
+button[data-variant="primary"],
+.login-submit,
+.pops-submit {
+  min-height: 37px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(48,62,102,.14);
+}
+button.secondary-button,
+button.back-link,
+button.text-button { border-radius: 8px; }
+button:disabled { cursor: not-allowed; }
+
+/* 4. Tableaux de bord et indicateurs */
+.stats-grid,
+.dashboard-grid,
+.portfolio-status-grid { gap: 14px; }
+.stat-card,
+.overview-quality,
+.overview-actions,
+.overview-recent,
+.overview-status-panel,
+.dashboard-info-panel,
+.pilotage-chart-panel,
+.pilotage-attention {
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow-card);
+}
+.stat-card { padding: 17px 18px; }
+.stat-value { letter-spacing: -.55px; font-variant-numeric: tabular-nums; }
+.stat-label { color: #737d91; font-weight: 550; }
+.stat-icon,
+.module-icon,
+.large-module-icon { box-shadow: inset 0 0 0 1px rgba(45,55,80,.035); }
+.panel-heading h3,
+.overview-panel-heading h3 { letter-spacing: -.15px; }
+.dashboard-grid > *,
+.stats-grid > * { min-width: 0; }
+
+/* 5. Fenêtres, notifications et confirmations */
+.bilans-modal-backdrop,
+.enrich-modal-backdrop,
+.indicator-detail-backdrop,
+.platform-modal-backdrop,
+.proc-modal-backdrop,
+.pops-notice-backdrop,
+.vat-correction-backdrop,
+.vat-workflow-backdrop,
+.rev-drawer-backdrop {
+  background: rgba(25, 32, 49, .48);
+  backdrop-filter: blur(3px);
+}
+.bilans-detail-modal,
+.enrich-modal,
+.indicator-detail-dialog,
+.platform-modal,
+.proc-modal,
+.lq-dialog,
+.pp-modal {
+  border: 1px solid rgba(226,230,239,.95);
+  border-radius: 15px;
+  box-shadow: 0 22px 65px rgba(22,31,51,.22);
+}
+.bilans-modal-actions,
+.enrich-modal-actions,
+.platform-modal-actions,
+.proc-modal-actions { gap: 9px; }
+.notification-popover,
+.pops-panel,
+.suite-profile-popover,
+.vat-filter-popover-menu {
+  border: 1px solid var(--nc-border);
+  border-radius: 12px;
+  box-shadow: var(--nc-shadow-float);
+  background: #fff;
+}
+.notification-popover-head,
+.pops-head,
+.suite-profile-head { border-bottom-color: var(--nc-border-soft); }
+.notification-list,
+.pops-list { gap: 0; }
+.notification-message,
+.pops-card-top { border-bottom-color: var(--nc-border-soft); }
+.notification-message:hover,
+.pops-card-top:hover { background: #f8f9fc; }
+.notification-count { box-shadow: 0 0 0 2px #fff; }
+.pops-notice-content { border: 1px solid var(--nc-border); border-radius: 14px; box-shadow: var(--nc-shadow-float); }
+
+/* Responsive commun aux deux applications */
+@media (max-width: 900px) {
+  :root { --nc-page-gutter: 18px; }
+  .content-wrap { padding-left: var(--nc-page-gutter); padding-right: var(--nc-page-gutter); }
+  .topbar { padding-left: var(--nc-page-gutter); padding-right: var(--nc-page-gutter); }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+  :root { --nc-page-gutter: 14px; --nc-control-height: 40px; }
+  .content-wrap { padding: 19px var(--nc-page-gutter) 18px; }
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .page-heading h1 { font-size: 23px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .stat-card { min-height: 112px; padding: 13px; }
+  .topbar { padding-left: var(--nc-page-gutter); padding-right: var(--nc-page-gutter); }
+  .top-actions { gap: 7px; }
+  .suite-search { max-width: 42vw; }
+  .profile-trigger-copy { display: none; }
+  .client-directory-heading,
+  .portfolio-toolbar { align-items: stretch; flex-direction: column; }
+  .client-detail-tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .client-detail-tab { flex: 0 0 auto; }
+}
+@media print {
+  .sidebar, .topbar, .notification-anchor, .pops-anchor { display: none !important; }
+  .main-area { margin: 0 !important; width: 100% !important; }
+  .content-wrap { padding: 0 !important; }
+  .panel, .stat-card { box-shadow: none !important; }
+}

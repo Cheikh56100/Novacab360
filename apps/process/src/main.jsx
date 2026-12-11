@@ -50,6 +50,7 @@ import { checkPlatformOwner } from './platform/platformApi';
 import { resolvePlatformRoute } from './platform/platformPermissions';
 import { resolveProcessRoute } from './processRouteAccess';
 import './layout-uniform.css';
+import '../../../packages/ui/src/novacab-visual-system.css';
 
 const modules = [
   { id: 'admin-hub', title: 'Outils administratifs', desc: 'EBICS, lettres de mission, facturation électronique, lettres exceptionnelles', icon: FolderCog, color: 'blue', state: 'Actif' },

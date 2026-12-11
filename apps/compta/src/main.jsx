@@ -47,6 +47,7 @@ import './visual-dark-fixes.css';
 import './novacab-design-system.css';
 import './brand-overrides.css';
 import './layout-uniform.css';
+import '../../../packages/ui/src/novacab-visual-system.css';
 
 const NAV = [
   { id:'home', label:'Mon espace', icon:House, group:'ESPACE' },

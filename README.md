@@ -255,3 +255,8 @@ Le module Suivi Avis est accessible dans NOVACAB Process. Il importe les exports
 - Les preuves sont rapprochées par SIREN et exercice, puis conservées dans `record.externalChecks.infogreffe`. Les statuts métier et la validation quatre yeux restent inchangés.
 - Tests dédiés du parseur CSV : BOM UTF-8, séparateur point-virgule, colonnes annuelles, statuts ambigus et doublons SIREN.
 - Recette automatisée : CORE 80/80 ; Process 772 réussis, 1 ignoré ; Compta 321/321 ; total 1 172 réussis, 0 échec, 1 ignoré. Le contrôle TypeScript/JSX passe. Le build Vite Process reste à exécuter dans un environnement où les dépendances sont installées (`vite` absent ici).
+
+
+## Identité visuelle partagée
+
+Le package `@novacab/ui` fournit le socle visuel commun dérivé de NOVACAB Process. Il est chargé par les deux applications et harmonise la navigation, les tableaux/répertoires, les fiches/formulaires, les tableaux de bord, les fenêtres et les notifications. Voir `docs/PHASE-14-HARMONISATION-VISUELLE-5-ETAPES.md`.

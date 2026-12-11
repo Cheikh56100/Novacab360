@@ -170,7 +170,7 @@ export default function App() {
         <div className="module-grid">{modules.map(item => {
           const Icon = item.icon;
           return <a key={item.id} className={`module-card ${item.available ? '' : 'module-disabled'}`} href={item.available ? item.href : undefined} aria-disabled={!item.available} onClick={event => { if (!item.available) event.preventDefault(); }}>
-            <div className={`module-icon ${item.tone}`}><Icon size={23}/></div><span className="module-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.description}</p><div className="module-footer">{item.available ? <><span>Ouvrir l’espace</span><ArrowUpRight size={17}/></> : <><span>Accès réservé à l’administration</span><ShieldCheck size={16}/></>}</div>
+            <div className={`module-icon ${item.tone}`}><Icon size={23}/></div><span className="module-tag">{item.tag}</span><h3>{item.title}</h3><p>{item.description}</p><div className="module-footer">{item.available ? <><span>Ouvrir l’espace</span><ArrowUpRight size={17}/></> : <><span>Accès administrateur</span><ShieldCheck size={16}/></>}</div>
           </a>;
         })}</div>
       </section>
