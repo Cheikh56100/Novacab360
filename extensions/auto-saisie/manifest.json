@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "NOVACAB AUTO-SAISIE",
+  "short_name": "AUTO-SAISIE",
+  "version": "0.4.0",
+  "description": "Moteur comptable explicable, supervision en simulation et lecture prudente des flux MyUnisoft, sans saisie ni validation automatique.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "NOVACAB AUTO-SAISIE",
+    "default_popup": "popup.html"
+  }
+}

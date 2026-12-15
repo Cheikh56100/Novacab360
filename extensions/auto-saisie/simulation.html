@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVACAB AUTO-SAISIE — Simulation</title>
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">NOVACAB AUTO-SAISIE AI · LOT 2</p><h1>Supervision comptable — mode simulation</h1></div>
+    <span class="safe">Données fictives · aucune écriture réelle</span>
+  </header>
+  <main>
+    <section class="controls">
+      <label for="fixture-select">Scénario de test</label>
+      <select id="fixture-select" aria-label="Scénario de test"></select>
+      <p>Les données restent dans cette page et proviennent des fixtures de test de l’extension. Aucun appel réseau, stockage, ou accès à MyUnisoft n’est effectué.</p>
+    </section>
+    <div id="result" aria-live="polite"></div>
+  </main>
+  <script type="module" src="src/simulation.js"></script>
+</body>
+</html>

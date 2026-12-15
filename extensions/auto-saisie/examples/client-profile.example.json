@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "clientId": "demo-client-001",
+  "clientName": "DOSSIER DEMO NOVACAB",
+  "nafCode": "9602A",
+  "sourceSystem": "simulation",
+  "sourceSocietyId": "",
+  "sourceFetchedAt": null,
+  "sourceAccountCount": 3,
+  "sourcePages": 1,
+  "declaredActivity": "Coiffure (exemple fictif)",
+  "verifiedActivity": "Salon de coiffure (exemple fictif)",
+  "activityEvidence": ["Procès-verbal fictif de revue du profil"],
+  "activityVerifiedAt": "2026-01-15T10:00:00.000Z",
+  "chartOfAccounts": [
+    { "code": "401DEMO", "label": "Fournisseur démo", "active": true },
+    { "code": "47100000", "label": "Compte d'attente", "active": true },
+    { "code": "51200000", "label": "Banque", "active": true }
+  ],
+  "rules": {
+    "cabinet": [],
+    "sector": [],
+    "client": [
+      {
+        "id": "client:demo-client-001:FOURNISSEUR DEMO",
+        "version": 1,
+        "matchText": "FOURNISSEUR DEMO",
+        "account": "401DEMO",
+        "status": "confirmed",
+        "confirmedBy": "collaborateur-demo",
+        "confirmedAt": "2026-01-15T10:30:00.000Z",
+        "validationEventId": "validation-demo-001",
+        "reason": "Exemple fictif : facture rapprochée et écriture confirmée."
+      }
+    ]
+  },
+  "policy": {
+    "minimumProposalConfidence": 0.9,
+    "sensitiveAmountCents": 250000,
+    "requireAttachmentAboveCents": 100000,
+    "allowedJournalCodes": ["BQ"]
+  }
+}

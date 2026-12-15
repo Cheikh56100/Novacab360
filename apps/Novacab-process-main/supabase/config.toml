@@ -1,0 +1,9 @@
+# Configuration Supabase CLI pour les fonctions Edge de Novacab Process.
+# À lier au projet Supabase partagé avec : supabase link --project-ref <PROJECT_REF>
+project_id = "novacab-process"
+
+[functions.process-myunisoft]
+verify_jwt = true
+
+[functions.process-platform-invite-user]
+verify_jwt = true

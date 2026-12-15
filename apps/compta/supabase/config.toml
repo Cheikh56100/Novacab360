@@ -1,6 +1,0 @@
-# Configuration Supabase CLI pour les fonctions Edge de Novacab Compta.
-# À lier au même projet Supabase partagé avec : supabase link --project-ref <PROJECT_REF>
-project_id = "novacab-compta"
-
-[functions.client-access-vault]
-verify_jwt = true

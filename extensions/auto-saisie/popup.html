@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVACAB AUTO-SAISIE</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><div class="mark">N</div><div><h1>NOVACAB AUTO-SAISIE</h1><p>Assistant de pré-imputation · MyUnisoft</p></div><span class="version">0.4.0</span></header>
+  <main>
+    <div class="notice"><strong>Automatisation supervisée</strong><br>Le robot lit les lignes visibles, repère les comptes d’attente et propose les imputations déjà confirmées pour ce dossier. Toute nouvelle règle doit être confirmée par un collaborateur. L’extension est verrouillée sur le dossier pilote choisi ci-dessous. Elle ne valide ni n’enregistre aucune écriture.</div>
+    <section class="pilot-lock">
+      <label for="pilot-dossier">Dossier pilote autorisé</label>
+      <input id="pilot-dossier" type="text" placeholder="Nom exact du dossier (ex. BENGAL COIFFURE)" autocomplete="off" />
+      <button id="save-pilot" class="secondary">Verrouiller ce dossier</button>
+      <small id="pilot-status">Aucun dossier pilote verrouillé : l’analyse est désactivée.</small>
+    </section>
+    <button id="scan" disabled>Analyser les écritures visibles</button>
+    <a class="button-link" href="simulation.html" target="_blank" rel="noopener">Ouvrir la supervision en simulation fictive</a>
+    <label class="button-link file-link">Importer le profil comptable JSON du dossier<input id="profile-file" type="file" accept="application/json,.json" hidden></label>
+    <button id="inspect-form" class="secondary">Inspecter les champs visibles</button>
+    <button id="copy-keyboard-inspection" class="secondary">Copier la dernière inspection clavier</button>
+    <small>Raccourci dans MyUnisoft : Alt + Maj + I (sans ouvrir le popup). Ouvre d’abord l’extension une fois pour activer le lecteur, referme-la, puis utilise le raccourci sur la liste des comptes.</small>
+    <button id="diag" class="secondary" hidden>Copier le diagnostic</button>
+    <p id="status" role="status">Connecte-toi à MyUnisoft, ouvre les flux bancaires en attente, puis lance l’analyse.</p>
+    <section id="results" hidden>
+      <div class="context"><span id="page-type">—</span><strong id="dossier">—</strong></div>
+      <div class="stats analysis-stats">
+        <div><b id="entry-count">0</b><span>Lignes lues</span></div>
+        <div><b id="suspense-count">0</b><span>Comptes 471 à analyser</span></div>
+        <div><b id="cheque-count">0</b><span>Chèques orientés 472</span></div>
+        <div><b id="suggestion-count">0</b><span>Suggestions fiables</span></div>
+      </div>
+      <section id="portfolio" hidden><h2>Vue portefeuille</h2><div class="stats"><div><b id="dossier-count">—</b><span>Dossiers détectés</span></div><div><b id="work-count">—</b><span>Avec flux à traiter</span></div><div><b id="pending-count">—</b><span>Flux en attente</span></div></div><pre id="portfolio-list"></pre></section>
+      <div class="section-heading"><h2>Préqualification des flux</h2><button id="clear-rules" class="link-button">Effacer le profil local</button></div>
+      <div id="queue"></div>
+      <button class="secondary" id="copy">Copier le rapport de contrôle</button>
+    </section>
+    <footer><strong>Confidentialité :</strong> lecture à la demande de la page active. Les règles fournisseurs/comptes sont enregistrées localement dans le navigateur. Aucun appel réseau, aucun identifiant MyUnisoft lu, aucune écriture modifiée ou validée.</footer>
+  </main>
+  <script type="module" src="src/popup.js"></script>
+</body>
+</html>
