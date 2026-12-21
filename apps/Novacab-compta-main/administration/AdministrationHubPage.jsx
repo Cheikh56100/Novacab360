@@ -45,11 +45,11 @@ const FE_FILTER_IDS = new Set(FE_FILTERS.map(item => item.id));
 const FE_FRAME_FILTERS = [...FE_FILTERS, ...LETTER_FILTERS.filter(item => item.id !== 'all' && !FE_FILTER_IDS.has(item.id))];
 
 const LETTER_STATUS_SEGMENTS = [
-  { key: 'notSpecified', label: 'À vérifier', tone: 'gray', color: '#9299a3' },
+  { key: 'notSpecified', label: 'À vérifier', tone: 'gray', color: '#a19c94' },
   { key: 'toSend', label: 'À envoyer', tone: 'red', color: '#c75b52' },
   { key: 'awaitingBoth', label: 'Attente client + expert', tone: 'amber', color: '#d5a13b' },
   { key: 'awaitingClient', label: 'Attente client', tone: 'orange', color: '#e58a45' },
-  { key: 'awaitingExpert', label: 'Attente expert', tone: 'blue', color: '#5686c5' },
+  { key: 'awaitingExpert', label: 'Attente expert', tone: 'blue', color: '#567ab3' },
   { key: 'complete', label: 'Complètes', tone: 'green', color: '#439879' },
 ];
 

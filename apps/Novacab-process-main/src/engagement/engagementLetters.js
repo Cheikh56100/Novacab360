@@ -51,6 +51,16 @@ export function normalizeLetterRow(r) {
     notes: r.notes || '',
     history: Array.isArray(r.history) ? r.history : [],
     updatedAt: r.updated_at || null,
+    signatureProvider: r.signature_provider || 'manual',
+    signatureStatus: r.signature_status || 'not_started',
+    signatureRequestId: r.signature_request_id || null,
+    signatureDocumentId: r.signature_document_id || null,
+    signatureSignerId: r.signature_signer_id || null,
+    signatureDocumentStoragePath: r.signature_document_storage_path || null,
+    signatureStartedAt: r.signature_started_at || null,
+    signatureCompletedAt: r.signature_completed_at || null,
+    signatureLastEventAt: r.signature_last_event_at || null,
+    signatureError: r.signature_error || '',
   };
 }
 

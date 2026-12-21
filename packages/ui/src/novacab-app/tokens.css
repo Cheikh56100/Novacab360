@@ -1,0 +1,14 @@
+/* NOVACAB — échelle commune de tailles et d'espacements (toutes les applications).
+   Référence : NOVACAB Compta. Les composants utilisent ces valeurs ; aucune taille de texte
+   inférieure à 12 px (lisibilité sur desktop et mobile). */
+:root{
+  --nc-fs-xs:12px;   /* libellés, en-têtes de tableau, aide, cellules */
+  --nc-fs-sm:13px;   /* champs de saisie, texte courant dense */
+  --nc-fs-md:14px;   /* texte courant */
+  --nc-fs-lg:16px;   /* sous-titres de section */
+  --nc-fs-xl:18px;   /* titres de panneau */
+  --nc-fs-2xl:22px;  /* titres de page secondaires */
+  --nc-fs-title:30px;/* titre de page */
+  --nc-sp-1:4px; --nc-sp-2:8px; --nc-sp-3:12px; --nc-sp-4:16px; --nc-sp-5:24px; --nc-sp-6:32px;
+  --nc-radius-sm:8px; --nc-radius-md:10px; --nc-radius-lg:14px;
+}

@@ -14,11 +14,12 @@ test('la passerelle documentaire est accessible depuis le menu et la fiche clien
 });
 
 test('les checklists reprennent les éléments permanents et annuels demandés',()=>{
-  for(const label of ['KBIS','STATUTS','CNI DIRIGEANTS','CNI ASSOCIÉS','ACCEPTATION MISSION','LM À JOUR','FICHE CLIENT','NOTE DE SYNTHÈSE','ATTESTATION SUR LES COMPTES ANNUELS','QUESTIONNAIRE LAB / CLIENT','COURRIERS DE RELANCES CLIENTS','KPI CLIENTS : CA / SR / CF / PROJETÉ','AGO']) assert.ok(page.includes(label),`élément manquant : ${label}`);
+  for(const label of ['KBIS','STATUTS','CNI DIRIGEANTS','CNI ASSOCIÉS','ACCEPTATION DE LA MISSION','LETTRE DE MISSION À JOUR','FICHE CLIENT','DOSSIER DE TRAVAIL BILAN / DA','NOTE DE SYNTHÈSE','ATTESTATION SUR LES COMPTES ANNUELS','FICHIER DE SUIVI DES DÉCLARATIONS FISCALES ET SOCIALES','COURRIERS DE RELANCES CLIENTS','KPI CLIENTS : CA / SR / CF / PROJETÉ','AGO']) assert.ok(page.includes(label),`élément manquant : ${label}`);
 });
 
-test('une seule saisie conforme suffit, sans validation obligatoire du chef de mission',()=>{
-  assert.match(page,/aucune validation du chef de mission n’est requise/i);
+test('le collaborateur peut renseigner lui-même les contrôles sans approbation finale du chef de mission',()=>{
+  assert.match(page,/saveItem\(key,label/);
+  assert.match(page,/Cocher \$\{label\} comme conforme/);
   assert.doesNotMatch(page,/validation finale du chef de mission|approbation du chef de mission/i);
   assert.match(sql,/documentary_checklist_audit_fn/);
 });

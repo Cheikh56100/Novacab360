@@ -83,7 +83,7 @@
 	-webkit-tap-highlight-color: transparent;
 }
 .leaflet-container a {
-	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+	-webkit-tap-highlight-color: rgba(86,122,179, 0.4);
 }
 .leaflet-tile {
 	filter: inherit;
@@ -262,10 +262,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	outline-offset: 1px;
 	}
 .leaflet-container a {
-	color: #0078A8;
+	color: #3c5886;
 	}
 .leaflet-zoom-box {
-	border: 2px dotted #38f;
+	border: 2px dotted #567ab3;
 	background: rgba(255,255,255,0.5);
 	}
 
@@ -286,7 +286,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	border-radius: 4px;
 	}
 .leaflet-bar a {
-	background-color: #fff;
+	background-color: #fffefb;
 	border-bottom: 1px solid #ccc;
 	width: 26px;
 	height: 26px;
@@ -352,7 +352,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 .leaflet-control-layers {
 	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-	background: #fff;
+	background: #fffefb;
 	border-radius: 5px;
 	}
 .leaflet-control-layers-toggle {
@@ -379,7 +379,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-control-layers-expanded {
 	padding: 6px 10px 6px 6px;
 	color: #333;
-	background: #fff;
+	background: #fffefb;
 	}
 .leaflet-control-layers-scrollbar {
 	overflow-y: scroll;
@@ -411,7 +411,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* attribution and scale controls */
 
 .leaflet-container .leaflet-control-attribution {
-	background: #fff;
+	background: #fffefb;
 	background: rgba(255, 255, 255, 0.8);
 	margin: 0;
 	}
@@ -567,7 +567,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* div icon */
 
 .leaflet-div-icon {
-	background: #fff;
+	background: #fffefb;
 	border: 1px solid #666;
 	}
 
@@ -577,7 +577,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-tooltip {
 	position: absolute;
 	padding: 6px;
-	background-color: #fff;
+	background-color: #fffefb;
 	border: 1px solid #fff;
 	border-radius: 3px;
 	color: #222;

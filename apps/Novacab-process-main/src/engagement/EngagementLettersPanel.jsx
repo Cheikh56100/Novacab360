@@ -15,7 +15,7 @@ export function StateChip({ state }) {
 }
 
 /**
- * Suivi des lettres de mission d'un client (ou d'un prospect avant la création du dossier).
+ * Suivi des lettres de mission historiques d'un client existant.
  * Pas de rédaction ni de chiffrage : seulement envoyée / signée client / signée expert, par type de lettre.
  */
 export default function EngagementLettersPanel({ ownerKind, ownerId, portefeuilleId, userId, canEdit = true, onChange }) {
@@ -32,7 +32,7 @@ export default function EngagementLettersPanel({ ownerKind, ownerId, portefeuill
     if (!ownerId) { setLoading(false); setLetters([]); return; }
     setLoading(true); setError('');
     try {
-      const rows = ownerKind === 'prospect' ? await api.listForProspect(ownerId) : await api.listForClient(portefeuilleId, ownerId);
+      const rows = await api.listForClient(portefeuilleId, ownerId);
       setLetters(rows); setMissing(false);
     } catch (e) { if (api.isMissingEngagementSchema(e)) setMissing(true); else setError(e.message || 'Chargement des lettres impossible.'); }
     finally { setLoading(false); }
@@ -47,7 +47,7 @@ export default function EngagementLettersPanel({ ownerKind, ownerId, portefeuill
   async function create(type, label = '') {
     setError('');
     try {
-      const row = await api.createLetter({ portefeuilleId, clientId: ownerKind === 'client' ? ownerId : null, prospectId: ownerKind === 'prospect' ? ownerId : null, type, label, userId });
+      const row = await api.createLetter({ portefeuilleId, clientId: ownerId, type, label, userId });
       return row;
     } catch (e) { setError(e.message || 'Ajout impossible.'); return null; }
   }
@@ -133,6 +133,12 @@ function LetterCard({ letter, canEdit, busy, onToggle, onChange, onRemove }) {
       <StateChip state={state} />
       {canEdit && <button type="button" className="eng-remove" title="Retirer du suivi" disabled={busy} onClick={() => onRemove(letter)}><Trash2 size={14} /></button>}
     </header>
+    {letter.signatureProvider === 'yousign' && <div className={`eng-yousign-state ${letter.signatureStatus || 'not_started'}`}>
+      <strong>Signature Yousign</strong>
+      <span>{({draft:'Brouillon Yousign',pending:'En attente d’envoi',ongoing:'Signature en cours',completed:'Signature terminée',declined:'Signature refusée',expired:'Demande expirée',error:'Erreur de signature'})[letter.signatureStatus] || 'Demande initialisée'}</span>
+      {letter.signatureCompletedAt && <small>Terminée le {fmtDateTime(letter.signatureCompletedAt)}</small>}
+      {letter.signatureError && <small role="alert">{letter.signatureError}</small>}
+    </div>}
     <div className="eng-steps">
       {rows.map(([field, label, checked, date, dateField]) => <div className={`eng-step ${checked ? 'done' : ''}`} key={field}>
         <label>

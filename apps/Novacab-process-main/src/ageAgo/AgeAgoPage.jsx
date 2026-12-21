@@ -2,7 +2,7 @@ import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {AlertCircle,CalendarDays,CheckCircle2,RefreshCw,Save,Search,Upload,Clock3,Scale,Users,ClipboardCheck,AlertTriangle,ChevronDown,ChevronUp,FileSpreadsheet,FileText} from 'lucide-react';
 import {supabase} from '../supabase';
 import {hasFullNovacabDossierAccess} from '../novacabMapping';
-import {getAnnualAssemblyProfile,getAnnualAssemblyDeadline,getAnnualAssemblyClosureDate,getAnnualAssemblyStatus,getAgoTargetYear,isAgoEligibleForYear,isAnnualAssemblyLate,normalizeLegalForm} from './rules';
+import {getAnnualAssemblyProfile,getAnnualAssemblyDeadline,getAnnualAssemblyClosureDate,getAnnualAssemblyStatus,getAgoTargetYear,isAgoEligibleForYear,isAnnualAssemblyLate,normalizeLegalForm} from '../../../../packages/annual-filings/src/index.js';
 import {buildAgoCollaboratorStats,summarizeAgoRows,isAgoCompleted} from './metrics';
 import './ageAgo.css';
 import {exportAgoExcel,exportAgoPdf} from './ageAgoExports';

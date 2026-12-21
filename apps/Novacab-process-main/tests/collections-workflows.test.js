@@ -36,12 +36,15 @@ test('interface encaissements propose la saisie, le rapprochement confirmé et l
   assert.match(collectionsPage, /Confirmer \{i.invoice_number\}/);
 });
 
-test('les trois passerelles sont marquées actives dans le menu', () => {
-  for (const id of ['lcbft','billing','collections']) {
+test('les anciennes passerelles facturation et encaissements restent masquées, LCB-FT est retiré du catalogue', () => {
+  for (const id of ['billing','collections']) {
     const line = main.split('\n').find(x => x.includes(`id: '${id}'`));
-    assert.ok(line, `module ${id} présent`);
+    assert.ok(line, `module historique ${id} conservé`);
     assert.match(line, /state: 'Actif'/);
+    assert.match(main, new RegExp(`HIDDEN_MODULE_IDS.*'${id}'`));
   }
+  assert.doesNotMatch(main, /id: 'lcbft'/);
+  assert.match(main, /HIDDEN_MODULE_IDS.*'lcbft'/);
 });
 
 

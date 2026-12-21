@@ -116,3 +116,5 @@ export function parseAgoCsv(input) {
 }
 
 export * from './annualAssemblyRules.js';
+
+export * from './annualAssemblyMetrics.js';

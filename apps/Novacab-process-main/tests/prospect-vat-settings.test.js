@@ -4,16 +4,15 @@ import { readFile } from 'node:fs/promises';
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('la création distingue régime déclaratif, périodicité et taux de TVA facturé', async () => {
-  const page = await read('../src/clients/ClientCreationPage.jsx');
-  const api = await read('../src/clients/clientCreationApi.js');
-  const calc = await read('../src/clients/clientBudgetCalculations.js');
-  assert.match(page, /Régime déclaratif TVA/);
-  assert.match(page, /Périodicité CA3/);
-  assert.match(page, /Taux de TVA facturé/);
-  assert.match(api, /vat_billing_rate: data\.vatBillingRate/);
-  assert.match(api, /vat_periodicity: data\.vatPeriodicity/);
-  assert.match(calc, /resolveVatBillingRate\(input\)/);
+test('la fiche client distingue le régime déclaratif, la périodicité et le taux de TVA facturé', async () => {
+  const profile = await read('../src/clients/ClientProfilePage.jsx');
+  const rules = await read('../src/clients/clientBillingRules.js');
+  assert.match(profile, /Régime TVA/);
+  assert.match(profile, /Périodicité de déclaration/);
+  assert.match(profile, /Taux de TVA facturé/);
+  assert.match(profile, /vat_billing_rate/);
+  assert.match(rules, /resolveVatBillingRate/);
+  assert.match(rules, /vatBillingRate \?\? input\.vat_billing_rate/);
 });
 
 test('la migration normalise les anciens régimes et synchronise les paramètres vers le client', async () => {
@@ -26,7 +25,7 @@ test('la migration normalise les anciens régimes et synchronise les paramètres
   assert.match(migration, /after insert or update of vat_regime, vat_periodicity, vat_due_day, vat_billing_rate, converted_client_id/i);
 });
 
-test('la fiche client permet aussi de modifier le taux facturé sans toucher au régime déclaratif', async () => {
+test('la fiche client permet de modifier le taux facturé sans toucher au régime déclaratif', async () => {
   const profile = await read('../src/clients/ClientProfilePage.jsx');
   assert.match(profile, /Taux de TVA facturé/);
   assert.match(profile, /tauxTvaFacture:Number\(profile\.legal\?\.vat_billing_rate/);

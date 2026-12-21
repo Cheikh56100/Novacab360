@@ -10,7 +10,7 @@ const fmtSiren = (s) => String(s || '').replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 
 const pcv = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1).replace('.', ',') + ' %';
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const toast = (t, undo) => {
-  const e = $('#toast'); e.innerHTML = esc(t) + (undo ? ' <a href="#" id="undo" style="color:#A9C1EC;margin-left:8px;pointer-events:auto">Annuler</a>' : '');
+  const e = $('#toast'); e.innerHTML = esc(t) + (undo ? ' <a href="#" id="undo" style="color:#c7cecc;margin-left:8px;pointer-events:auto">Annuler</a>' : '');
   e.classList.add('on'); e.style.pointerEvents = undo ? 'auto' : 'none';
   if (undo) $('#undo').onclick = (ev) => { ev.preventDefault(); undo(); e.classList.remove('on'); };
   clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), undo ? 6000 : 3000);
@@ -546,7 +546,7 @@ function dettesBlock(siren, situ) {
     ${retard.length ? `<div class="dsec bad"><div class="dsec-h"><span class="sw" style="background:#B42318"></span><b>En retard</b><span class="muted">${plural(retard.length, 'dette')} · ${eur(totalRetard)} exigibles${retard.some((l) => l.majoration > 0) ? ', majorations comprises' : ''}</span></div>
       <table class="t"><thead><tr><th>Impôt</th><th>Référence</th><th>Échéance</th><th class="r">Dû à l’origine</th><th class="r">Majoration</th><th class="r">Exigible</th></tr></thead><tbody>${retard.map(ligne).join('')}</tbody></table>
       <p class="tiny muted" style="margin:8px 0 0">La majoration est l’écart entre la dette et l’avis de mise en recouvrement qui la reprend (majoration de 5 % ou 10 % selon l’impôt, intérêts de retard, frais). Tant qu’aucun avis n’est émis, elle n’est pas encore connue. Rapprochement indicatif, par montant : à confirmer sur impots.gouv.</p></div>` : ''}
-    ${aVenir.length ? `<div class="dsec"><div class="dsec-h"><span class="sw" style="background:#7A7F8C"></span><b>À venir</b><span class="muted">${plural(aVenir.length, 'échéance')} · ${eur(totalAVenir)}</span></div>
+    ${aVenir.length ? `<div class="dsec"><div class="dsec-h"><span class="sw" style="background:#7a8c86"></span><b>À venir</b><span class="muted">${plural(aVenir.length, 'échéance')} · ${eur(totalAVenir)}</span></div>
       <table class="t"><thead><tr><th>Impôt</th><th>Référence</th><th>Échéance</th><th class="r">Montant</th><th>Paiement prévu</th></tr></thead><tbody>${aVenir.map((l) => { const av = A.c.N.find((a) => a.siren === siren && new RegExp(a.taxe === 'TF' ? 'TF|FONCI' : 'CFE', 'i').test(l.impot) && String(a.annee) === String(l.annee) && (!l.commune || !a.commune || l.commune.toUpperCase().replace(/[^A-Z]/g, '') === a.commune.toUpperCase().replace(/[^A-Z]/g, ''))); return `<tr><td><b>${esc(l.impot)}</b> ${esc(l.annee)}${l.commune ? `<div class="tiny muted">${esc(l.commune)}</div>` : ''}</td><td class="small">${esc(l.reference || '')}</td><td>${esc(l.dateLimite)}${l.jours !== null && l.jours >= 0 ? `<div class="tiny muted">dans ${plural(l.jours, 'jour')}</div>` : ''}</td><td class="r num">${eur2(l.montant)}</td><td>${av ? (av.prel === 'OUI' ? '<span class="pill ok">Prélevée à l’échéance</span>' : av.prel === 'MENSUEL' ? '<span class="pill">Mensualisé</span>' : av.prel === 'NON' ? '<span class="pill acc">À payer par le client</span>' : '') : '<span class="tiny muted">—</span>'}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
     ${payTF.length || payees.length ? `<div class="dsec ok"><div class="dsec-h"><span class="sw" style="background:var(--ok)"></span><b>Payé récemment</b><span class="muted">${plural(payTF.length + payees.length, 'paiement')}</span></div>
       <table class="t"><thead><tr><th>Impôt</th><th>Référence</th><th>Payé le</th><th class="r">Montant</th><th>Mode</th></tr></thead><tbody>${payTF.map((r) => `<tr><td><b>${esc(r.impot)}</b> ${esc(r.periode || r.anneeLue)}${r.commune ? `<div class="tiny muted">${esc(r.commune)}${r.nic ? ' · NIC ' + esc(r.nic) : ''}</div>` : ''}</td><td class="small">${esc(r.reference || '')}</td><td>${esc(r.datePaiement)}</td><td class="r num ok">${eur2(num(r.montant))}</td><td class="small">${esc(r.nature || '')}</td></tr>`).join('')}${payees.map((l) => `<tr><td><b>${esc(l.impot)}</b> ${esc(l.annee)}</td><td class="small">${esc(l.reference || '')}</td><td>${esc(l.date || '')}</td><td class="r num ok">${eur2(l.montant)}</td><td class="small">${esc(l.nature || '')}</td></tr>`).join('')}</tbody></table></div>` : ''}
@@ -1501,29 +1501,29 @@ function bilanCanvas(b, nom) {
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const borne = (t, max) => { if (x.measureText(t).width <= max) return t; let s = t; while (s.length > 3 && x.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; };
   x.fillStyle = '#F6F6F3'; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#1F3B6E'; x.fillRect(0, 0, W, 10);
+  x.fillStyle = '#424b48'; x.fillRect(0, 0, W, 10);
   rr(64, 54, 52, 52, 13); x.fill();
   x.strokeStyle = '#FFFFFF'; x.lineWidth = 3.2; x.lineJoin = 'round'; x.lineCap = 'round';
   const P = (px, py) => [64 + 10 + px * 1.33, 54 + 10 + py * 1.33];
   x.beginPath(); x.moveTo(...P(7, 3)); x.lineTo(...P(14, 3)); x.lineTo(...P(18, 7)); x.lineTo(...P(18, 21)); x.lineTo(...P(7, 21)); x.closePath(); x.stroke();
   x.beginPath(); x.moveTo(...P(10, 13)); x.lineTo(...P(12, 15)); x.lineTo(...P(16, 11)); x.stroke();
-  x.textBaseline = 'alphabetic'; x.fillStyle = '#16181D';
+  x.textBaseline = 'alphabetic'; x.fillStyle = '#181b1a';
   x.font = `700 30px ${F}`; x.fillText('Suivi Avis', 132, 91);
   x.font = `700 50px ${F}`; x.fillText(borne(`Campagne taxe foncière et CFE ${b.annee}`, W - 128), 64, 194);
-  x.fillStyle = '#4B5060'; x.font = `400 26px ${F}`; x.fillText(borne(nom || 'Le bilan de notre cabinet', W - 128), 64, 238);
+  x.fillStyle = '#505b57'; x.font = `400 26px ${F}`; x.fillText(borne(nom || 'Le bilan de notre cabinet', W - 128), 64, 238);
   const T = bilanTuiles(b), n = T.length || 1, gap = 20, tw = (W - 128 - gap * (n - 1)) / n, ty = 284, th = 206;
   T.forEach(([v, lib, ton], i) => {
     const X = 64 + i * (tw + gap);
     x.fillStyle = '#FFFFFF'; rr(X, ty, tw, th, 16); x.fill(); x.strokeStyle = '#E4E3DD'; x.lineWidth = 1.5; x.stroke();
     let px = 62; x.font = `700 ${px}px ${F}`; while (px > 30 && x.measureText(v).width > tw - 44) { px -= 2; x.font = `700 ${px}px ${F}`; }
-    x.fillStyle = ton === 'bad' ? '#B42318' : '#1F3B6E'; x.fillText(v, X + 22, ty + 86);
-    x.fillStyle = '#4B5060'; x.font = `400 21px ${F}`;
+    x.fillStyle = ton === 'bad' ? '#B42318' : '#424b48'; x.fillText(v, X + 22, ty + 86);
+    x.fillStyle = '#505b57'; x.font = `400 21px ${F}`;
     const lignes = []; let cur = '';
     for (const mot of lib.split(' ')) { const essai = cur ? cur + ' ' + mot : mot; if (x.measureText(essai).width > tw - 44 && cur) { lignes.push(cur); cur = mot; } else cur = essai; }
     if (cur) lignes.push(cur);
     lignes.slice(0, 3).forEach((l, k) => x.fillText(l, X + 22, ty + 126 + k * 28));
   });
-  x.fillStyle = '#6A6F7C'; x.font = `400 20px ${F}`; x.fillText('Chiffres d’ensemble du cabinet, sans aucune donnée de client', 64, 556);
+  x.fillStyle = '#6b7b76'; x.font = `400 20px ${F}`; x.fillText('Chiffres d’ensemble du cabinet, sans aucune donnée de client', 64, 556);
   return cv;
 }
 function pageBilan() {

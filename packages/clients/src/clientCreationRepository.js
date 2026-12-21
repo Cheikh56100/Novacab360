@@ -54,23 +54,6 @@ export function createClientCreationRepository({ supabase, defaultSettings, incl
       if (budgetResult.error) throw new Error(`Le dossier client est créé, mais la synchronisation de son budget a échoué : ${budgetResult.error.message || 'erreur inconnue'}. Relancez la validation pour réessayer.`);
       return clientResult.data;
     },
-    async rejectClientOpening(prospectId, note) {
-      const { data, error } = await need().rpc('pilotage_reject_client_opening', { p_prospect_id: prospectId, p_note: note });
-      if (error) throw error;
-      return data;
-    },
-    async loadApprovalSettings() {
-      const { data, error } = await need().from('ldm_settings').select('approver_roles,allow_self_approval').limit(1).maybeSingle();
-      if (error) throw error;
-      return data ? { approverRoles: data.approver_roles || defaultSettings.approverRoles, allowSelfApproval: !!data.allow_self_approval, stored: true } : { ...defaultSettings, stored: false };
-    },
-    async saveApprovalSettings(s) {
-      const row = { approver_roles: s.approverRoles, allow_self_approval: !!s.allowSelfApproval, updated_at: now() };
-      const { data: existing, error: readError } = await need().from('ldm_settings').select('portefeuille_id').limit(1).maybeSingle();
-      if (readError) throw readError;
-      const query = existing ? need().from('ldm_settings').update(row).eq('portefeuille_id', existing.portefeuille_id) : need().from('ldm_settings').insert(row);
-      const { error } = await query;
-      if (error) throw error;
-    },
+
   };
 }

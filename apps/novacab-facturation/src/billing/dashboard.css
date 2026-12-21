@@ -1,0 +1,35 @@
+.dashboard-page{--dashboard-accent:var(--accent)}
+.dashboard-filter{display:flex;align-items:end;gap:14px;flex-wrap:wrap;padding:16px 18px;margin:18px 0;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.dashboard-filter label{display:flex;flex-direction:column;gap:6px;min-width:170px}
+.dashboard-filter label span{font-size:12px;font-weight:750;color:var(--muted)}
+.dashboard-filter input,.dashboard-filter select{min-height:40px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.dashboard-period-note{margin-left:auto;padding:0 0 10px;color:var(--muted);font-size:12px}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.dashboard-kpi{display:flex;flex-direction:column;gap:8px;min-width:0;padding:19px;border:1px solid var(--border);border-radius:13px;background:var(--surface);box-shadow:0 2px 9px color-mix(in srgb,var(--text) 4%,transparent)}
+.dashboard-kpi>span{font-size:12px;font-weight:700;color:var(--muted)}
+.dashboard-kpi strong{font-size:clamp(20px,2.1vw,28px);line-height:1.15;letter-spacing:-.5px;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dashboard-kpi small{font-size:12px;line-height:1.45;color:var(--muted)}
+.dashboard-kpi-alert{border-color:color-mix(in srgb,var(--nc-danger,#bd5b54) 25%,var(--border))}
+.dashboard-panels{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;margin-bottom:14px}
+.dashboard-panel{padding:20px;margin-bottom:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface);min-width:0}
+.dashboard-panels .dashboard-panel{margin-bottom:0}
+.dashboard-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}
+.dashboard-panel-heading h3{margin:0 0 5px;color:var(--text);font-size:14px}
+.dashboard-panel-heading p{margin:0;color:var(--muted);font-size:12px}
+.dashboard-month-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;min-height:220px;align-items:end;padding-top:12px}
+.dashboard-month-column{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;min-width:0;height:210px}
+.dashboard-month-bar-wrap{height:145px;width:100%;display:flex;align-items:end;justify-content:center;border-bottom:1px solid var(--border)}
+.dashboard-month-bar{width:min(28px,75%);min-height:3px;border-radius:5px 5px 0 0;background:var(--dashboard-accent);opacity:.86}
+.dashboard-month-bar.negative{background:var(--nc-danger,#bd5b54)}
+.dashboard-month-column b{font-size:12px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;transform:scale(.88)}
+.dashboard-month-column span{font-size:12px;color:var(--muted);text-transform:capitalize}
+.dashboard-ranking{display:flex;flex-direction:column;gap:13px}
+.dashboard-rank>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.dashboard-rank span{font-size:12px;color:var(--text);overflow-wrap:anywhere}
+.dashboard-rank b{font-size:12px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dashboard-track{height:7px;overflow:hidden;border-radius:10px;background:var(--surface-soft)}
+.dashboard-track i{display:block;height:100%;border-radius:10px;background:var(--dashboard-accent)}
+.dashboard-empty{font-size:12px;color:var(--muted);padding:20px 0}
+.dashboard-footnote{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 2px 20px}
+@media(max-width:1050px){.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-panels{grid-template-columns:1fr}}
+@media(max-width:650px){.dashboard-filter{align-items:stretch}.dashboard-filter label{min-width:100%}.dashboard-period-note{margin-left:0;padding:0}.dashboard-kpis{grid-template-columns:1fr 1fr;gap:8px}.dashboard-kpi{padding:13px}.dashboard-kpi strong{font-size:19px}.dashboard-panel{padding:15px}.dashboard-month-chart{gap:3px}.dashboard-month-column b{font-size:12px;transform:scale(.78)}.dashboard-month-column span{font-size:12px}}

@@ -41,9 +41,13 @@ test('la reprise conserve l’historique et date la reprise effective', () => {
 
 test('le taux de TVA facturé est conservé dans les prospects Compta', async () => {
   const { readFile } = await import('node:fs/promises');
+  const mapping = await readFile(new URL('../../packages/clients/src/clientProspects.js', import.meta.url), 'utf8');
+  const repository = await readFile(new URL('../../packages/clients/src/clientCreationRepository.js', import.meta.url), 'utf8');
   const api = await readFile(new URL('./src/clients/clientCreationApi.js', import.meta.url), 'utf8');
-  assert.match(api, /vat_billing_rate: data\.vatBillingRate/);
-  assert.match(api, /vatBillingRate: r\.vat_billing_rate/);
+  assert.match(api, /createClientCreationRepository/);
+  assert.match(mapping, /vat_billing_rate: data\.vatBillingRate/);
+  assert.match(mapping, /vatBillingRate: r\.vat_billing_rate/);
+  assert.match(repository, /pilotage_sync_initial_client_budget/);
 });
 
 test('le KPI par chef de mission exclut les budgets suspendus comme Process', async () => {

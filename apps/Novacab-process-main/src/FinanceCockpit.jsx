@@ -100,7 +100,7 @@ export default function FinanceCockpit({ portefeuilleId, userId, clients, reques
         <FinKpi label="Équivalent mensuel HT" value={fmtEuro(budgetMonthlyHT)} detail="Budget annuel / 12"/>
       </div>
       <section className="panel admin-panel"><div className="panel-heading"><div><h3>Chiffre d'affaires et charges — 12 mois</h3><p>Factures émises (HT) et charges saisies, mensualisées.</p></div></div>
-        <BarChart series={[{ name: 'Chiffre d\'affaires', color: '#5b6fa6', rows: summary.revenue }, { name: 'Charges', color: '#d49a5a', rows: summary.costs }]}/>
+        <BarChart series={[{ name: 'Chiffre d\'affaires', color: '#888379', rows: summary.revenue }, { name: 'Charges', color: '#d49a5a', rows: summary.costs }]}/>
       </section>
       <section className="panel admin-panel"><div className="panel-heading"><div><h3>Alertes</h3><p>Calculées à partir des factures, des charges et des sorties de clients.</p></div></div>
         {alerts.map(a => <div key={a.id} className={`fin-alert ${a.level}`}><AlertTriangle size={15}/><span><b>{a.title}</b><small>{a.detail}</small></span></div>)}
@@ -432,10 +432,10 @@ function BarChart({ series }) {
   const max = Math.max(1, ...series.flatMap(s => s.rows.map(r => r.value)));
   const W = 720, H = 190, pad = 26, gw = (W - pad) / months.length;
   return <div className="fin-chart"><svg viewBox={`0 0 ${W} ${H + 24}`} role="img" aria-label="Chiffre d'affaires et charges sur 12 mois">
-    {[0, .5, 1].map(t => <g key={t}><line x1={pad} x2={W} y1={H - H * t} y2={H - H * t} stroke="#e8ebf0"/><text x={0} y={H - H * t + 3} fontSize="8" fill="#8790a0">{t ? `${Math.round(max * t / 1000)} k` : '0'}</text></g>)}
+    {[0, .5, 1].map(t => <g key={t}><line x1={pad} x2={W} y1={H - H * t} y2={H - H * t} stroke="#efede9"/><text x={0} y={H - H * t + 3} fontSize="8" fill="#9a958d">{t ? `${Math.round(max * t / 1000)} k` : '0'}</text></g>)}
     {months.map((m, i) => <g key={m}>
       {series.map((s, j) => { const h = H * s.rows[i].value / max; return <rect key={s.name} x={pad + i * gw + gw * (.14 + j * .36)} y={H - h} width={gw * .32} height={h} rx="2" fill={s.color}><title>{`${s.name} — ${monthLabel(m)} : ${fmtEuro(s.rows[i].value)}`}</title></rect>; })}
-      <text x={pad + i * gw + gw / 2} y={H + 14} fontSize="8" textAnchor="middle" fill="#8790a0">{monthLabel(m)}</text></g>)}
+      <text x={pad + i * gw + gw / 2} y={H + 14} fontSize="8" textAnchor="middle" fill="#9a958d">{monthLabel(m)}</text></g>)}
   </svg><div className="fin-legend">{series.map(s => <span key={s.name}><i style={{ background: s.color }}/>{s.name}</span>)}</div></div>;
 }
 

@@ -1,0 +1,30 @@
+/* NOVACAB — système de marque A : N ruban géométrique entrelacé.
+   Chantier graphique indépendant : tokens et habillage uniquement, aucune logique métier. */
+:root{
+ --nc-brand-navy:#102b49;--nc-brand-navy-2:#173e60;--nc-brand-teal:#087fce;--nc-brand-teal-bright:#07a0ef;
+ --nc-brand-ink:#243447;--nc-brand-muted:#718096;--nc-brand-canvas:#f4f7fa;--nc-brand-surface:#fff;
+ --nc-brand-border:#e3eaf0;--nc-brand-gold:#c5a15b;--nc-brand-gradient:linear-gradient(112deg,#102b49 0%,#174b6b 52%,#087fce 100%);
+ --nc-brand-radius:12px;--nc-brand-shadow:0 8px 26px rgba(16,43,73,.07);
+}
+html,body{background:var(--nc-brand-canvas)}
+/* Le bleu nuit reste réservé à la navigation ; les zones de travail restent claires. */
+:where(.sidebar,.side-nav,.app-sidebar,.ago-sidebar,[class*="sidebar"]){background-color:var(--nc-brand-navy)}
+:where(.sidebar a,.side-nav a,.app-sidebar a,[class*="sidebar"] a){color:#eaf2f8}
+:where(.sidebar .active,.side-nav .active,.app-sidebar .active,[class*="sidebar"] .active){background:rgba(8,127,206,.22);color:#fff;border-color:var(--nc-brand-teal)}
+:where(.platform-brand,.fact-brand,.ago-brand,.brand,.logo,.app-brand){color:var(--nc-brand-navy)}
+:where(.platform-brand,.fact-brand,.ago-brand,.brand,.logo,.app-brand) :where(b,span){color:inherit}
+:where(.platform-brand,.fact-brand,.ago-brand,.brand,.logo,.app-brand) :where(b span,small){color:var(--nc-brand-teal)}
+:where(.platform-logo,.fact-logo,.ago-mark,.brand-n){background:var(--nc-brand-gradient);color:#fff;border-radius:10px}
+:where(.fact-login>section,.ago-hero,.platform-hero,.welcome-banner){background:var(--nc-brand-gradient);color:#fff}
+:where(.fact-login>section h1,.ago-hero h1,.platform-hero h1,.welcome-banner h1){color:#fff}
+:where(.fact-login>section p,.ago-hero p,.platform-hero p,.welcome-banner p){color:rgba(255,255,255,.82)}
+:where(.fact-login form,.ago-login-card,.login-card){border:1px solid var(--nc-brand-border);box-shadow:var(--nc-brand-shadow);border-radius:16px}
+:where(button.primary,.btn.primary,.ago-primary,.fact-login button[type="submit"]){background:var(--nc-brand-teal);border-color:var(--nc-brand-teal);color:#fff}
+:where(button.primary:hover,.btn.primary:hover,.ago-primary:hover,.fact-login button[type="submit"]:hover){background:#0a78c4}
+:where(a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:3px solid rgba(8,127,206,.28);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+/* Marqueur de ruban dans les zones de marque textuelles des applications. */
+:where(.platform-brand,.fact-brand,.app-brand){display:inline-flex;align-items:center;gap:10px}
+:where(.platform-brand,.fact-brand,.app-brand)::before{content:"";display:inline-block;flex:0 0 34px;width:34px;height:34px;background:url('./novacab-mark.svg') center/contain no-repeat}
+:where(.brand .brand-n){background:transparent!important;color:transparent!important;position:relative;width:34px;height:34px;display:inline-block}
+:where(.brand .brand-n)::before{content:"";position:absolute;inset:0;background:url('./novacab-mark.svg') center/contain no-repeat}

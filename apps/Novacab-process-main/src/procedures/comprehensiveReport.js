@@ -7,7 +7,6 @@ export const COMPREHENSIVE_MODULES = [
   { key: 'age_ago', label: 'AGE / AGO', kind: 'activity' },
   { key: 'box', label: 'Box', kind: 'coverage' },
   { key: 'facturation_electronique', label: 'Facturation électronique', kind: 'coverage' },
-  { key: 'lcbft', label: 'LCB-FT', kind: 'coverage' },
   { key: 'lettres_mission', label: 'Lettres de mission', kind: 'coverage' },
   { key: 'maintien', label: 'Maintien de mission', kind: 'coverage' },
   { key: 'missions', label: 'Missions opérationnelles', kind: 'activity' },
@@ -105,7 +104,6 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
     if (!groups.has(id)) groups.set(id, { id, name: person.display_name || 'Collaborateur', clients: [] });
   }
 
-  const cases = latestByClient(modules.lcbftCases);
   const letters = latestByClient(modules.letters);
   const maintenance = latestByClient(modules.maintenance);
   const operationalMissions = modules.missions || [];
@@ -126,11 +124,6 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
     const ebicsRows = categoryRows('ebics');
     const boxRows = categoryRows('box');
     const eInvoiceRows = categoryRows('facturation_electronique');
-    const caseRow = cases.get(id);
-    const questionnaireRows = (modules.questionnaires || []).filter(row => caseRow && String(row.case_id) === String(caseRow.id));
-    const diligenceRows = rowsForClient(modules.diligences, id);
-    const latestQuestionnaire = [...questionnaireRows].sort((a, b) => Number(b.version_number || 0) - Number(a.version_number || 0))[0];
-    const lcbftDone = Boolean(caseRow && ['validated', 'closed'].includes(caseRow.status) && (!latestQuestionnaire || latestQuestionnaire.status === 'validated') && diligenceRows.every(row => ['completed', 'not_applicable'].includes(row.status)));
     const letter = letters.get(id);
     const maintenanceRow = maintenance.get(id);
     const operationRows = rowsForClient(operationalMissions, id).filter(row => !row.deleted_at);
@@ -143,7 +136,6 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
       ebics: ebicsRows.some(row => row.ebics_is_active !== false && row.ebics_bank_status === 'validated'),
       box: boxRows.some(row => row.status === 'completed'),
       facturation_electronique: eInvoiceRows.some(row => row.status === 'completed'),
-      lcbft: lcbftDone,
       lettres_mission: Boolean(letter && letter.status === 'signed'),
       maintien: Boolean(maintenanceRow),
     };
@@ -151,7 +143,6 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
       client, owner: ownerByClient.get(id), covered,
       detail: {
         ebics: ebicsRows, box: boxRows, facturation_electronique: eInvoiceRows,
-        lcbft: caseRow || null, questionnaire: questionnaireRows[0] || null, diligences: diligenceRows,
         lettres_mission: letter || null, maintien: maintenanceRow || null,
         missions: operationRows, reprises: takeoverRows, fins_mission: closureRows, age_ago: agoRows,
       },
@@ -198,15 +189,11 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
   const dossierRows = scoped.map(item => {
     const statusByModule = COMPREHENSIVE_MODULES.filter(module => module.kind === 'coverage').map(module => ({ key: module.key, label: module.label, done: item.covered[module.key] }));
     const ebicsBanks = item.detail.ebics.map(row => ({ bank: row.ebics_bank_name || 'Banque non renseignée', status: row.ebics_bank_status || row.status || 'Non renseigné', active: row.ebics_is_active !== false }));
-    const lcbft = item.detail.lcbft;
-    const lcbftDiligences = item.detail.diligences;
     const activeProcedures = Object.values(item.detail).flat().filter(row => row && row.due_date && row.status !== 'completed' && row.due_date < today);
     return {
       id: item.client.id, name: item.client.nom, siren: item.client.siren || '', status: item.client.statutDossier || 'actif',
       collaborator: (item.owner?.assignments || []).find(assignment => assignment.role === 'collaborateur')?.name || item.owner?.name || 'Non attribué', assignmentSummary: (item.owner?.assignments || []).map(assignment => `${assignment.roleLabel} : ${assignment.name}`).join(' · ') || 'Non attribué', ownerId: item.owner?.id || 'unassigned', assignments: item.owner?.assignments || [],
-      modules: statusByModule, ebicsBanks, lcbftStatus: lcbft?.status || 'Non ouvert',
-      lcbftRisk: lcbft?.risk_level || 'Non évalué', lcbftQuestionnaireStatus: item.detail.questionnaire?.status || 'Non renseigné', diligenceTotal: lcbftDiligences.length,
-      diligenceDone: lcbftDiligences.filter(row => ['completed', 'not_applicable'].includes(row.status)).length,
+      modules: statusByModule, ebicsBanks,
       letterStatus: item.detail.lettres_mission?.status || 'Non générée', maintenanceDecision: item.detail.maintien?.decision || 'Non renseignée', maintenanceExercise: item.detail.maintien?.exercice || '',
       missions: item.detail.missions, takeovers: item.detail.reprises, closures: item.detail.fins_mission, ageAgo: item.detail.age_ago,
       lateCount: activeProcedures.length,
@@ -218,14 +205,8 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
     for (const row of rows || []) { const value = String(row?.[field] || 'Non renseigné'); counts.set(value, (counts.get(value) || 0) + 1); }
     return [...counts.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'fr'));
   };
-  const scopedCases = (modules.lcbftCases || []).filter(row => scopedIds.has(String(row.client_id)));
-  const scopedCaseIds = new Set(scopedCases.map(row => String(row.id)));
   const scopedModuleRows = rows => (rows || []).filter(row => scopedIds.has(String(row.client_id || '')));
   const moduleBreakdowns = {
-    lcbftStatus: countByStatus(scopedCases),
-    lcbftRisk: countByStatus(scopedCases, 'risk_level'),
-    questionnaireStatus: countByStatus((modules.questionnaires || []).filter(row => scopedCaseIds.has(String(row.case_id)))),
-    diligenceStatus: countByStatus((modules.diligences || []).filter(row => scopedCaseIds.has(String(row.case_id)))),
     letterStatus: countByStatus(scopedModuleRows(modules.letters)),
     maintenanceDecision: countByStatus(scopedModuleRows(modules.maintenance), 'decision'),
     missionStatus: countByStatus(scopedModuleRows(operationalMissions)),
@@ -246,7 +227,7 @@ export function buildComprehensiveReport({ clients = [], procedures = [], collab
   if (noEbics.length) anomalies.push({ title: 'Dossiers sans procédure ou banque EBICS renseignée', count: noEbics.length, dossiers: noEbics.map(row => row.name) });
   const missingSiren = dossierRows.filter(row => !row.siren);
   if (missingSiren.length) anomalies.push({ title: 'Dossiers sans SIREN', count: missingSiren.length, dossiers: missingSiren.map(row => row.name) });
-  const actionItems = moduleStats.filter(module => !['lcbft', 'maintien'].includes(module.key) && module.kind === 'coverage' && module.remaining > 0).map(module => ({ priority: module.key === 'ebics' || module.key === 'lcbft' ? 'Haute' : 'Normale', text: `${module.remaining} dossier(s) actif(s) restent à couvrir pour ${module.label}.` }));
+  const actionItems = moduleStats.filter(module => module.key !== 'maintien' && module.kind === 'coverage' && module.remaining > 0).map(module => ({ priority: module.key === 'ebics' ? 'Haute' : 'Normale', text: `${module.remaining} dossier(s) actif(s) restent à couvrir pour ${module.label}.` }));
   const agoAction = moduleStats.find(module => module.key === 'age_ago');
   if (agoAction?.remaining > 0) actionItems.push({ priority: 'Haute', text: `${agoAction.remaining} procédure(s) AGE / AGO restent à finaliser sur les dossiers concernés.` });
   if (unassigned.length) actionItems.unshift({ priority: 'Haute', text: `Affecter ${unassigned.length} dossier(s) actif(s) à un collaborateur.` });

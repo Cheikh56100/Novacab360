@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { hasSoftwareAccess } from '@novacab/software-access';
 
 const PAGE_SIZE = 500;
 
@@ -13,7 +14,7 @@ import { isTrashedNovacabClient } from './clientStatus';
  * Toutes les requêtes utilisent la session de l'utilisateur courant et
  * restent soumises aux politiques RLS du projet Supabase Novacab.
  */
-export async function loadNovacabReferenceData(expectedUserId) {
+export async function loadNovacabReferenceData(expectedUserId, softwareSlug = 'novacab-process') {
   if (!supabase) throw new Error('La connexion Supabase n’est pas configurée.');
 
   const { data: authData, error: authError } = await supabase.auth.getUser();
@@ -33,6 +34,13 @@ export async function loadNovacabReferenceData(expectedUserId) {
     .maybeSingle();
 
   if (teamError) throw new Error(`Lecture du profil Novacab impossible : ${teamError.message}`);
+  if (!teamRow) throw new Error('Aucun profil Novacab actif n’est rattaché à ce compte.');
+  const softwareAccess = softwareSlug === 'novacab-process'
+    ? await hasSoftwareAccess(supabase, teamRow, 'novacab-process')
+    : await hasSoftwareAccess(supabase, teamRow, softwareSlug);
+  if (!softwareAccess) {
+    throw new Error('Votre cabinet ne dispose pas de la licence nécessaire pour ouvrir ce logiciel. Contactez le Super Admin NOVACAB.');
+  }
 
   // La RLS de public.clients reste la seule autorité pour le périmètre visible.
   // La projection JSON ne demande que nom, raison sociale, SIREN et SIRET.

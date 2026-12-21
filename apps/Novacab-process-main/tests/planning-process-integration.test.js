@@ -9,7 +9,7 @@ const repo = fs.readFileSync(new URL('../src/sharedTasksRepository.js', import.m
 
 test('le planning est accessible depuis le menu et l’icône calendrier du bandeau', () => {
   assert.match(main, /active==='calendar'.*PlanningPage/s);
-  assert.match(main, /onClick=\{\(\)=>go\('calendar'\)\}[^>]*><CalendarDays/);
+  assert.match(main, /onClick=\{\(\)=>\{go\('calendar'\);setNavExpanded\(false\);\}\}[^>]*><CalendarDays/);
   assert.match(main, /Planning &amp; Échéances/);
 });
 
@@ -36,5 +36,5 @@ test('le planning Process présente un état vide structuré et le pied de page 
   assert.match(planning, /planning-empty-state/);
   assert.match(planning, /Aucune tâche enregistrée/);
   assert.match(planning, /partagée avec Novacab Compta/);
-  assert.match(main, /Version 0\.6\.339/);
+  assert.match(main, /Version 0\.6\.340/);
 });

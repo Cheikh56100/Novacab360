@@ -5,14 +5,14 @@ import fs from 'node:fs';
 const main = fs.readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
 const reports = fs.readFileSync(new URL('../src/procedures/ReportsPage.jsx', import.meta.url), 'utf8');
 
-test('LCB-FT et maintien de mission sont masqués pour tous sans suppression des sources', () => {
+test('LCB-FT et maintien de mission ne sont plus accessibles ni embarqués dans Process', () => {
   assert.match(main, /HIDDEN_MODULE_IDS\s*=\s*new Set\(\[[^\]]*'lcbft'[^\]]*'maintien'/);
   assert.match(main, /const visibleModules = modules\.filter\(m => !HIDDEN_MODULE_IDS\.has\(m\.id\)\)/);
   assert.match(main, /if \(HIDDEN_MODULE_IDS\.has\(id\)\) \{ setActive\('overview'\)/);
   assert.doesNotMatch(main, /import LcbftPage from/);
   assert.doesNotMatch(main, /import MaintienMissionPage from/);
-  assert.ok(fs.existsSync(new URL('../src/lcbft/LcbftPage.jsx', import.meta.url)));
-  assert.ok(fs.existsSync(new URL('../src/maintien/MaintienMissionPage.jsx', import.meta.url)));
+  assert.equal(fs.existsSync(new URL('../src/lcbft/LcbftPage.jsx', import.meta.url)), false);
+  assert.equal(fs.existsSync(new URL('../src/maintien/MaintienMissionPage.jsx', import.meta.url)), false);
 });
 
 test('la passerelle Suivi des bilans est ajoutée au catalogue des passerelles', () => {

@@ -1,0 +1,245 @@
+/* NOVACAB Temps — mise en page propre à l'application.
+   Couleurs, typographie et composants communs viennent du socle partagé
+   (packages/ui/src/novacab-app/ et novacab-light-theme / brand-system), comme NOVACAB Compta et Process.
+   Cette feuille ne contient que de la structure et des jetons de couleur. */
+
+*{box-sizing:border-box}
+body{margin:0;font-size:14px;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh}
+
+/* Barre supérieure blanche */
+.topbar{height:74px;background:var(--surface);color:var(--text);display:flex;align-items:center;padding:0 30px;gap:22px;border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.brand-n{width:42px;height:42px;object-fit:contain;display:block;background:transparent}
+.brand b{font-size:18px;letter-spacing:-.6px;color:var(--text)}
+.brand b span{color:var(--accent)}
+.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:1.4px;font-weight:700}
+.product-name{font-size:12px;font-weight:800;letter-spacing:1.8px;color:var(--text-2);border-left:1px solid var(--border);padding-left:22px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:15px}
+.user-name{font-size:12px;color:var(--text)}
+.icon-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);display:grid;place-items:center}
+.icon-btn:hover{background:var(--surface-hover)}
+
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 74px)}
+.sidebar{padding:25px 14px}
+.side-label{font-size:12px;letter-spacing:1.4px;font-weight:800;padding:8px 11px;color:var(--nav-label,var(--muted))}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;border:0;border-radius:9px;padding:12px;margin:6px 0 25px;font-size:12px;font-weight:700;text-align:left}
+.side-note{margin:8px 9px;padding:12px;border-radius:10px;font-size:12px;display:flex;gap:9px;align-items:flex-start}
+.side-note svg{flex:none}
+
+.main{padding:30px clamp(18px,3vw,42px) 55px;max-width:1600px;width:100%;margin:auto;color:var(--text)}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:23px}
+.eyebrow,.section-label{font-size:12px;letter-spacing:1.3px;font-weight:800;color:var(--accent-text)}
+.page-head h1{font-size:30px;line-height:1.2;letter-spacing:-1px;margin:6px 0;color:var(--text)}
+.page-head p{font-size:12px;color:var(--muted);margin:0}
+.head-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+/* Boutons : principal turquoise, secondaire blanc à bordure fine */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;min-height:39px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-text)}
+.btn.secondary{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn.secondary:hover,.week-nav button:hover{background:var(--surface-hover)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.text-button{border:0;background:transparent;color:var(--accent-text);font-size:12px;font-weight:700}
+
+.feedback{padding:11px 14px;border-radius:9px;font-size:12px;margin-bottom:15px;display:flex;justify-content:space-between;border:1px solid var(--border)}
+.feedback button{border:0;background:none;font-size:18px;color:inherit}
+.feedback.error{background:var(--nc-danger-soft);color:var(--nc-danger);border-color:transparent}
+.feedback.success{background:var(--nc-success-soft);color:var(--nc-success);border-color:transparent}
+
+/* Cartes et panneaux blancs */
+.week-card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.week-card{padding:21px 23px;margin-bottom:24px}
+.week-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.week-top h2{font-size:18px;margin:5px 0 0;color:var(--text)}
+.week-nav{display:flex;gap:6px}
+.week-nav button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:8px 11px;color:var(--text);font-size:12px;font-weight:650}
+.week-nav button svg{width:16px;height:16px;vertical-align:middle}
+
+.progress-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0 14px}
+.progress-stats div{display:grid;gap:5px}
+.progress-stats span{font-size:12px;color:var(--muted)}
+.progress-stats b{font-size:22px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;color:var(--text)}
+.progress,.day-bar{height:9px;background:var(--surface-hover);border-radius:10px;overflow:hidden}
+.day-bar{height:6px;border-radius:8px}
+.progress span,.day-bar span{height:100%;display:block;background:var(--accent);border-radius:10px}
+.week-status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.good,.validated{color:var(--nc-success);display:inline-flex;gap:6px;align-items:center}
+.warn{color:var(--nc-warning);display:inline-flex;gap:6px;align-items:center}
+
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.section-title h2{font-size:18px;margin:0;color:var(--text)}
+.section-title span{font-size:12px;color:var(--muted)}
+
+.day-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:24px}
+.day-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:13px;min-width:0}
+.day-card.complete{border-color:var(--nc-success-soft)}
+.day-card.complete .day-head svg{color:var(--nc-success)}
+.day-card.weekend{background:var(--surface-soft);border-style:dashed}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;text-transform:capitalize;color:var(--text)}
+.day-head svg{color:var(--nc-warning)}
+.day-hours{font-size:21px;font-weight:750;margin:12px 0 9px;font-variant-numeric:tabular-nums;color:var(--text)}
+.day-hours small{font-size:12px;color:var(--muted);font-weight:500}
+.missing{display:block;color:var(--nc-warning);font-size:12px;margin-top:9px}
+.absence-chip{margin-top:8px;background:var(--nc-warning-soft);color:var(--nc-warning);padding:5px 7px;border-radius:6px;font-size:12px}
+.weekend-label{font-size:12px;color:var(--muted);font-weight:600}
+
+.columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:14px}
+.panel{padding:17px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.panel-head h2{font-size:16px;margin:0;color:var(--text)}
+.panel-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.small{padding:7px 10px;min-height:32px}
+
+.entry-list{display:grid}
+.entry-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--border-soft);min-width:0}
+.entry-icon{width:32px;height:32px;border-radius:8px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;flex:none}
+.entry-copy{display:grid;gap:3px;min-width:0;flex:1}
+.entry-copy b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.entry-copy span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry-row strong{font-size:12px;white-space:nowrap;color:var(--text)}
+.delete{border:0;background:transparent;color:var(--muted);padding:6px}
+.delete:hover{color:var(--nc-danger)}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+
+.timer-panel label,.form-grid label{display:grid;gap:6px;font-size:12px;font-weight:650;color:var(--text-2);margin-bottom:12px}
+.timer-panel input,.form-grid input,.form-grid select{width:100%;height:39px;border:1px solid var(--border);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--text);min-width:0}
+.timer-value{font-size:38px;letter-spacing:1px;font-weight:750;text-align:center;padding:13px 0;font-variant-numeric:tabular-nums;color:var(--text)}
+.full{width:100%}
+
+.absence-list{padding:4px 17px}
+.absence-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-soft)}
+.absence-row:last-child{border:0}
+.absence-row div{display:grid;gap:3px}
+.absence-row b{font-size:12px;color:var(--text)}
+.absence-row span{font-size:12px;color:var(--muted)}
+
+.validate-row{margin-top:19px;padding:17px 19px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.validate-row div{display:grid;gap:4px}
+.validate-row b{font-size:13px;color:var(--text)}
+.validate-row span{font-size:12px;color:var(--muted)}
+
+/* Fenêtres modales */
+.overlay{position:fixed;inset:0;background:rgba(16,43,73,.45);display:grid;place-items:center;padding:18px;z-index:20}
+.modal{width:min(650px,100%);background:var(--surface);border-radius:15px;padding:24px;box-shadow:0 25px 70px rgba(16,43,73,.18);max-height:min(88vh,760px);overflow:auto;color:var(--text)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border-soft)}
+.modal-head h2{font-size:20px;letter-spacing:-.3px;margin:0;color:var(--text)}
+.modal-head button{width:36px;height:36px;border-radius:9px;background:var(--surface-soft);border:0;font-size:26px;line-height:1;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;align-items:start}
+.form-grid .wide{grid-column:1/-1}
+.form-grid label{gap:8px;margin:0 0 5px;font-size:12px;font-weight:700;line-height:1.35}
+.form-grid label input,.form-grid label select{height:44px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:500}
+.form-grid label input:focus,.form-grid label select:focus,.timer-panel input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.form-grid label.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-soft);color:var(--text)}
+.form-grid label.check input{width:18px;height:18px;min-height:18px;accent-color:var(--accent)}
+.form-grid .check{display:flex;align-items:center;gap:8px}
+.form-grid .check input{width:16px;height:16px}
+.modal-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:10px;padding-top:14px;border-top:1px solid var(--border-soft)}
+.modal-actions .btn{min-height:43px;padding-inline:18px}
+.btn:focus-visible,.week-nav button:focus-visible,.nav-item:focus-visible,.icon-btn:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+
+.timer-target{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);margin-bottom:12px}
+.timer-target span{font-size:12px;color:var(--muted)}
+.timer-target b{font-size:12px;color:var(--text)}
+
+.message-screen{min-height:100vh;display:grid;place-items:center;padding:25px;background:var(--bg)}
+.message-screen>div{max-width:480px;background:var(--surface);padding:35px;border-radius:16px;border:1px solid var(--border)}
+.message-screen h1{font-size:24px;margin:25px 0 8px;color:var(--text)}
+.message-screen p{font-size:13px;color:var(--muted)}
+.message-screen a{color:var(--accent-text);font-size:12px;font-weight:700}
+
+/* Répartition et rapports */
+.distribution-panel{overflow:hidden}
+.distribution-table{overflow-x:auto}
+.distribution-table table{width:100%;border-collapse:collapse;min-width:500px}
+.distribution-table th,.distribution-table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border-soft);font-size:12px;color:var(--text)}
+.distribution-table th{color:var(--muted);background:var(--surface-soft);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.distribution-table tr:last-child td{border-bottom:0}
+.reports-area{display:grid;gap:14px}
+.report-head{align-items:end}
+.report-filters{display:flex;gap:8px;align-items:center}
+.report-filters select,.report-filters input{height:42px;border:1px solid var(--border);border-radius:8px;padding:0 10px;background:var(--surface);color:var(--text)}
+.report-stats{margin:0}
+.reports-area .section-title{margin-top:8px}
+.reports-area .empty{padding:18px}
+
+/* Barre latérale compacte (≥ 701 px) : repliée, elle s'ouvre au survol */
+@media (min-width:701px){
+  .layout{grid-template-columns:76px minmax(0,1fr)}
+  .layout>.sidebar{width:76px;position:relative;padding:22px 8px;overflow:hidden;transition:width .18s ease;z-index:12}
+  .layout>.sidebar:hover,.layout>.sidebar:focus-within{width:235px;position:absolute;inset:74px auto 0 0;box-shadow:12px 0 30px rgba(16,43,73,.12)}
+  .layout>.sidebar .side-label,.layout>.sidebar .side-note{display:none}
+  .layout>.sidebar .nav-item{width:48px;height:48px;justify-content:center;padding:0;margin:0 auto;font-size:0}
+  .layout>.sidebar:hover .side-label,.layout>.sidebar:focus-within .side-label,.layout>.sidebar:hover .side-note,.layout>.sidebar:focus-within .side-note{display:flex}
+  .layout>.sidebar:hover .side-label,.layout>.sidebar:focus-within .side-label{font-size:12px}
+  .layout>.sidebar:hover .nav-item,.layout>.sidebar:focus-within .nav-item{width:auto;height:auto;justify-content:flex-start;padding:12px;margin:6px 0 25px;font-size:12px}
+}
+
+@media (max-width:1050px){
+  .layout{grid-template-columns:190px minmax(0,1fr)}
+  .day-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .columns{grid-template-columns:1fr}
+}
+
+@media (max-width:700px){
+  .topbar{height:62px;padding:0 15px}
+  .brand-n{width:36px;height:36px}
+  .brand b{font-size:14px}
+  .product-name{padding-left:12px}
+  .user-name{display:none}
+  .layout{display:block}
+  .sidebar{display:none}
+  .main{padding:20px 13px 35px}
+  .page-head{display:block}
+  .page-head h1{font-size:24px}
+  .head-actions{margin-top:15px}
+  .head-actions .btn{flex:1}
+  .progress-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .progress-stats b{font-size:19px}
+  .week-card{padding:15px}
+  .week-top h2{font-size:16px}
+  .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .day-card:last-child{grid-column:1/-1}
+  .section-title h2{font-size:17px}
+  .validate-row{align-items:flex-start;flex-direction:column}
+  .validate-row .btn{width:100%}
+  .form-grid{grid-template-columns:1fr;gap:12px}
+  .form-grid .wide,.modal-actions{grid-column:auto}
+  .modal-actions{display:grid;grid-template-columns:1fr 1.3fr}
+  .modal-actions .btn{width:100%;min-height:46px}
+  .entry-row{gap:7px}
+  .entry-copy span{max-width:46vw}
+  .report-head{display:block}
+  .report-filters{margin-top:12px}
+  .report-filters>*{flex:1;min-width:0}
+  .overlay{align-items:end;padding:0}
+  .modal{width:100%;max-height:92dvh;border-radius:18px 18px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+  .modal-head{position:sticky;top:-20px;z-index:2;background:var(--surface);padding:4px 0 14px}
+}
+
+/* 0.8.149 — Section « Ma semaine » : styles manquants, établis sur les jetons communs */
+.personal-area{display:grid;gap:14px}
+.validate-button{min-width:220px}
+.validation-note{margin:10px 0 0;font-size:var(--nc-fs-xs);color:var(--muted);line-height:1.5}
+@media (max-width:700px){.validate-button{min-width:0;width:100%}}
+
+/* 0.8.154 — Correctif de mise en page : le socle partagé déclarait .app-shell en flex et la barre latérale en position fixe,
+   ce qui plaçait la barre supérieure et la navigation côte à côte. Temps reprend un empilement normal ; la barre compacte est conservée. */
+.app-shell{display:block}
+.app-shell>.layout>.sidebar:not(:hover):not(:focus-within){position:relative;inset:auto;transform:none}
+
+/* 0.8.155 — Vérifié au rendu réel (Chromium, 1440 et 390 px).
+   1. Le socle masque .brand en dessous de 720 px (barre latérale mobile de Compta) : la marque de la barre supérieure de Temps doit rester visible.
+   2. Sous-titre de marque lisible sur fond blanc.
+   3. Bouton de déconnexion : fond clair, icône sombre.
+   4. Barre supérieure blanche. */
+.app-shell .topbar{background:var(--surface)!important;color:var(--text)!important;border-bottom-color:var(--border)!important}
+.app-shell .topbar .brand{display:flex!important}
+.app-shell .topbar .brand small{display:block!important;color:var(--muted)!important;font-size:12px}
+.app-shell .topbar .brand b,.app-shell .topbar .brand b span{color:var(--text)!important}
+.app-shell .topbar .brand b span{color:var(--accent)!important}
+.app-shell .topbar .icon-btn{background:var(--surface)!important;color:var(--text-2)!important;border:1px solid var(--border)!important}
+.app-shell .topbar .icon-btn svg{color:var(--text-2)}

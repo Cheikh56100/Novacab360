@@ -126,32 +126,31 @@ test('migration : l’état d’envoi peut être non renseigné sans changer le 
   assert.match(sql, /DEFAULT false/i);
 });
 
-test('périmètre : plus de devis, de chiffrage ni de rédaction de lettres dans l’application', () => {
-  assert.ok(!fs.existsSync(path.join(root, 'src/ldm')), 'ancien dossier src/ldm supprimé');
-  const files = ['src/main.jsx', 'src/clients/ClientCreationPage.jsx', 'src/engagement/EngagementLettersPanel.jsx', 'src/administration/AdministrationHubPage.jsx', 'src/SettingsPage.jsx'];
-  for (const f of files) {
-    const src = read(f);
-    assert.doesNotMatch(src, /calculateQuote|renderTemplate|pricing_items|ldm_templates|Imprimer \/ enregistrer le devis|Barème/, f);
-  }
+test('périmètre : pas de devis ni de rédaction de lettres ; le suivi reste dans la fiche client et Administration', () => {
+  assert.ok(!fs.existsSync(path.join(root, 'src/ldm')), 'ancien dossier devis supprimé');
+  assert.ok(fs.existsSync(path.join(root, 'src/clients/ClientCreationPage.jsx')), 'parcours de création des prospects et clients réintégré');
+  const creation = read('src/clients/ClientCreationPage.jsx');
+  assert.doesNotMatch(creation, /EngagementLettersPanel|Imprimer \/ enregistrer le devis|Barème/);
   const main = read('src/main.jsx');
-  assert.doesNotMatch(main, /EngagementLettersPage/);
-  assert.doesNotMatch(main, /go\('letters'\)/);
-  assert.ok(!fs.existsSync(path.join(root, 'src/engagement/EngagementLettersPage.jsx')), 'le suivi des lettres se gère dans Administration');
-  assert.match(main, /Création de clients/);
-  assert.doesNotMatch(main, /Prospects & offres/);
+  const profile = read('src/clients/ClientProfilePage.jsx');
+  const administration = read('src/administration/AdministrationHubPage.jsx');
+  assert.doesNotMatch(main, /EngagementLettersPage|go\('letters'\)/);
+  assert.match(profile, /EngagementLettersPanel ownerKind="client"/);
+  assert.match(administration, /StateChip/);
+  assert.doesNotMatch(main, /Prospects & offres|Imprimer \/ enregistrer le devis|Barème/);
 });
 
-test('interface : suivi accessible depuis la création de client et la fiche client', () => {
-  const creation = read('src/clients/ClientCreationPage.jsx');
-  assert.match(creation, /<EngagementLettersPanel ownerKind="prospect"/);
+test('interface : suivi des lettres accessible depuis la fiche client', () => {
   const profile = read('src/clients/ClientProfilePage.jsx');
-  assert.match(profile, /<EngagementLettersPanel ownerKind="client"/);
+  assert.match(profile, /EngagementLettersPanel ownerKind="client"/);
   assert.match(profile, /\['documents','Fiche client'/);
   assert.match(profile, /tab==='documents'&&<Section title="Lettres de mission"/);
   const panel = read('src/engagement/EngagementLettersPanel.jsx');
   for (const label of ['Envoyée au client', 'Signée par le client', 'Signée par l’expert']) assert.match(panel, new RegExp(label));
 });
 
-test('LCB-FT : les règles d’approbation ne dépendent plus de l’ancien module de lettres', () => {
-  for (const f of ['src/lcbft/QuestionnairePanel.jsx', 'src/lcbft/questionnaireLogic.js']) assert.match(read(f), /approvalSettings/);
+test('LCB-FT : les anciennes interfaces ne sont plus importées dans Process', () => {
+  for (const f of ['src/lcbft/QuestionnairePanel.jsx', 'src/lcbft/questionnaireLogic.js']) assert.equal(fs.existsSync(path.join(root, f)), false);
+  const main = read('src/main.jsx');
+  assert.doesNotMatch(main, /QuestionnairePanel|from ['"]\.\/lcbft/);
 });

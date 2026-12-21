@@ -1,0 +1,127 @@
+/* NOVACAB 360 — identité bleu marine / cyan (0.8.92)
+   Remplace tous les fonds noirs / bleu nuit / bruns par une palette bleue lumineuse.
+   Chargé EN DERNIER dans chaque application : pour changer les couleurs, modifier uniquement ces variables. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  color-scheme:light;
+  --nc-azur-900:#0a4f8f; --nc-azur-800:#0b66b3; --nc-azur-700:#0d78c9; --nc-azur-600:#1287d6;
+  --nc-azur-500:#2a9be6; --nc-azur-400:#4db3f2; --nc-azur-200:#bfe0f8; --nc-azur-100:#e4f2fd; --nc-azur-050:#f3f9fe;
+  --nc-ink:#1f3a56; --nc-ink-2:#4a647e; --nc-ink-3:#5d7389;
+  --nc-bg:#eef4fb; --nc-surface:#ffffff; --nc-line:#dbe8f3;
+  --nc-grad-side:linear-gradient(180deg,#051836 0%,#082b53 60%,#07426b 100%);
+  --nc-grad-top:linear-gradient(100deg,#061a3c,#082b53 70%,#06446d);
+  --nc-grad-hero:radial-gradient(ellipse at 75% 18%,rgba(7,160,239,.42),transparent 36%),linear-gradient(135deg,#01133b 0%,#073665 62%,#087fce 100%);
+  --nc-grad-btn:linear-gradient(100deg,#087fce,#07a0ef);
+
+  /* variables propres aux applications */
+  --bg:var(--nc-bg); --surface:var(--nc-surface); --surface-soft:#f3f8fd; --surface-hover:#eef6fc;
+  --border:var(--nc-line); --border-soft:#e6f0f8;
+  --text:var(--nc-ink); --text-2:var(--nc-ink-2); --muted:var(--nc-ink-3); --faint:#8aa0b5;
+  --accent:#087fce; --accent-soft:#e8f6ff; --accent-text:#07558f;
+  --sidebar:#061c3e; --topbar:#ffffff; --shadow:0 2px 12px rgba(13,120,201,.07);
+  --novacab-navy:#01133b; --novacab-blue:#0d78c9; --novacab-cyan:#2a9be6;
+  --navy:#061a3c; --navy2:#082b53; --teal:#0d78c9; --teal-soft:#e4f2fd;
+  /* statuts fonctionnels (succès, alerte, erreur, information) — valeurs de NOVACAB Compta */
+  --nc-success:#126b49; --nc-success-soft:#e2f5ec; --nc-warning:#8a5a00; --nc-warning-soft:#fff3d6;
+  --nc-overlay:rgba(15,35,55,.4); --nc-shadow-color:rgba(15,35,55,.08);
+  --nc-danger:#b4232a; --nc-danger-soft:#fde9ea; --nc-info:#0a5fa8; --nc-info-soft:#e1f0fc;
+  --portal-navy:#061a3c; --portal-navy-2:#082b53; --portal-blue:#0d78c9; --portal-cyan:#2a9be6; --portal-ink:#1f3a56; --portal-muted:#5d7389;
+}
+html,body,#root{background:var(--nc-bg);color:var(--nc-ink)}
+
+/* ── Barres latérales ── */
+.sidebar,.app-sidebar,.main-sidebar,.side-nav,.platform-sidebar{
+  background:var(--nc-grad-side)!important;color:#eef7fe!important;
+  border-right:1px solid rgba(7,160,239,.22)!important;box-shadow:5px 0 24px rgba(1,19,59,.10)!important}
+.sidebar .sidebar-bottom{background:transparent!important}
+.sidebar .nav-item,.platform-sidebar a,.platform-sidebar button{color:#eaf4fd}
+.sidebar .nav-item>svg,.sidebar .nav-item svg{color:#cfe8fb}
+.sidebar .nav-item:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+.sidebar .nav-item.selected,.sidebar .nav-item.active,.sidebar .nav-item[aria-current="page"],.side-active,.platform-nav.active{
+  background:#0a78c4!important;color:#fff!important;font-weight:700!important;box-shadow:0 8px 20px rgba(10,120,196,.45)!important}
+.sidebar .nav-item.selected svg,.sidebar .nav-item.active svg,.sidebar .nav-item[aria-current="page"] svg{color:#fff!important}
+.sidebar .nav-item.selected .nav-count,.sidebar .nav-item.active .nav-count{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.nav-label{color:#91b4d3!important}.nav-group-label,.sidebar small{color:#a7c5de!important}
+.product-tag{background:linear-gradient(100deg,#087fce,#07a0ef)!important;color:#fff!important;box-shadow:0 7px 18px rgba(7,160,239,.2)!important}
+.workspace-switch{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.28)!important}
+.workspace-avatar{background:rgba(255,255,255,.25)!important;color:#fff!important}
+
+/* ── En-têtes, bandeaux, écrans de connexion ── */
+.ago-top,.notice-top,.temps-topbar,.fact-header,.platform-topbar,.topbar.dark,.app-header.dark{
+  background:var(--nc-grad-top)!important;border-color:#087fce!important;color:#fff!important}
+.ago-hero,.notice-hero,.fact-login>section,.login-page .login-left,.login-left,.login-aside,.auth-brand-panel,
+.welcome-block,.platform-hero,.platform-note,.app-connections-hero{
+  background:var(--nc-grad-hero)!important;color:#fff!important}
+.auth-brand-panel:after{background:linear-gradient(120deg,#087fce,#07a0ef)!important}
+.auth-screen-branded,.auth-form-side{background:linear-gradient(135deg,#e9f4fd,#f8fbff)!important}
+
+/* ── Boutons principaux (plus aucun bouton noir) ── */
+.primary-button,.btn-primary,.btn.primary,button.primary,a.primary,.ago-primary,.notice-button,.notice-primary,.fact-primary,
+.login-submit,.auth-submit,.auth-card-branded .auth-submit,
+.sl-tabs button.active,.fact-nav button.active,.fact-nav a.active{
+  background:var(--nc-grad-btn)!important;border-color:#087fce!important;color:#fff!important}
+.primary-button:hover,.btn-primary:hover,.btn.primary:hover,button.primary:hover,.login-submit:hover,.auth-submit:hover{
+  background:#07558f!important;border-color:#07558f!important}
+.brand-mark,.brand-n,.ago-mark,.notice-mark,.fact-logo,.fact-mark,.platform-logo{
+  background:linear-gradient(145deg,#0d78c9,#2a9be6)!important;color:#fff!important}
+.icon-btn{background:#0d78c9!important;color:#fff!important}
+.tooltip,[role="tooltip"]{background:#082b53!important;color:#fff!important}
+
+/* ── Détails des écrans de connexion sur fond bleu ── */
+.login-pitch h1 em,.login-left h1 em,.auth-brand-copy h1 em,.fact-login h1 em,.login-aside h1 em,.ago-hero h1 em,.notice-hero h1 em{color:#c8ecff!important}
+.login-left:after,.login-aside:after{background:linear-gradient(110deg,#087fce,#07a0ef)!important;opacity:.7!important}
+.login-pitch .eyebrow,.login-left .eyebrow,.auth-kicker{color:#d6f0ff!important}
+.login-left svg,.login-pitch svg{color:#d6f0ff}
+
+/* ══ 0.8.92 — Formes et hiérarchie (validé sur maquette) ══ */
+:root{--nc-radius-card:22px;--nc-radius-ctl:14px;--nc-card-shadow:0 2px 12px rgba(13,120,201,.07)}
+html,body,#root,.app-shell,.main,.content,.page{background:var(--nc-bg)}
+
+/* Barre latérale : coin droit arrondi, items arrondis */
+.sidebar,.app-sidebar,.main-sidebar,.platform-sidebar{border-radius:0 28px 28px 0!important}
+.sidebar .nav-item{border-radius:14px!important;padding:11px 12px!important}
+.workspace-switch,.sidebar .user-card{border-radius:16px!important}
+
+/* Barre du haut : sans bordure, sur le fond de page */
+.topbar{background:transparent!important;border-bottom-color:transparent!important}
+.topbar .search,.topbar input[type="search"],.topbar .top-actions>button,.topbar .icon-button{background:#fff!important;border-color:transparent!important;border-radius:14px!important;box-shadow:var(--nc-card-shadow)}
+
+/* Cartes : coins 22px, ombre bleutée légère, plus de simple filet */
+.card,.panel,.stat-card,.module-card,.eng-card,.ldm-card,.pops-card,.profile-section-card,.adm-kpi,.admin-kpi,.empty-state,
+.report-dossier-card,.report-collaborator-card,.indicator-live-card,.planning-stats,.planning-stats .stat-card{
+  border-radius:var(--nc-radius-card)!important;border-color:transparent!important;box-shadow:var(--nc-card-shadow)!important}
+.planning-stats{padding:14px!important}
+.planning-stats .stat-card{box-shadow:none!important;background:#fff!important;border:1px solid #e6f0f8!important}
+.planning-stats .stat-card.selected,.planning-stats .stat-card.active,.planning-stats .stat-card[aria-pressed="true"]{box-shadow:0 0 0 2px #38b6f5,0 8px 22px rgba(13,120,201,.14)!important;border-color:transparent!important}
+.stat-value,.adm-kpi strong,.admin-kpi strong{font-family:Manrope,'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:-1px}
+.planning-stats .stat-value{font-size:40px!important}
+
+/* Indicateurs : une couleur par sens (bleu actif, rouge retard, ambre bientôt, vert terminé) */
+.stat-icon{width:42px!important;height:42px!important;border-radius:14px!important}
+.stat-icon.blue,.module-icon.blue,.large-module-icon.blue{background:var(--nc-info-soft)!important;color:var(--nc-info)!important}
+.stat-icon.rose,.stat-icon.red,.module-icon.rose,.large-module-icon.rose{background:var(--nc-danger-soft)!important;color:var(--nc-danger)!important}
+.stat-icon.violet,.stat-icon.amber,.stat-icon.orange,.module-icon.violet,.large-module-icon.violet{background:var(--nc-warning-soft)!important;color:var(--nc-warning)!important}
+.stat-icon.green,.module-icon.green,.large-module-icon.green{background:var(--nc-success-soft)!important;color:var(--nc-success)!important}
+
+/* Budget — harmonisation avec la fiche Clients NOVACAB : fond blanc, texte anthracite, dégradé très léger. */
+.budget-hero{
+  position:relative;overflow:hidden;border:1px solid #e6e8ea!important;border-radius:18px!important;color:#252a30!important;
+  background:linear-gradient(115deg,#ffffff 0%,#ffffff 68%,#f7f8f8 100%)!important;
+  box-shadow:0 5px 18px rgba(35,42,52,.045)!important;padding:25px 27px!important}
+.budget-hero :is(h1,h2,h3){color:#252a30!important;font-family:Manrope,'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:-.6px!important}
+.budget-hero :is(p,small){color:#555e65!important}
+.budget-hero .eyebrow{color:#657078!important}
+.budget-hero h1 svg{color:#168d83!important}
+.budget-hero .primary-button{background:#ffffff!important;color:#252a30!important;border:1px solid #dfe3e5!important;border-radius:11px!important;padding:11px 17px!important;box-shadow:0 2px 7px rgba(35,42,52,.05)!important}
+.budget-source-note{background:linear-gradient(110deg,#fff 0%,#fafbfb 100%)!important;color:#343b40!important;border-color:#e6e8ea!important}
+.budget-workspace-tabs button.active{background:linear-gradient(110deg,#fff,#f5f7f7)!important;color:#20272c!important;border:1px solid #dfe4e5!important;box-shadow:0 2px 7px rgba(35,42,52,.06)!important}
+.budget-workspace-tabs button{color:#4b555b!important}
+.budget-dashboard .budget-indicator-panel,.budget-dashboard .budget-section-intro,.budget-dashboard .budget-export-controls,.budget-dashboard .budget-export-cards article,.budget-dashboard .budget-indicator-kpis article{background:linear-gradient(115deg,#fff 0%,#fff 72%,#f8f9f9 100%)!important;color:#252a30!important;border-color:#e6e8ea!important}
+.budget-dashboard :is(h1,h2,h3,h4,strong,th){color:#252a30}
+.budget-dashboard .eyebrow,.budget-dashboard .budget-table-footnote{color:#59636a}
+
+/* Contrôles : 14px, segments en pastilles, état vide */
+.primary-button,.secondary-button,.ghost-button,.btn,select,textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]){border-radius:var(--nc-radius-ctl)}
+.segmented,.view-switch,.planning-tabs,.tabs{background:#eef4fb;border-radius:14px;padding:4px}
+.segmented .active,.segmented .selected,.view-switch .active,.planning-tabs .active,.tabs .active{background:#0a78c4!important;color:#fff!important;border-radius:10px!important}
+.empty-state .empty-icon,.empty-icon{border-radius:50%!important;background:#e4f2fd!important;color:#0a78c4!important}
+:focus-visible{outline:2px solid #38b6f5;outline-offset:2px}

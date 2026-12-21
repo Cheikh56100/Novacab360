@@ -9,7 +9,9 @@ test('suppression prospect : bouton confirmé, bloqué uniquement pour les dossi
   assert.match(page, /window\.confirm\(/);
   assert.match(page, /!r\?\.id \|\| r\.convertedClientId/);
   const api = read('../src/clients/clientCreationApi.js');
-  assert.match(api, /pilotage_delete_prospect/);
+  const repository = read('../../../packages/clients/src/clientCreationRepository.js');
+  assert.match(api, /createClientCreationRepository/);
+  assert.match(repository, /pilotage_delete_prospect/);
 });
 test('les passerelles « Création de clients » et « Administration » sont distinctes ; les lettres se gèrent dans Administration', () => {
   const main = read('../src/main.jsx');
@@ -19,7 +21,7 @@ test('les passerelles « Création de clients » et « Administration » sont di
   assert.doesNotMatch(main, /LettersPage[^E]*initialSection/);
 });
 test('migration : qualification de lp.id et suppression limitée aux prospects non convertis', () => {
-  const sql = fs.readFileSync(new URL('../supabase/migrations/20261113_pilotage_prospect_delete_and_team_scope_fix.sql', import.meta.url), 'utf8');
+  const sql = fs.readFileSync(new URL('../supabase/migrations/20261221113228_novacab_reintegrate_prospect_creation_20261221_fix_privileges.sql', import.meta.url), 'utf8');
   assert.match(sql, /where lp\.id = p_prospect_id/);
   assert.match(sql, /converted_client_id is not null/);
   assert.match(sql, /opening_status = 'pending'/);

@@ -29,21 +29,18 @@ test('le rapport complet compte les dossiers actifs une seule fois, jamais les b
   assert.equal(report.collaborators.find(person => person.id === 'u1').modules.find(row => row.key === 'ebics').done, 1);
 });
 
-test('le rapport rapproche LCB-FT, lettres signées et maintien sur le dossier Novacab', () => {
+test('le rapport conserve les lettres signées et les données de maintien sans exposer de module LCB-FT', () => {
   const report = buildComprehensiveReport({
     clients, collaborators,
     modules: {
-      lcbftCases: [{ id: 'case1', client_id: 'c1', status: 'validated', risk_level: 'low' }],
-      questionnaires: [{ id: 'q1', case_id: 'case1', status: 'validated' }],
-      diligences: [{ id: 'd1', client_id: 'c1', case_id: 'case1', status: 'completed' }],
       letters: [{ id: 'l1', client_id: 'c1', status: 'signed', updated_at: '2026-11-01' }],
       maintenance: [{ id: 'm1', client_id: 'c1', decision: 'maintain', updated_at: '2026-11-02' }],
     },
   });
   const person = report.collaborators.find(row => row.id === 'u1');
-  assert.equal(person.modules.find(row => row.key === 'lcbft').done, 1);
   assert.equal(person.modules.find(row => row.key === 'lettres_mission').done, 1);
   assert.equal(person.modules.find(row => row.key === 'maintien').done, 1);
+  assert.equal(report.moduleStats.some(row => row.key === 'lcbft'), false);
 });
 
 test('les dossiers transférés sont exclus des ratios et apparaissent hors périmètre', () => {
@@ -61,18 +58,18 @@ test('un rapport individuel isole les dossiers du collaborateur sélectionné', 
   assert.ok(report.dossierRows.every(row => row.ownerId === 'u1'));
 });
 
-test('le rapport expose des répartitions de statuts pour les modules raccordés', () => {
+test('le rapport expose les répartitions de statuts des missions, reprises et clôtures', () => {
   const report = buildComprehensiveReport({
     clients, collaborators,
     modules: {
-      lcbftCases: [{ id: 'case1', client_id: 'c1', status: 'to_review', risk_level: 'high' }],
-      questionnaires: [{ id: 'q1', case_id: 'case1', status: 'pending_validation' }],
-      diligences: [{ id: 'd1', case_id: 'case1', client_id: 'c1', status: 'in_progress' }],
+      missions: [{ id: 'm1', client_id: 'c1', status: 'in_progress' }],
+      takeovers: [{ id: 't1', client_id: 'c1', status: 'pending' }],
+      closures: [{ id: 'c1-close', client_id: 'c1', status: 'completed' }],
     },
   });
-  assert.deepEqual(report.moduleBreakdowns.lcbftStatus, [{ name: 'to_review', count: 1 }]);
-  assert.deepEqual(report.moduleBreakdowns.lcbftRisk, [{ name: 'high', count: 1 }]);
-  assert.deepEqual(report.moduleBreakdowns.questionnaireStatus, [{ name: 'pending_validation', count: 1 }]);
+  assert.deepEqual(report.moduleBreakdowns.missionStatus, [{ name: 'in_progress', count: 1 }]);
+  assert.deepEqual(report.moduleBreakdowns.takeoverStatus, [{ name: 'pending', count: 1 }]);
+  assert.deepEqual(report.moduleBreakdowns.closureStatus, [{ name: 'completed', count: 1 }]);
 });
 
 test('le rapport individuel ne révèle pas les dossiers hors périmètre d’un autre collaborateur', () => {

@@ -52,3 +52,13 @@ test('ne présente pas une marge comme calculée en l’absence de temps validé
   assert.equal(row.grossMargin, null);
   assert.equal(row.missingTimeData, true);
 });
+
+test('déduit les avoirs émis du chiffre d’affaires HT sans exclure les factures normales', () => {
+  const invoicesWithCredit = [
+    { client_id: 'c1', status: 'issued', issue_date: '2026-03-01', totals: { ht: 5000 } },
+    { client_id: 'c1', status: 'credited', issue_date: '2026-04-01', totals: { ht: 800 }, source_metadata: { document_type: 'credit_note' } },
+    { client_id: 'c1', status: 'cancelled', issue_date: '2026-05-01', totals: { ht: 3000 } },
+  ];
+  const [row] = buildClientProfitability({ clients: [clients[0]], budgets, invoices: invoicesWithCredit, year: 2026 });
+  assert.equal(row.invoicedHt, 4200);
+});

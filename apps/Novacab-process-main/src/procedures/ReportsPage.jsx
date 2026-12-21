@@ -14,7 +14,7 @@ const fmtDate = value => value ? new Date(`${String(value).slice(0, 10)}T12:00:0
 const csvCell = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
 const safeFile = value => String(value || 'rapport').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
 const HIDDEN_REPORT_KEYS = new Set(['lcbft', 'maintien']);
-const isHiddenReportBreakdown = key => /lcbft|questionnaire|diligence|maintenance/i.test(key);
+const isHiddenReportBreakdown = key => /maintenance/i.test(key);
 
 export default function ReportsPage({ session, workspace, workspaceLoading = false, workspaceError = '', onRefreshWorkspace }) {
   const [rows, setRows] = useState([]);

@@ -72,3 +72,15 @@ test('la date calendaire des règles AGE / AGO utilise le fuseau local', async (
     assert.equal(isAnnualAssemblyLate({ agoStatut: 'a_suivre' }, { dateCloture: '2025-12-31' }, 2025), true);
   } finally { globalThis.Date = OriginalDate; if (originalTz === undefined) delete process.env.TZ; else process.env.TZ = originalTz; }
 });
+
+test('moteur AGE / AGO partagé : calcul des indicateurs de clôture et validation quatre yeux', async () => {
+  const { isAgoCompleted, summarizeAgoRows } = await import('../src/index.js');
+  const row = { profile: { annualAssemblyApplicable: true, depositRequired: true }, record: { agoStatut: 'tenue', _validationRequired: true, workflow: { pv_archive: true }, collaboratorSubmission: { status: 'submitted' }, adminValidation: { status: 'validated' }, depose: false }, isLate: false };
+  assert.equal(isAgoCompleted(row), true);
+  const summary = summarizeAgoRows([row, { profile: { annualAssemblyApplicable: true }, record: { agoStatut: 'a_suivre' }, isLate: true }]);
+  assert.equal(summary.total, 2);
+  assert.equal(summary.done, 1);
+  assert.equal(summary.pending, 1);
+  assert.equal(summary.late, 1);
+  assert.equal(summary.depositPending, 1);
+});

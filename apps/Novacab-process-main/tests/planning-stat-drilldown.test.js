@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../src/PlanningPage.jsx', import.meta.url), 'utf8');
-const css = readFileSync(new URL('../src/planning-compta-alignment.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 test('Planning KPI are accessible interactive buttons with drilldown filters', () => {
-  assert.ok(source.includes('function PlanningStat') && source.includes('<button type="button" className={`stat-card planning-stat-button'));
+  assert.ok(source.includes('function PlanningStat') && source.includes('<button type="button" className={`stat-card stat-card-clickable planning-stat-button'));
   for (const filter of ['active','overdue','soon','done']) assert.ok(source.includes(`onClick={()=>chooseStatFilter('${filter}')}`));
   assert.ok(source.includes('matchesStat'));
   assert.ok(source.includes('const clearStatFilter'));

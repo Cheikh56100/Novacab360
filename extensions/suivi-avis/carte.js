@@ -15,7 +15,7 @@ const CARTE = {
 const CARTE_GEO = 'https://data.geopf.fr';
 const CARTE_ANNUAIRE = 'https://recherche-entreprises.api.gouv.fr';
 const CARTE_PALETTE = ['#FFF3B0', '#FED976', '#FEB24C', '#FD8D3C', '#E8452C', '#B10026'];
-const CARTE_TON = { bad: '#B42318', warn: '#9A6200', acc: '#1F3B6E', ok: '#2B6A43', '': '#6A6F7C' };
+const CARTE_TON = { bad: '#B42318', warn: '#9A6200', acc: '#424b48', ok: '#2B6A43', '': '#6b7b76' };
 const CARTE_FAMILLES = [['MAG', 'Commerces'], ['BUR', 'Bureaux'], ['DEP', 'Dépôts et stationnement'], ['ATE', 'Ateliers'], ['HOT', 'Hôtels et hébergement'], ['SPE', 'Spectacles, sports, loisirs'], ['ENS', 'Enseignement'], ['CLI', 'Santé'], ['IND', 'Industrie'], ['EXC', 'Exceptionnels']];
 const cartePrefs = () => ({ cat: 'MAG1', an: '', fond: 'plan', parcelles: true, clients: true, annuaire: false, ...((A.S && A.S.carte) || {}) });
 async function carteSave(patch) { A.S = await ACDB.saveSettings({ carte: { ...cartePrefs(), ...patch } }); A.data.settings = A.S; }
@@ -112,9 +112,9 @@ async function carteFeuilles() {
 }
 function carteStyle(inf, data) {
   const P = cartePrefs();
-  if (!inf.secteur || !data) return { color: '#6A6F7C', weight: 0.8, opacity: 0.6, dashArray: '3 3', fillColor: '#9AA0A6', fillOpacity: 0.12 };
+  if (!inf.secteur || !data) return { color: '#6b7b76', weight: 0.8, opacity: 0.6, dashArray: '3 3', fillColor: '#99a7a2', fillOpacity: 0.12 };
   const col = carteRangs(data, inf.an, P.cat)[inf.secteur - 1];
-  if (!col) return { color: '#6A6F7C', weight: 0.6, opacity: 0.5, fillColor: '#C9CCD1', fillOpacity: 0.15 };
+  if (!col) return { color: '#6b7b76', weight: 0.6, opacity: 0.5, fillColor: '#cad1ce', fillOpacity: 0.15 };
   return { color: '#7A2E0E', weight: 0.7, opacity: 0.55, fillColor: col, fillOpacity: P.fond === 'photo' ? 0.42 : 0.45 };
 }
 function carteRestyler() { for (const { lay, inf, data } of CARTE.feuilles.values()) lay.setStyle(carteStyle(inf, data)); carteLegende(); }
@@ -138,7 +138,7 @@ async function carteLegende() {
   const data = await carteData(dep); if (!data) return;
   const an = carteAnnee(data), t = (data.tarifs[an] || {})[P.cat] || [], cols = carteRangs(data, an, P.cat);
   e.innerHTML = `<div class="tiny muted" style="margin-bottom:4px">${esc(ACVL.DEPARTEMENTS[dep] ? ACVL.DEPARTEMENTS[dep].toLowerCase().replace(/(^|[\s-])\S/g, (x) => x.toUpperCase()) : dep)} · ${esc(P.cat)} · ${esc(an)}</div>
-    ${t.map((v, i) => `<div class="cleg-l"><i style="background:${cols[i] || '#C9CCD1'}"></i>Secteur ${i + 1}<span class="num">${carteEur(v)}</span></div>`).join('')}
+    ${t.map((v, i) => `<div class="cleg-l"><i style="background:${cols[i] || '#cad1ce'}"></i>Secteur ${i + 1}<span class="num">${carteEur(v)}</span></div>`).join('')}
     <div class="cleg-l"><i class="inc"></i>Secteur inconnu<span></span></div>`;
 }
 
@@ -214,7 +214,7 @@ function carteFicheHtml() {
     else if (!pt.secteur) corps = `<div class="cverd warn small">Section ${esc(pt.section)} absente des secteurs publiés pour cette commune : section renumérotée après 2017 (remaniement du cadastre) ou commune non couverte. Le secteur figure sur le relevé de propriété.</div>`;
     else {
       const t = ACVL.tarif(D, pt.an, P.cat, pt.secteur), coef = pt.coef || 1, tc = t == null ? null : t * coef;
-      const col = carteRangs(D, pt.an, P.cat)[pt.secteur - 1] || '#C9CCD1';
+      const col = carteRangs(D, pt.an, P.cat)[pt.secteur - 1] || '#cad1ce';
       const fam = CARTE_FAMILLES.map(([pre, lib]) => {
         const cats = Object.keys(ACVL.CATEGORIES).filter((c) => c.startsWith(pre) && (D.tarifs[pt.an] || {})[c]);
         if (!cats.length) return '';
@@ -320,7 +320,7 @@ function carteMontrerEntreprise(e) {
   const E = carteEtabs(e);
   if (!E.length) { toast('Aucun établissement géolocalisé pour cette entreprise'); return; }
   for (const x of E) {
-    const mk = L.circleMarker([x.lat, x.lon], { pane: 'repere', radius: x.siege ? 8 : 6, weight: 2, color: '#fff', fillColor: '#6D28D9', fillOpacity: 1 });
+    const mk = L.circleMarker([x.lat, x.lon], { pane: 'repere', radius: x.siege ? 8 : 6, weight: 2, color: '#fff', fillColor: '#788983', fillOpacity: 1 });
     mk.bindTooltip(`<b>${esc(x.enseigne || e.nom_complet)}</b>${x.siege ? ' (siège)' : ''}<br>${esc(x.adresse)}`, { direction: 'top', className: 'cbulle', opacity: 1 });
     mk.on('click', (ev) => { L.DomEvent.stop(ev); carteFiche(x.lat, x.lon, { etab: { nom: (x.enseigne ? x.enseigne + ' — ' : '') + e.nom_complet, siret: x.siret, naf: x.naf }, adresse: x.adresse }); });
     g.addLayer(mk);

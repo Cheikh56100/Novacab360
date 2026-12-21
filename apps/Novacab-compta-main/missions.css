@@ -1,6 +1,6 @@
 /* Novacab Compta — AUTRES MISSIONS (Social, Juridique, Documents, Temps, Alertes) */
-:root{--m-blue:#3f6fb5;--m-green:#2f8a66;--m-amber:#b0741a;--m-red:#c0504d;--m-grey:#6b7686;--m-violet:#7456b8}
-:root[data-theme="dark"]{--m-blue:#8fb4ee;--m-green:#7fd1ad;--m-amber:#f0c070;--m-red:#f0a0a0;--m-grey:#a9b6c6;--m-violet:#bda8f0}
+:root{--m-blue:#4c6fa8;--m-green:#2f8a66;--m-amber:#b0741a;--m-red:#c0504d;--m-grey:#807a71;--m-violet:#8e8980}
+:root[data-theme="dark"]{--m-blue:#c6c1b7;--m-green:#7fd1ad;--m-amber:#f0c070;--m-red:#f0a0a0;--m-grey:#c0baaf;--m-violet:#d2cec6}
 
 .mi-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;font-size:10px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--tone,var(--m-grey)) 14%,transparent);color:var(--tone,var(--m-grey))}
 .mi-badge.tone-red{--tone:var(--m-red)}.mi-badge.tone-amber{--tone:var(--m-amber)}.mi-badge.tone-blue{--tone:var(--m-blue)}.mi-badge.tone-green{--tone:var(--m-green)}.mi-badge.tone-grey{--tone:var(--m-grey)}

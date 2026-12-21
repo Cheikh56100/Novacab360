@@ -1,0 +1,40 @@
+/* NOVACAB unified click-driven icon rail — shared across the suite. */
+.novacab-nav-rail{width:72px!important;padding:14px 8px 12px!important;background:#fff!important;color:#252a30!important;border-right:1px solid #e6e8ea!important;box-shadow:2px 0 14px rgba(35,42,52,.035)!important;overflow-x:hidden!important;transition:width .18s ease,box-shadow .18s ease!important}
+.novacab-nav-rail.nav-collapsed .brand{justify-content:center!important;padding:5px 0 16px!important}
+.novacab-nav-rail.nav-collapsed .brand-wordmark,.novacab-nav-rail.nav-collapsed .product-tag span,.novacab-nav-rail.nav-collapsed .workspace-switch>div:nth-child(2),.novacab-nav-rail.nav-collapsed .workspace-switch>svg,.novacab-nav-rail.nav-collapsed .nav-label,.novacab-nav-rail.nav-collapsed .nav-item>span,.novacab-nav-rail.nav-collapsed .sidebar-bottom .user-info{display:none!important}
+.novacab-nav-rail.nav-collapsed .workspace-switch{justify-content:center!important;padding:7px!important;margin:4px auto 13px!important;width:44px!important}
+.novacab-nav-rail.nav-collapsed .nav-item{width:48px!important;height:44px!important;justify-content:center!important;gap:0!important;padding:0!important;margin:2px auto!important;border-radius:11px!important;color:#4b555b!important}
+.novacab-nav-rail .nav-item svg{color:#59636a!important;flex:none!important}
+.novacab-nav-rail .nav-item.selected{background:#e8f4f1!important;color:#168d83!important;box-shadow:none!important}
+.novacab-nav-rail .nav-item.selected svg{color:#168d83!important}
+.novacab-nav-rail.nav-expanded{width:258px!important;padding:14px 12px 12px!important;box-shadow:12px 0 30px rgba(35,42,52,.13)!important;overflow-y:auto!important;overflow-x:hidden!important}
+.novacab-nav-rail.nav-expanded .nav-label,.novacab-nav-rail.nav-expanded .nav-item>span,.novacab-nav-rail.nav-expanded .brand-wordmark,.novacab-nav-rail.nav-expanded .workspace-switch>div:nth-child(2),.novacab-nav-rail.nav-expanded .workspace-switch>svg{display:initial!important}
+.novacab-nav-rail.nav-expanded .brand{justify-content:flex-start!important;padding:5px 8px 16px!important}
+.novacab-nav-rail.nav-expanded .workspace-switch{width:auto!important;justify-content:flex-start!important;padding:10px!important;margin:4px 2px 14px!important}
+.novacab-nav-rail.nav-expanded .nav-item{width:100%!important;height:auto!important;min-height:40px!important;justify-content:flex-start!important;gap:11px!important;padding:9px 10px!important;margin:2px 0!important}
+.nav-rail-toggle{width:42px;height:40px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid #e6e8ea;border-radius:11px;background:linear-gradient(115deg,#fff,#f7f8f8);color:#4b555b;cursor:pointer}
+.novacab-nav-rail.nav-expanded .nav-rail-toggle{margin:0 0 12px auto}
+.novacab-nav-rail .nav-rail-toggle:hover{background:#f2f6f5;color:#168d83}
+.app-shell:has(.novacab-nav-rail.nav-collapsed)>.main-area{margin-left:72px!important;width:calc(100% - 72px)!important}
+.app-shell:has(.novacab-nav-rail.nav-expanded)>.main-area{margin-left:72px!important;width:calc(100% - 72px)!important}
+@media(max-width:720px){.novacab-nav-rail{width:258px!important;transform:translateX(-100%)}.novacab-nav-rail.nav-expanded{transform:translateX(0)}.app-shell:has(.novacab-nav-rail)>.main-area{margin-left:0!important;width:100%!important}}
+.platform-layout:has(.platform-sidebar.nav-collapsed){grid-template-columns:72px minmax(0,1fr)!important}
+.platform-layout:has(.platform-sidebar.nav-expanded){grid-template-columns:72px minmax(0,1fr)!important}
+.layout:has(.novacab-nav-rail.nav-collapsed){grid-template-columns:72px minmax(0,1fr)!important}
+.layout:has(.novacab-nav-rail.nav-expanded){grid-template-columns:72px minmax(0,1fr)!important}
+.novacab-nav-rail.nav-collapsed .side-label,.novacab-nav-rail.nav-collapsed .side-note,.novacab-nav-rail.nav-collapsed .nav-item:not(svg){font-size:0!important}
+.novacab-nav-rail.nav-collapsed .nav-item{width:48px!important;height:44px!important;justify-content:center!important;padding:0!important;margin:3px auto!important}
+.novacab-nav-rail.nav-expanded .side-label,.novacab-nav-rail.nav-expanded .side-note{display:flex!important}
+/* Platform dashboard uses its own grid shell but the same rail appearance. */
+.platform-sidebar.novacab-nav-rail{position:relative;width:72px!important;padding:14px 8px!important;background:#fff!important;color:#252a30!important}
+.platform-sidebar.novacab-nav-rail.nav-expanded{width:258px!important;position:absolute;inset:0 auto 0 0;z-index:40;min-height:100%;box-shadow:12px 0 30px rgba(35,42,52,.13)!important}
+.platform-sidebar.novacab-nav-rail .platform-nav,.platform-sidebar.novacab-nav-rail .platform-family-nav{color:#4b555b!important}
+.platform-sidebar.novacab-nav-rail.nav-collapsed .platform-family-nav{width:48px!important;min-width:48px!important;justify-content:center!important;padding:0!important;margin:2px auto!important;font-size:0!important}
+.platform-sidebar.novacab-nav-rail.nav-collapsed .platform-family-nav>svg{display:none!important}
+.platform-sidebar.novacab-nav-rail.nav-collapsed .platform-nav{width:48px!important;min-width:48px!important;height:44px!important;justify-content:center!important;padding:0!important;font-size:0!important;margin:2px auto!important}
+.platform-sidebar.novacab-nav-rail.nav-collapsed .platform-side-label,.platform-sidebar.novacab-nav-rail.nav-collapsed .platform-side-divider,.platform-sidebar.novacab-nav-rail.nav-collapsed .platform-sidebar-bottom{display:none!important}
+.platform-sidebar.novacab-nav-rail .platform-nav.active{background:#e8f4f1!important;color:#168d83!important}
+.platform-sidebar.novacab-nav-rail .platform-nav.active svg{color:#168d83!important}
+.platform-sidebar.novacab-nav-rail.nav-expanded .platform-nav{width:100%!important;justify-content:flex-start!important;padding:0 11px!important;font-size:12px!important}
+.layout .novacab-nav-rail.nav-expanded{position:fixed!important;inset:74px auto 0 0!important;z-index:40!important;height:calc(100vh - 74px)!important}
+@media(prefers-reduced-motion:reduce){.novacab-nav-rail{transition:none!important}}

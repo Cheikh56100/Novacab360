@@ -25,7 +25,7 @@ test('fiche AXE-EXPERTS : nouvelle présentation en cartes responsive et exports
   assert.match(page, /generateKnowledgeDocument\('xlsx'\)/);
   assert.match(css, /\.knowledge-cover/);
   assert.match(css, /\.knowledge-grid/);
-  assert.equal(pkg.version, '0.6.339');
+  assert.equal(pkg.version, '0.6.340');
 });
 
 

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve('');
+const root = path.resolve(import.meta.dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('le cockpit Administration & Direction est raccordé à la navigation Novacab Process', () => {
   const app = read('src/main.jsx');
   assert.match(app, /import AdministrationPage from '\.\/AdministrationPage'/);
   assert.match(app, /active==='administration'&&<AdministrationPage/);
-  assert.match(app, /onClick=\{\(\)=>go\('administration'\)\}/);
+  assert.match(app, /onClick=\{\(\)=>\{go\('administration'\);setNavExpanded\(false\);\}\}/);
   assert.match(app, /AdministrationPage/);
 });
 

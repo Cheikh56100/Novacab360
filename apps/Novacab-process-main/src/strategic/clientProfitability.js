@@ -19,7 +19,7 @@ export function buildClientProfitability({ clients = [], budgets = [], invoices 
   budgets.filter(row => Number(row.budget_year) === Number(year) && row.client_id)
     .forEach(row => budgetByClient.set(String(row.client_id), row));
   const costByMember = new Map(collaboratorCosts.map(row => [String(row.team_member_id), row]));
-  const activeInvoices = invoices.filter(row => row.status !== 'draft' && !['cancelled','credited'].includes(String(row.status).toLowerCase()) && inYear(row.issue_date, year));
+  const activeInvoices = invoices.filter(row => row.status !== 'draft' && String(row.status).toLowerCase() !== 'cancelled' && (String(row.status).toLowerCase() !== 'credited' || row.source_metadata?.document_type === 'credit_note') && inYear(row.issue_date, year));
   const annualReceipts = receipts.filter(row => inYear(row.receipt_date, year));
   const validatedTime = timeEntries.filter(row => row.status === 'validated' && inYear(row.work_date, year));
 
@@ -28,7 +28,7 @@ export function buildClientProfitability({ clients = [], budgets = [], invoices 
     const clientInvoices = activeInvoices.filter(row => String(row.client_id) === id);
     const clientReceipts = annualReceipts.filter(row => String(row.client_id) === id);
     const clientTime = validatedTime.filter(row => String(row.client_id) === id);
-    const invoicedHt = clientInvoices.reduce((sum, row) => sum + amount(row.totals?.ht), 0);
+    const invoicedHt = clientInvoices.reduce((sum, row) => sum + (row.source_metadata?.document_type === 'credit_note' ? -Math.abs(amount(row.totals?.ht)) : amount(row.totals?.ht)), 0);
     const collected = clientReceipts.reduce((sum, row) => sum + amount(row.amount), 0);
     const minutes = clientTime.reduce((sum, row) => sum + amount(row.duration_minutes), 0);
     let productionCost = 0;

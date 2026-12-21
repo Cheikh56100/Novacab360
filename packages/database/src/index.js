@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { resolveNovacabSupabaseConfig } from './config.js';
-export { DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY, resolveNovacabSupabaseConfig } from './config.js';
+export { DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY, DEFAULT_SUPABASE_PUBLISHABLE_KEY, resolveNovacabSupabaseConfig } from './config.js';
 
 export function createNovacabSupabaseClient({ env = {}, clientFactory = createClient } = {}) {
   const config = resolveNovacabSupabaseConfig(env);

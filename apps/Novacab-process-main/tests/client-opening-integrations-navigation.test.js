@@ -4,18 +4,18 @@ import fs from 'node:fs';
 
 const read = path => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const main = read('../src/main.jsx');
-const creation = read('../src/clients/ClientCreationPage.jsx');
+const profile = read('../src/clients/ClientProfilePage.jsx');
 const docs = read('../src/documentary/DocumentaryChecklistPage.jsx');
 const integrations = read('../src/integrations/ApiIntegrationsPage.jsx');
 const migration = read('../supabase/migrations/20270107_process_api_integrations.sql');
 const hub = read('../src/administration/AdministrationHubPage.jsx');
 const ebicsCss = read('../src/procedures/procedures.css');
 
-test('un dossier nouvellement créé ouvre directement la checklist du dossier permanent', () => {
-  assert.match(creation, /onOpenPermanentDocs/);
-  assert.match(main, /onOpenPermanentDocs=\{id=>\{selectClient\(id\);go\('documentary',\{permanentOnly:true\}\);\}\}/);
-  assert.match(docs, /permanentOnly = false/);
-  assert.match(docs, /!permanentOnly&&.*Dossier annuel/);
+test('la fiche client ouvre la checklist documentaire et distingue les éléments permanents/annuels',()=>{
+  assert.match(main,/onOpenDocumentary=\{\(\)=>onNavigate\?\.\('documentary'\)\}/);
+  assert.match(profile,/onOpenDocumentary/);
+  assert.match(docs,/permanentOnly = false/);
+  assert.match(docs,/!permanentOnly&&.*Dossier annuel/);
   for (const key of ['kbis','statuts','cni_dirigeants','cni_associes']) assert.ok(docs.includes(key));
 });
 

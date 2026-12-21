@@ -1,29 +1,29 @@
 /* NOVACAB 360 — socle visuel partagé, dérivé de l'identité NOVACAB Process.
    Couche additive : ne remplace ni les règles métier ni les mises en page propres aux modules. */
 :root {
-  --nc-brand-950: #202536;
-  --nc-brand-900: #242b43;
-  --nc-brand-800: #303e66;
-  --nc-brand-700: #3e4b74;
-  --nc-brand-600: #56658e;
-  --nc-brand-500: #68769c;
-  --nc-brand-100: #eef0f8;
-  --nc-brand-050: #f7f8fb;
-  --nc-canvas: #f6f7f9;
+  --nc-brand-950: #2e2c28;
+  --nc-brand-900: #38352f;
+  --nc-brand-800: #514d45;
+  --nc-brand-700: #605b52;
+  --nc-brand-600: #79746b;
+  --nc-brand-500: #8a847a;
+  --nc-brand-100: #e9f3fb;
+  --nc-brand-050: #faf9f8;
+  --nc-canvas: #f4f9fd;
   --nc-surface: #ffffff;
-  --nc-border: #e9ebf0;
-  --nc-border-soft: #eff0f3;
-  --nc-text: #242b3e;
-  --nc-text-secondary: #596174;
-  --nc-muted: #858c9a;
+  --nc-border: #dbe8f3;
+  --nc-border-soft: #e6f0f8;
+  --nc-text: #35322d;
+  --nc-text-secondary: #6d6860;
+  --nc-muted: #969189;
   --nc-success: #3b9a78;
   --nc-warning: #c49653;
   --nc-danger: #c87878;
   --nc-radius-sm: 8px;
   --nc-radius-md: 11px;
   --nc-radius-lg: 14px;
-  --nc-shadow-card: 0 2px 8px rgba(36, 45, 61, .045);
-  --nc-shadow-float: 0 12px 30px rgba(36, 45, 61, .10);
+  --nc-shadow-card: 0 2px 8px rgba(52,50,45, .045);
+  --nc-shadow-float: 0 12px 30px rgba(52,50,45, .10);
 }
 
 /* Typographie et surfaces communes */
@@ -79,9 +79,9 @@ textarea {
 input:not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
 textarea:focus {
-  border-color: #8995b7;
+  border-color: #a6a29a;
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(86, 101, 142, .12);
+  box-shadow: 0 0 0 3px rgba(121,116,107, .12);
 }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--nc-brand-700); }
 
@@ -91,21 +91,21 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--nc-brand-700);
 .fiscal-main-tabs button.active,
 .client-view-switch button.selected {
   color: var(--nc-brand-800);
-  border-color: #cfd5e5;
+  border-color: #dedbd6;
   background: var(--nc-brand-100);
 }
 
 /* Tableaux : contraste des en-têtes et survol discret */
 table thead th {
-  color: #788196;
+  color: #5d7389;
   border-bottom-color: var(--nc-border);
 }
-table tbody tr:hover { background-color: #f8f9fc; }
-table td { border-bottom-color: #f0f1f4; }
+table tbody tr:hover { background-color: #f9fbfa; }
+table td { border-bottom-color: #f4f3f0; }
 
 /* Focus clavier visible et homogène */
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #8794b7;
+  outline: 2px solid #a5a199;
   outline-offset: 2px;
 }
 
@@ -125,16 +125,16 @@ table td { border-bottom-color: #f0f1f4; }
 :root {
   --nc-control-height: 38px;
   --nc-page-gutter: 28px;
-  --nc-focus-ring: 0 0 0 3px rgba(86, 101, 142, .14);
+  --nc-focus-ring: 0 0 0 3px rgba(121,116,107, .14);
 }
 
 /* 1. Navigation, menu latéral et en-têtes
    Les couleurs du menu latéral restent pilotées par chaque application :
-   Process conserve son dégradé navy/cyan historique et Compta ses brand-overrides.
+   Process conserve son dégradé #3a3731/cyan historique et Compta ses brand-overrides.
    Le socle partagé ne doit jamais repeindre la sidebar ni son item actif. */
 .brand-mark,
 .brand-n-mark {
-  box-shadow: 0 4px 12px rgba(36, 43, 67, .13);
+  box-shadow: 0 4px 12px rgba(56,53,47, .13);
 }
 .nav-item {
   min-height: 38px;
@@ -144,19 +144,19 @@ table td { border-bottom-color: #f0f1f4; }
   min-height: 67px;
   background: rgba(255,255,255,.97);
   border-bottom-color: var(--nc-border);
-  box-shadow: 0 2px 9px rgba(36,45,61,.025);
+  box-shadow: 0 2px 9px rgba(52,50,45,.025);
   backdrop-filter: blur(12px);
 }
-.breadcrumbs strong { color: #343d55; }
+.breadcrumbs strong { color: #1f3a56; }
 .suite-search,
 .dossier-mode-switch,
 .profile-trigger,
 .suite-icon-button {
   border-radius: 9px;
 }
-.suite-search:focus-within { border-color: #aab4cf; box-shadow: var(--nc-focus-ring); }
+.suite-search:focus-within { border-color: #c4bfb5; box-shadow: var(--nc-focus-ring); }
 .profile-trigger:hover,
-.suite-icon-button:hover { background: #f4f5f9; }
+.suite-icon-button:hover { background: #f8f7f5; }
 .content-wrap { padding-top: 28px; }
 .page-heading { margin-bottom: 21px; }
 .page-heading h1,
@@ -193,7 +193,7 @@ table td { border-bottom-color: #f0f1f4; }
   border: 1px solid var(--nc-border-soft);
   border-radius: 10px;
   overflow: auto;
-  background: #fff;
+  background: #ffffff;
 }
 table,
 .client-table,
@@ -213,20 +213,20 @@ table thead th,
 .nc-table thead th,
 .adm-table thead th,
 .platform-table thead th {
-  background: #f7f8fb;
-  color: #69738a;
-  font-size: 10px;
+  background: #faf9f8;
+  color: #5d7389;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: .25px;
-  border-bottom: 1px solid #e6e9f0;
+  border-bottom: 1px solid #eeece8;
 }
-table tbody td { color: #4f586c; }
+table tbody td { color: #5d7389; }
 table tbody tr:last-child td { border-bottom: 0; }
-table tbody tr:hover td { background: #f8f9fc; }
+table tbody tr:hover td { background: #f9fbfa; }
 .client-table tbody tr,
 .client-portfolio-table tbody tr { transition: background-color .14s ease; }
 .client-table-identity strong,
-.vat-client-name { color: #303a54; }
+.vat-client-name { color: #1f3a56; }
 .client-directory-summary,
 .portfolio-status-grid { margin-bottom: 14px; }
 .client-detail-tabs,
@@ -246,13 +246,13 @@ table tbody tr:hover td { background: #f8f9fc; }
   border-radius: var(--nc-radius-lg);
 }
 .client-detail-identity { gap: 14px; }
-.client-detail-avatar { box-shadow: inset 0 0 0 1px rgba(86,101,142,.08); }
+.client-detail-avatar { box-shadow: inset 0 0 0 1px rgba(121,116,107,.08); }
 .client-detail-field,
-.profile-section-card { background: #fff; }
+.profile-section-card { background: #ffffff; }
 form label,
 .client-detail-field label,
 .vault-form-grid label,
-.planning-form-grid label { color: #687187; }
+.planning-form-grid label { color: #5d7389; }
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea,
@@ -263,20 +263,20 @@ textarea,
 .planning-form-grid select,
 .planning-form-grid textarea {
   min-height: var(--nc-control-height);
-  border-color: #dfe3eb;
+  border-color: #e8e6e2;
   border-radius: 8px;
-  background-color: #fff;
-  color: #343d53;
+  background-color: #ffffff;
+  color: #1f3a56;
   transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
 }
 textarea { min-height: 88px; }
 input::placeholder,
-textarea::placeholder { color: #a0a7b5; }
+textarea::placeholder { color: #5d7389; }
 input:focus,
 select:focus,
 textarea:focus,
 .vault-form-grid input:focus,
-.planning-form-grid input:focus { border-color: #8995b7; box-shadow: var(--nc-focus-ring); }
+.planning-form-grid input:focus { border-color: #a6a29a; box-shadow: var(--nc-focus-ring); }
 button.primary-button,
 button.primary,
 button[data-variant="primary"],
@@ -285,7 +285,7 @@ button[data-variant="primary"],
   min-height: 37px;
   border-radius: 8px;
   font-weight: 700;
-  box-shadow: 0 3px 8px rgba(48,62,102,.14);
+  box-shadow: 0 3px 8px rgba(81,77,69,.14);
 }
 button.secondary-button,
 button.back-link,
@@ -310,10 +310,10 @@ button:disabled { cursor: not-allowed; }
 }
 .stat-card { padding: 17px 18px; }
 .stat-value { letter-spacing: -.55px; font-variant-numeric: tabular-nums; }
-.stat-label { color: #737d91; font-weight: 550; }
+.stat-label { color: #5d7389; font-weight: 550; }
 .stat-icon,
 .module-icon,
-.large-module-icon { box-shadow: inset 0 0 0 1px rgba(45,55,80,.035); }
+.large-module-icon { box-shadow: inset 0 0 0 1px rgba(68,64,57,.035); }
 .panel-heading h3,
 .overview-panel-heading h3 { letter-spacing: -.15px; }
 .dashboard-grid > *,
@@ -329,7 +329,7 @@ button:disabled { cursor: not-allowed; }
 .vat-correction-backdrop,
 .vat-workflow-backdrop,
 .rev-drawer-backdrop {
-  background: rgba(25, 32, 49, .48);
+  background: rgba(40,38,34, .48);
   backdrop-filter: blur(3px);
 }
 .bilans-detail-modal,
@@ -339,9 +339,9 @@ button:disabled { cursor: not-allowed; }
 .proc-modal,
 .lq-dialog,
 .pp-modal {
-  border: 1px solid rgba(226,230,239,.95);
+  border: 1px solid rgba(236,233,229,.95);
   border-radius: 15px;
-  box-shadow: 0 22px 65px rgba(22,31,51,.22);
+  box-shadow: 0 22px 65px rgba(39,37,34,.22);
 }
 .bilans-modal-actions,
 .enrich-modal-actions,
@@ -354,7 +354,7 @@ button:disabled { cursor: not-allowed; }
   border: 1px solid var(--nc-border);
   border-radius: 12px;
   box-shadow: var(--nc-shadow-float);
-  background: #fff;
+  background: #ffffff;
 }
 .notification-popover-head,
 .pops-head,
@@ -364,7 +364,7 @@ button:disabled { cursor: not-allowed; }
 .notification-message,
 .pops-card-top { border-bottom-color: var(--nc-border-soft); }
 .notification-message:hover,
-.pops-card-top:hover { background: #f8f9fc; }
+.pops-card-top:hover { background: #f9fbfa; }
 .notification-count { box-shadow: 0 0 0 2px #fff; }
 .pops-notice-content { border: 1px solid var(--nc-border); border-radius: 14px; box-shadow: var(--nc-shadow-float); }
 
@@ -399,21 +399,21 @@ button:disabled { cursor: not-allowed; }
 }
 
 
-/* NOVACAB 360 — signature commune de navigation : navy / cyan Process.
+/* NOVACAB 360 — signature commune de navigation : #3a3731 / cyan Process.
    Règles volontairement placées en fin de feuille pour neutraliser les anciens thèmes
    clairs de Process et les divergences historiques de Compta. */
 :root {
-  --nc-sidebar-start: #061a36;
-  --nc-sidebar-mid: #082c50;
-  --nc-sidebar-end: #063b68;
-  --nc-sidebar-active-start: #0788d6;
-  --nc-sidebar-active-end: #06a9ef;
+  --nc-sidebar-start: #0d78c9;
+  --nc-sidebar-mid: #0d78c9;
+  --nc-sidebar-end: #1287d6;
+  --nc-sidebar-active-start: #456598;
+  --nc-sidebar-active-end: #4c70a9;
 }
 .sidebar {
   background: linear-gradient(180deg,var(--nc-sidebar-start) 0%,var(--nc-sidebar-mid) 58%,var(--nc-sidebar-end) 100%) !important;
-  border-right: 1px solid #0d4772 !important;
-  color: #eaf4ff !important;
-  box-shadow: 8px 0 28px rgba(6,26,54,.10);
+  border-right: 1px solid #45413a !important;
+  color: #f6f5f3 !important;
+  box-shadow: 8px 0 28px rgba(32,31,28,.10);
 }
 .sidebar .brand,
 .sidebar .brand strong,
@@ -423,23 +423,23 @@ button:disabled { cursor: not-allowed; }
 .sidebar .user-card strong,
 .sidebar .user-card small { color: #fff !important; }
 .sidebar .brand small,
-.sidebar .brand-wordmark small { color: #c9d9ed !important; }
-.sidebar .brand-mark:not(.brand-logo) { background: linear-gradient(145deg,#0877c9,#08a7ee) !important; color:#fff !important; }
-.sidebar .workspace-switch { background:rgba(255,255,255,.06) !important; border:1px solid rgba(91,154,201,.34) !important; color:#fff !important; }
+.sidebar .brand-wordmark small { color: #dfdcd7 !important; }
+.sidebar .brand-mark:not(.brand-logo) { background: linear-gradient(145deg,#415f90,#4c70aa) !important; color:#ffffff !important; }
+.sidebar .workspace-switch { background:rgba(255,255,255,.06) !important; border:1px solid rgba(86,122,179,.34) !important; color:#fff !important; }
 .sidebar .workspace-switch strong,
 .sidebar .workspace-switch small { color:#fff !important; }
 .sidebar .workspace-switch small { opacity:.76; }
-.sidebar .workspace-avatar { background:#0b5c91 !important; color:#fff !important; }
-.sidebar .workspace-switch > svg { color:#b9d8f0 !important; }
-.sidebar .nav-label { color:#8eb5d6 !important; }
-.sidebar .nav-item { color:#d5e5f5 !important; background:transparent !important; }
-.sidebar .nav-item svg { color:#9ec5e5 !important; }
+.sidebar .workspace-avatar { background:#3c5886 !important; color:#ffffff !important; }
+.sidebar .workspace-switch > svg { color:#dad6cf !important; }
+.sidebar .nav-label { color:#9badc9 !important; }
+.sidebar .nav-item { color:#e8e6e2 !important; background:transparent !important; }
+.sidebar .nav-item svg { color:#c9c3ba !important; }
 .sidebar .nav-item:hover { background:rgba(255,255,255,.09) !important; color:#fff !important; }
 .sidebar .nav-item.selected,
 .sidebar .nav-item[aria-current="page"] {
   background:linear-gradient(90deg,var(--nc-sidebar-active-start),var(--nc-sidebar-active-end)) !important;
   color:#fff !important;
-  box-shadow:0 5px 16px rgba(0,158,234,.25);
+  box-shadow:0 5px 16px rgba(73,107,161,.25);
   font-weight:750;
 }
 .sidebar .nav-item.selected svg,
@@ -447,7 +447,7 @@ button:disabled { cursor: not-allowed; }
 .sidebar .nav-count { background:rgba(255,255,255,.16) !important; color:#fff !important; }
 .sidebar .sidebar-bottom { background:linear-gradient(180deg,var(--nc-sidebar-mid),var(--nc-sidebar-start)) !important; border-top:1px solid rgba(255,255,255,.10); }
 .sidebar .user-card { border-top-color:rgba(255,255,255,.14) !important; }
-.sidebar .user-avatar { background:#0b5c91 !important; color:#fff !important; }
-.sidebar .icon-button { color:#c5d9ec !important; }
+.sidebar .user-avatar { background:#3c5886 !important; color:#ffffff !important; }
+.sidebar .icon-button { color:#dddad4 !important; }
 .sidebar .icon-button:hover { background:rgba(255,255,255,.12) !important; color:#fff !important; }
-.sidebar .product-label { background:linear-gradient(90deg,#0877c9,#08a7ee) !important; color:#fff !important; }
+.sidebar .product-label { background:linear-gradient(90deg,#415f90,#4c70aa) !important; color:#ffffff !important; }

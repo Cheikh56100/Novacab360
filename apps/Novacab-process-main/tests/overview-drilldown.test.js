@@ -19,4 +19,4 @@ test('vue d’ensemble : les indicateurs ouvrent le répertoire avec le filtre c
   assert.match(source, /Filtre ciblé : \{customLabel\}/);
 });
 
-test('version du projet mise à jour', () => assert.equal(pkg.version, '0.6.339'));
+test('version du projet mise à jour', () => assert.equal(pkg.version, '0.6.340'));

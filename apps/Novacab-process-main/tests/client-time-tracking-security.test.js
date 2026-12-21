@@ -24,5 +24,7 @@ test('une saisie validée est verrouillée et son rattachement métier est immua
 test('le rejet exige un motif et la direction habilitée', () => {
   assert.match(migration, /new\.status = 'rejected' and old\.status = 'submitted'/i);
   assert.match(migration, /length\(btrim\(coalesce\(new\.rejection_reason,''\)\)\) = 0/i);
-  assert.match(panel, /status:'rejected',rejection_reason:reason\.trim\(\)/);
+  assert.match(panel, /NOVACAB Temps/);
+  assert.doesNotMatch(panel, /process_client_time_entries/);
+  assert.match(panel, /href="\/temps\/"/);
 });

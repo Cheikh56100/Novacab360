@@ -1,5 +1,5 @@
 /**
- * Règles de validation interne (ouverture de dossier, LCB-FT).
+ * Règles de validation interne pour l’ouverture de dossier.
  * Les rôles autorisés sont stockés dans public.ldm_settings (table conservée) ;
  * la base de données reste l'autorité, ce module n'affiche/masque que les actions.
  */

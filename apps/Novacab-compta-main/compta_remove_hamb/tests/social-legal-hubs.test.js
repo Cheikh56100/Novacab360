@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+test('module Social : les trois onglets utiles sont conservés et les révisions mensuelles retirées',()=>{const s=read('../SocialHubPage.jsx');for(const x of ['Vue d’ensemble','Gestionnaires sociaux','Checklist bilan social','Rapprochement comptabilité / DSN','CIBTP','PRO BTP','socialManagementEnabled','socialBalanceChecklist'])assert.ok(s.includes(x),x);assert.ok(!s.includes('Révisions mensuelles'));assert.ok(!s.includes('socialMonthlyTracking'));});
+test('la révision comptable grise Salaires sans suivi social et conserve quatre catégories',()=>{const s=read('../revision/RevisionPage.jsx');const l=read('../revision/revisionLogic.js');assert.ok(s.includes('salaryTrackingEnabled(selectedClient)'));assert.ok(s.includes('rev-category-disabled'));assert.ok(s.includes('Suivi des salaires non activé dans Social'));assert.ok(l.includes('reviewCategoriesForClient'));});
+test('module Juridique : AGE/AGO et demandes juridiques sont conservés sans onglet de formalités en doublon',()=>{const s=read('../LegalHubPage.jsx');assert.ok(s.includes('AGE / AGO'));assert.ok(s.includes('Demandes juridiques'));assert.ok(!s.includes('Formalités exceptionnelles'));assert.ok(!s.includes("tab==='formalities'"));});
+test('la navigation AGE/AGO est reprise dans Juridique',()=>{const s=read('../main.jsx');assert.ok(s.includes("'process-age-ago':'legal'"));assert.ok(s.includes('<LegalHubPage'))});
+test('le logo officiel, la signature et la déclinaison Comptabilité sont dans le menu',()=>{const s=read('../main.jsx');assert.ok(s.includes('/novacab-mark.svg'));assert.ok(s.includes('TOUT VOTRE CABINET. UN SEUL PILOTE. ⭐'));assert.ok(s.includes('>Comptabilité</b>'))});
+test('la page de connexion propose connexion, inscription sur demande et réinitialisation',()=>{const s=read('../main.jsx');for(const x of ['requestSignup','requestPasswordReset','access_status:\'pending\'','Mot de passe oublié','Inscription'])assert.ok(s.includes(x),x)});

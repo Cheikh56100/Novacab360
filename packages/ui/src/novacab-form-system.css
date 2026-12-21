@@ -1,0 +1,231 @@
+/* NOVACAB 360 — socle commun des formulaires (0.8.79)
+   Couche additive : conserve les composants, règles métier et comportements propres à chaque application. */
+:root {
+  --nc-form-accent: var(--accent, var(--novacab-blue, #4a6fa5));
+  --nc-form-text: var(--text, #35322d);
+  --nc-form-muted: var(--muted, #77736c);
+  --nc-form-border: var(--border, #e6e3df);
+  --nc-form-surface: var(--surface, #ffffff);
+  --nc-form-focus: color-mix(in srgb, var(--nc-form-accent) 15%, transparent);
+  --nc-form-radius: 9px;
+  --nc-form-control-height: 42px;
+}
+
+/* Libellés persistants et aides : ne dépend pas du placeholder. */
+:where(
+  .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field,
+  .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field,
+  .fact-field, .temps-field
+) > label,
+:where(
+  .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field,
+  .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field,
+  .fact-field, .temps-field
+) > span:first-child {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--nc-form-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* Contrôles de saisie standards. Les cases à cocher/radios gardent leur taille native. */
+:where(
+  .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field,
+  .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field,
+  .fact-field, .temps-field, .auth-form, .platform-create-form,
+  .platform-invite-form, .notice-action-form, .notice-comment-form,
+  .form-grid, .form-two, .planning-form, .planning-form-grid,
+  .client-edit-form, .client-edit-grid, .tr-form-grid, .adm-form
+) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--nc-form-control-height);
+  border: 1px solid var(--nc-form-border);
+  border-radius: var(--nc-form-radius);
+  background: var(--nc-form-surface);
+  color: var(--nc-form-text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 9px 11px;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+:where(
+  .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field,
+  .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field,
+  .fact-field, .temps-field, .auth-form, .platform-create-form,
+  .platform-invite-form, .notice-action-form, .notice-comment-form,
+  .form-grid, .form-two, .planning-form, .planning-form-grid,
+  .client-edit-form, .client-edit-grid, .tr-form-grid, .adm-form
+) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select) {
+  height: var(--nc-form-control-height);
+}
+
+:where(
+  .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field,
+  .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field,
+  .fact-field, .temps-field, .auth-form, .platform-create-form,
+  .platform-invite-form, .notice-action-form, .notice-comment-form,
+  .form-grid, .form-two, .planning-form, .planning-form-grid,
+  .client-edit-form, .client-edit-grid, .tr-form-grid, .adm-form
+) :is(input, select, textarea):focus-visible {
+  outline: 0;
+  border-color: var(--nc-form-accent);
+  box-shadow: 0 0 0 3px var(--nc-form-focus);
+}
+
+:where(
+  .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field,
+  .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field,
+  .fact-field, .temps-field, .auth-form, .platform-create-form,
+  .platform-invite-form, .notice-action-form, .notice-comment-form,
+  .form-grid, .form-two, .planning-form, .planning-form-grid,
+  .client-edit-form, .client-edit-grid, .tr-form-grid, .adm-form
+) textarea { min-height: 96px; resize: vertical; }
+
+:where(.profile-field, .form-field, .bill-field, .platform-form-field, .ck-field, .tr-field, .ms-field, .dc-field, .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field, .fact-field, .temps-field) :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--nc-form-accent);
+}
+
+:where(.profile-field, .form-field, .bill-field, .platform-form-field, .ck-field, .tr-field, .ms-field, .dc-field, .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field, .fact-field, .temps-field) :is(input, select, textarea):disabled {
+  background: color-mix(in srgb, var(--nc-form-surface) 82%, #e8e7e4);
+  color: var(--nc-form-muted);
+  cursor: not-allowed;
+}
+
+:where(.profile-field, .form-field, .bill-field, .platform-form-field, .ck-field, .tr-field, .ms-field, .dc-field, .iv-field, .pp-field, .tk-field, .fm-field, .client-health-field, .fact-field, .temps-field) :is(input, select, textarea)::placeholder {
+  color: #5d7389;
+  opacity: 1;
+}
+
+/* Utilitaires réutilisables pour les nouveaux formulaires et les reprises progressives. */
+.nc-form { display: grid; gap: 20px; min-width: 0; }
+.nc-form-section { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--nc-form-border); border-radius: 12px; background: var(--nc-form-surface); }
+.nc-form-section__heading { display: grid; gap: 4px; padding-bottom: 11px; border-bottom: 1px solid var(--nc-form-border); }
+.nc-form-section__heading strong { color: var(--nc-form-text); font-size: 14px; font-weight: 750; }
+.nc-form-section__heading small, .nc-field-help { color: var(--nc-form-muted); font-size: 12px; line-height: 1.5; }
+.nc-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.nc-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.nc-field > label { color: var(--nc-form-text); font-size: 12px; font-weight: 650; }
+.nc-required { color: #bd6258; margin-left: 3px; }
+.nc-field-error { color: #b64f46; font-size: 12px; line-height: 1.4; }
+.nc-form-error-summary { padding: 12px 14px; border: 1px solid #efcfca; border-radius: 9px; background: #fff6f4; color: #963f37; font-size: 12px; }
+.nc-form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 9px; padding-top: 14px; border-top: 1px solid var(--nc-form-border); }
+
+/* Ajustements mobiles : une seule colonne, commandes faciles à toucher. */
+@media (max-width: 700px) {
+  .nc-form-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .nc-form-section { padding: 14px; }
+  .nc-form-actions { justify-content: stretch; }
+  .nc-form-actions > :is(button, a) { flex: 1 1 100%; min-height: 42px; justify-content: center; }
+}
+
+
+/* Couverture des formulaires métier historiques (Process, Compta, Temps, Avis et portail). */
+:where(.form-input, .profile-field, .form-field, .bill-field, .platform-form-field,
+  .notice-assignee-field, .ck-field, .tr-field, .ms-field, .dc-field, .iv-field,
+  .pp-field, .tk-field, .fm-field, .client-health-field, .fact-field, .temps-field,
+  .form-grid, .planning-form, .planning-form-grid, .client-edit-form, .client-edit-grid,
+  .tr-form-grid, .adm-form, .notice-action-form, .notice-comment-form,
+  .proc-comment-form, .input-wrap, .login-card)
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
+  font-family: inherit;
+  color: var(--nc-form-text, #1f3a56);
+}
+
+/* Les formulaires Temps utilisent des labels englobants : le libellé reste visible. */
+form.form-grid > label,
+form.planning-form > label,
+form.planning-form-grid > label {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--nc-form-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+form.form-grid > label :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+form.planning-form > label :is(input, select, textarea),
+form.planning-form-grid > label :is(input, select, textarea),
+.form-input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--nc-form-control-height);
+  border: 1px solid var(--nc-form-border);
+  border-radius: var(--nc-form-radius);
+  background: var(--nc-form-surface);
+  color: var(--nc-form-text);
+  font: inherit;
+  font-size: 13px;
+  padding: 9px 11px;
+}
+
+.form-grid > label.wide { grid-column: 1 / -1; }
+.form-grid > label.check { display: flex; align-items: center; gap: 9px; }
+.form-grid > label.check input { width: 16px; height: 16px; accent-color: var(--nc-form-accent); }
+
+/* Les champs à icône gardent leur composition sans perdre l'état de focus. */
+.input-wrap { min-width: 0; border: 1px solid var(--nc-form-border); border-radius: var(--nc-form-radius); background: var(--nc-form-surface); }
+.input-wrap:focus-within { border-color: var(--nc-form-accent); box-shadow: 0 0 0 3px var(--nc-form-focus); }
+.input-wrap input { min-width: 0; color: var(--nc-form-text); font: inherit; }
+
+/* Avis : les anciens champs sans libellé visible deviennent des champs nommés. */
+.notice-action-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.notice-form-field { display: grid; gap: 6px; min-width: 0; color: var(--nc-form-text); font-size: 12px; font-weight: 650; }
+.notice-form-field > span { display: block; }
+.notice-form-field :is(input, select, textarea) { width: 100%; min-width: 0; min-height: var(--nc-form-control-height); border: 1px solid var(--nc-form-border); border-radius: var(--nc-form-radius); padding: 9px 11px; background: var(--nc-form-surface); color: var(--nc-form-text); font: inherit; font-size: 13px; }
+.notice-form-field textarea { min-height: 88px; resize: vertical; }
+.notice-action-form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.notice-action-form-row > button { min-height: var(--nc-form-control-height); }
+
+:is(.form-grid, .notice-action-form, .notice-comment-form, .proc-comment-form) :is(input, select, textarea):focus-visible,
+.form-input:focus-visible { outline: 0; border-color: var(--nc-form-accent); box-shadow: 0 0 0 3px var(--nc-form-focus); }
+:is(.form-grid, .notice-action-form, .notice-comment-form, .proc-comment-form) :is(input, select, textarea):disabled { opacity: .7; cursor: not-allowed; }
+
+@media (max-width: 700px) {
+  .notice-action-form-row { grid-template-columns: minmax(0, 1fr); }
+  .notice-action-form-row > button { width: 100%; }
+  .form-grid > label.wide { grid-column: auto; }
+}
+
+/* Fiches clients et création de dossier : densité réduite, champs plus confortables. */
+.ldm-editor .ldm-fields { gap: 14px 16px; }
+.ldm-editor .ldm-f { gap: 7px; min-width: 0; color: var(--nc-form-text); font-size: 12px; font-weight: 650; }
+.ldm-editor .ldm-f > span { color: var(--nc-form-text); font-size: 12px; line-height: 1.4; }
+.ldm-editor .ldm-card .form-input { min-height: var(--nc-form-control-height); height: var(--nc-form-control-height); font-size: 13px; }
+.ldm-editor .ldm-card textarea.form-input { height: auto; min-height: 96px; }
+.client-profile-page .profile-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.client-profile-page .profile-field { gap: 7px; }
+.client-profile-page .profile-field > span { font-size: 12px; color: var(--nc-form-text); }
+.client-profile-page .profile-field :is(input, select, textarea) { min-height: var(--nc-form-control-height); font-size: 13px; }
+
+/* Création et édition de mission : même grille et mêmes contrôles que les fiches clients. */
+.ms-page .ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.ms-page .ms-field { min-width: 0; gap: 7px; color: var(--nc-form-text); font-size: 12px; font-weight: 650; }
+.ms-page .ms-field :is(input, select, textarea) { min-height: var(--nc-form-control-height); border: 1px solid var(--nc-form-border); border-radius: var(--nc-form-radius); padding: 9px 11px; background: var(--nc-form-surface); color: var(--nc-form-text); font: inherit; font-size: 13px; }
+.ms-page .ms-field textarea { min-height: 96px; resize: vertical; }
+.ms-page .ms-field :is(input, select, textarea):focus-visible,
+.ms-page .ms-task :is(input, select):focus-visible { outline: 0; border-color: var(--nc-form-accent); box-shadow: 0 0 0 3px var(--nc-form-focus); }
+.ms-page .ms-task { gap: 10px; padding: 12px 0; }
+.ms-page .ms-task :is(input, select) { min-height: 40px; border-color: var(--nc-form-border); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.ms-page .ms-subhead { padding-top: 17px; margin-top: 8px; }
+@media (max-width: 760px) {
+  .client-profile-page .profile-fields,
+  .ms-page .ms-grid { grid-template-columns: minmax(0, 1fr); }
+  .ms-page .ms-field.full,
+  .ms-page .ms-subhead { grid-column: auto; }
+  .ms-page .ms-task { grid-template-columns: minmax(0, 1fr); }
+  .ms-page .ms-task input:first-child { grid-column: auto; }
+}

@@ -1,0 +1,8 @@
+/* Panneau « Répartition de mes dossiers » — composant commun à NOVACAB Compta et NOVACAB Process (extrait de missions.css de Compta). */
+.dist-panel{margin:0 0 16px;padding:16px}
+.dist-summary{display:grid;grid-template-columns:1fr 1fr 2fr;gap:12px;margin:12px 0}
+.dist-summary>div{border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:var(--surface-soft);display:flex;flex-direction:column;gap:6px}
+.dist-summary span{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.dist-summary strong{font-size:24px;color:var(--text)}.dist-summary .dist-rule strong{font-size:13px;font-weight:600;line-height:1.45;color:var(--text-2)}
+.dist-table td{vertical-align:middle}.dist-bar{max-width:220px}.dist-selected td{background:var(--accent-soft)}
+@media(max-width:700px){.dist-summary{grid-template-columns:1fr}}

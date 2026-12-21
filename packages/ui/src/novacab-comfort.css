@@ -1,0 +1,103 @@
+/* NOVACAB 360 — confort d'usage (0.8.94)
+   Ne définit aucune couleur de marque : tout vient des variables --nc-* du thème (non modifié). */
+
+/* ---------- Blocs de chargement ---------- */
+@keyframes nc-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.nc-loading, .nc-boot i, .nc-boot-bar, .nc-boot-block, .nc-boot-side { --nc-sk-a: rgba(120,136,156,.14); --nc-sk-b: rgba(120,136,156,.26); }
+.nc-loading { position: relative; min-height: 112px; color: transparent !important; overflow: hidden; }
+.nc-loading * { visibility: hidden; }
+.nc-loading::before {
+  content: ""; position: absolute; inset: 16px 20px; border-radius: 10px; visibility: visible;
+  background:
+    linear-gradient(90deg, var(--nc-sk-a), var(--nc-sk-b), var(--nc-sk-a)) 0 0 / 55% 14px no-repeat,
+    linear-gradient(90deg, var(--nc-sk-a), var(--nc-sk-b), var(--nc-sk-a)) 0 30px / 100% 14px no-repeat,
+    linear-gradient(90deg, var(--nc-sk-a), var(--nc-sk-b), var(--nc-sk-a)) 0 60px / 80% 14px no-repeat;
+  background-size: 55% 14px, 100% 14px, 80% 14px; background-repeat: no-repeat; background-position: 0 0, 0 30px, 0 60px;
+  animation: nc-shimmer 1.6s linear infinite;
+}
+/* Écran de démarrage affiché avant que l'application ne soit prête */
+.nc-boot { display: flex; min-height: 100vh; width: 100%; }
+.nc-boot-side { width: 76px; flex: none; background: var(--nc-sk-a); }
+.nc-boot-main { flex: 1; padding: 20px 28px; display: grid; gap: 18px; align-content: start; }
+.nc-boot-bar { height: 40px; border-radius: 12px; background: linear-gradient(90deg, var(--nc-sk-a), var(--nc-sk-b), var(--nc-sk-a)) 0 0 / 300% 100%; animation: nc-shimmer 1.6s linear infinite; }
+.nc-boot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.nc-boot-row i { display: block; height: 108px; border-radius: 18px; background: linear-gradient(90deg, var(--nc-sk-a), var(--nc-sk-b), var(--nc-sk-a)) 0 0 / 300% 100%; animation: nc-shimmer 1.6s linear infinite; }
+.nc-boot-block { height: 260px; border-radius: 18px; background: linear-gradient(90deg, var(--nc-sk-a), var(--nc-sk-b), var(--nc-sk-a)) 0 0 / 300% 100%; animation: nc-shimmer 1.6s linear infinite; }
+
+/* ---------- Pastille de logiciel ---------- */
+.nc-pastille { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #fff; font: 700 13px/1 system-ui, sans-serif; flex: none; }
+
+/* ---------- Sélecteur d'applications + recherche ---------- */
+.nc-sw-wrap { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
+.nc-sw-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 10px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; opacity: .85; }
+.nc-sw-btn:hover, .nc-sw-btn[aria-expanded="true"] { opacity: 1; background: rgba(120,136,156,.18); }
+.nc-sw-btn:focus-visible, .nc-sw-item:focus-visible, .nc-star:focus-visible, .nc-pal-input:focus-visible { outline: 2px solid var(--nc-azur-400, currentColor); outline-offset: 2px; }
+.nc-sw-panel { position: fixed; z-index: 2147483000; max-height: calc(100vh - 80px); overflow: auto; padding: 10px; border-radius: 18px; background: var(--nc-surface, #fff); color: var(--nc-ink, inherit); border: 1px solid var(--nc-line, rgba(120,136,156,.3)); box-shadow: 0 18px 48px rgba(10,30,60,.22); font-size: 14px; }
+.nc-sw-head { padding: 4px 8px 8px; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.nc-sw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.nc-sw-list li { position: relative; }
+.nc-sw-item { display: flex; align-items: center; gap: 10px; padding: 8px 40px 8px 8px; border-radius: 12px; color: inherit; text-decoration: none; }
+.nc-sw-item:hover, .nc-sw-item:focus-visible { background: var(--nc-azur-050, rgba(120,136,156,.12)); }
+.nc-sw-item.current { background: var(--nc-azur-100, rgba(120,136,156,.16)); }
+.nc-sw-name { flex: 1; font-weight: 600; }
+.nc-sw-item em { font-style: normal; font-size: 12px; opacity: .7; }
+.nc-star { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: inherit; opacity: .45; cursor: pointer; }
+.nc-star:hover, .nc-star.on { opacity: 1; }
+.nc-star.on { color: var(--nc-star, #d97706); }
+.nc-sw-search { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--nc-line, rgba(120,136,156,.4)); border-radius: 12px; background: transparent; color: inherit; cursor: pointer; font-size: 14px; }
+.nc-sw-search span { flex: 1; text-align: left; }
+.nc-sw-search kbd, .nc-pal-foot kbd { font: 600 12px/1 system-ui, sans-serif; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--nc-line, rgba(120,136,156,.4)); }
+
+/* ---------- Palette Ctrl+K ---------- */
+.nc-pal { position: fixed; inset: 0; z-index: 2147483100; display: flex; align-items: flex-start; justify-content: center; padding: 12vh 12px 12px; background: rgba(10,25,45,.45); }
+.nc-pal-box { width: min(640px, 100%); max-height: 70vh; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: var(--nc-surface, #fff); color: var(--nc-ink, inherit); border: 1px solid var(--nc-line, rgba(120,136,156,.3)); box-shadow: 0 28px 80px rgba(10,30,60,.35); }
+.nc-pal-bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--nc-line, rgba(120,136,156,.25)); }
+.nc-pal-input { flex: 1; border: 0; background: transparent; color: inherit; font-size: 16px; padding: 4px 0; outline-offset: 4px; }
+.nc-pal-list { list-style: none; margin: 0; padding: 6px; overflow: auto; }
+.nc-pal-group { padding: 10px 10px 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+.nc-pal-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; cursor: pointer; }
+.nc-pal-item.on { background: var(--nc-azur-100, rgba(120,136,156,.18)); }
+.nc-pal-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.nc-pal-item small { opacity: .65; font-size: 12px; }
+.nc-pal-none { padding: 22px 14px; text-align: center; opacity: .7; }
+.nc-pal-foot { padding: 8px 14px; font-size: 12px; opacity: .65; border-top: 1px solid var(--nc-line, rgba(120,136,156,.25)); }
+body.nc-pal-open { overflow: hidden; }
+
+/* ---------- Message « filtres retrouvés » ---------- */
+.nc-toast { position: fixed; left: 16px; bottom: 16px; z-index: 2147482000; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; border-radius: 14px; background: var(--nc-surface, #fff); color: var(--nc-ink, inherit); border: 1px solid var(--nc-line, rgba(120,136,156,.3)); box-shadow: 0 12px 32px rgba(10,30,60,.2); font-size: 14px; }
+.nc-toast button { border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px; }
+.nc-toast .nc-toast-x { text-decoration: none; font-size: 18px; line-height: 1; }
+
+/* ---------- États vides avec action ---------- */
+.nc-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.nc-btn { min-height: 38px; padding: 0 16px; border: 0; border-radius: 12px; font: 600 14px/1 inherit; cursor: pointer; color: #fff; background: var(--nc-grad-btn, var(--accent, currentColor)); }
+.nc-btn-ghost { color: inherit; background: transparent; border: 1px solid var(--nc-line, rgba(120,136,156,.4)); }
+.nc-btn:focus-visible { outline: 2px solid var(--nc-azur-400, currentColor); outline-offset: 2px; }
+
+/* ---------- Portail : récents et favoris ---------- */
+.nc-shortcuts { display: grid; gap: 18px; margin: 0 0 26px; }
+.nc-shortcuts h2 { margin: 0 0 10px; font-size: 16px; }
+.nc-shortcut-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.nc-shortcut { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 40px 12px 12px; border-radius: 16px; background: var(--nc-surface, #fff); border: 1px solid var(--nc-line, rgba(120,136,156,.3)); color: inherit; text-decoration: none; }
+.nc-shortcut:hover { border-color: var(--nc-azur-400, currentColor); }
+.nc-shortcut b { display: block; font-size: 14px; }
+.nc-shortcut small { display: block; margin-top: 2px; font-size: 12px; opacity: .7; }
+.nc-shortcuts-tip { margin: 0; font-size: 13px; opacity: .7; }
+.family-app-wrap { position: relative; }
+.family-app-wrap > .nc-star { right: 44px; }
+
+/* ---------- Confort de lecture ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video, canvas { max-width: 100%; }
+.main-area, .content-wrap, .platform-content, .fact-content, .notice-main, .ago-main, .main { min-width: 0; max-width: 100%; }
+@media (max-width: 1100px) {
+  .content-wrap table, .main table, .fact-content table, .notice-main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nc-boot-row { grid-template-columns: 1fr; }
+}
+@media (pointer: coarse) {
+  button, select, input:not([type="checkbox"]):not([type="radio"]), .nav-item { min-height: 40px; }
+  .nc-sw-btn { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-loading::before, .nc-boot-bar, .nc-boot-row i, .nc-boot-block { animation: none; }
+}

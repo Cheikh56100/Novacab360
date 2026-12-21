@@ -4,6 +4,7 @@ import fs from 'node:fs';
 
 const page = fs.readFileSync(new URL('../src/strategic/StrategicDashboard.jsx', import.meta.url), 'utf8');
 const styles = fs.readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+const sharedBase = fs.readFileSync(new URL('../../../packages/ui/src/novacab-app/base.css', import.meta.url), 'utf8');
 
 test('Budget uses a compact client table with expandable service details', () => {
   assert.match(page, /budget-compact-table/);
@@ -22,6 +23,7 @@ test('Budget exposes CDM, billing mode and service filters', () => {
 
 test('Budget compact presentation follows Administration FE visual language', () => {
   assert.match(page, /administration\.css/);
-  assert.match(styles, /budget-table-heading[\s\S]*linear-gradient\(110deg,#173653/);
-  assert.match(styles, /budget-compact-table/);
+  // en-tête et tableau compact : rendus par le socle partagé avec NOVACAB Compta
+  assert.match(sharedBase, /\.budget-table-heading\{/);
+  assert.match(sharedBase, /budget-compact-table/);
 });

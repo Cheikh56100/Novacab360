@@ -44,12 +44,15 @@ test('création Novacab : transaction idempotente, affectations actives et porte
 test('interface prospect : la décision interne est indépendante de la signature et actualise le référentiel Novacab', () => {
   const page = read('src/clients/ClientCreationPage.jsx');
   const api = read('src/clients/clientCreationApi.js');
+  const repository = read('../../packages/clients/src/clientCreationRepository.js');
   const main = read('src/main.jsx');
   assert.match(page, /Créer le dossier Novacab/);
   assert.doesNotMatch(page, /Approuver et créer le dossier Novacab/);
   assert.match(page, /La lettre de mission signée et la validation LCB-FT ne sont pas des prérequis/);
-  assert.match(api, /pilotage_request_client_opening/);
-  assert.match(api, /pilotage_create_client_from_prospect/);
+  assert.match(api, /createClientCreationRepository/);
+  assert.match(repository, /pilotage_request_client_opening/);
+  assert.match(repository, /pilotage_create_client_from_prospect/);
+  assert.match(repository, /pilotage_sync_initial_client_budget/);
   assert.match(page, /onRefreshWorkspace/);
   assert.doesNotMatch(page, /ne devient client Novacab qu'après confirmation de la signature/i);
   assert.match(main, /<ClientCreationPage[^>]*onRefreshWorkspace=\{refreshWorkspace\}/);
@@ -68,4 +71,38 @@ test('interface prospects : ouverture directe sans file d’approbation à quatr
   assert.match(page, /api\.requestClientOpening\(id, openingNote\)/);
   assert.match(page, /api\.createClientFromProspect\(id\)/);
   assert.doesNotMatch(page, /pendingApprovals|Demandes d’ouverture à valider|Approuver et créer/);
+});
+
+
+test('ouverture directe : tout membre actif du portefeuille crée sans validation à quatre yeux et sans collaborateur obligatoire', () => {
+  const sql = read('supabase/migrations/20261221113228_novacab_reintegrate_prospect_creation_20261221_fix_privileges.sql');
+  const page = read('src/clients/ClientCreationPage.jsx');
+  assert.match(sql, /Tout membre actif du portefeuille peut créer directement le dossier préparé/);
+  assert.match(sql, /if v_collab_id is not null then/);
+  assert.match(sql, /v_actor\.portefeuille_id is distinct from v_prospect\.portefeuille_id/);
+  assert.match(sql, /create schema if not exists novacab_private/);
+  assert.match(sql, /security invoker/i);
+  assert.match(sql, /create or replace function novacab_private\.pilotage_create_client_from_prospect/);
+  assert.doesNotMatch(sql, /create or replace function public\.pilotage_[\s\S]{0,500}?security definer/i);
+  assert.match(sql, /from retired_novacab_entree_mission\.prospects/);
+  assert.match(sql, /is_current_user_active/);
+  const createFunction = sql.slice(sql.indexOf('create or replace function public.pilotage_create_client_from_prospect'), sql.indexOf('create or replace function novacab_private.pilotage_sync_initial_client_budget'));
+  assert.doesNotMatch(createFunction, /v_allowed|v_roles|v_allow_self|règle des quatre yeux|pas habilité à approuver/i);
+  assert.match(page, /api\.requestClientOpening\(id, openingNote\)/);
+  assert.match(page, /api\.createClientFromProspect\(id\)/);
+  assert.doesNotMatch(page, /pendingApprovals|Approuver et créer/);
+});
+
+
+test('formulaire prospects : budget calculé depuis cinq données de base et TVA facturée distincte du régime', () => {
+  const page = read('src/clients/ClientCreationPage.jsx');
+  const sql = read('supabase/migrations/20261221113228_novacab_reintegrate_prospect_creation_20261221_fix_privileges.sql');
+  assert.match(page, /calculateInitialClientBudget/);
+  assert.match(page, /BILAN HT \/ an/);
+  assert.match(page, /AG HT \/ an/);
+  assert.match(page, /vatBillingRate/);
+  assert.match(sql, /alter column id set default gen_random_uuid\(\)/);
+  assert.match(sql, /primary key \(id\)/);
+  assert.match(sql, /grant insert \(/);
+  assert.match(sql, /grant update \(/);
 });

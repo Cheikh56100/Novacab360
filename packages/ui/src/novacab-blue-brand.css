@@ -1,0 +1,25 @@
+/* NOVACAB 360 — identité bleue commune (toutes les applications) */
+:root{
+  --nc-brand-950:#203b5d;--nc-brand-900:#294b73;--nc-brand-800:#315783;--nc-brand-700:#3f5d8c;
+  --nc-brand-600:#5276a5;--nc-brand-500:#7292b8;--nc-brand-100:#eaf0f7;--nc-brand-050:#f4f7fb;
+  --nc-canvas:#f7f8fa;--nc-surface:#ffffff;--nc-border:#e5eaf0;--nc-border-soft:#edf0f4;
+  --nc-text:#263342;--nc-text-secondary:#627184;--nc-muted:#8793a1;--nc-snow-accent:#3f5d8c;
+  --nc-blue:#3f5d8c;--nc-blue-dark:#294b73;--nc-blue-soft:#eaf0f7;--nc-blue-pale:#f4f7fb;
+}
+/* Base et composants communs */
+button.primary,.primary-button,.btn-primary,.ago-primary,.notice-primary,.fact-primary,
+button[class*="primary"],a[class*="primary"],.button-primary{background:#3f5d8c!important;border-color:#3f5d8c!important;color:#fff!important}
+button.primary:hover,.primary-button:hover,.btn-primary:hover,.ago-primary:hover,.fact-primary:hover{background:#294b73!important;border-color:#294b73!important}
+.nav-item.selected,.nav-item.active,.nav-item[aria-current="page"],.tab.active,.nav a.on,
+.sidebar .active,.sidebar [aria-current="page"],.fact-nav a.active{background:#eaf0f7!important;color:#294b73!important;border-color:#d6e1ef!important}
+.nav-item.selected svg,.nav-item.active svg,.tab.active svg,.nav a.on svg{color:#3f5d8c!important}
+a,.link,.text-button,.breadcrumbs a{color:#3f5d8c}
+.brand-mark,.ago-mark,.notice-mark,.brand-n{background:#3f5d8c!important;color:#fff!important}
+.brand strong span,.brand b span,.ago-brand b,.notice-brand b{color:#5276a5!important}
+input:focus,select:focus,textarea:focus,.search:focus-within{border-color:#7292b8!important;outline-color:#7292b8!important;box-shadow:0 0 0 3px #3f5d8c18!important}
+.progress span,.progress-bar,.progress-fill{background:#5276a5!important}
+/* Les en-têtes foncés deviennent bleu nuit, sans modifier les statuts fonctionnels */
+.ago-top,.notice-top,.temps-topbar,.topbar.dark,.app-header.dark{background:#1287d6!important;border-color:#294b73!important}
+/* Harmonisation des accents historiques gris/beige des tableaux de bord Compta et Process */
+.stat-icon.blue,.quick-icon,.welcome-symbol,.empty-icon{background:#eaf0f7!important;color:#3f5d8c!important}
+.pill.neutral,.nav-count{background:#edf1f6;color:#53657a}

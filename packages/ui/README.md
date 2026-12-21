@@ -1,13 +1,21 @@
 # @novacab/ui
 
-Socle visuel partagé de NOVACAB 360.
+Socle visuel partagé de NOVACAB 360 — identité **Snow**.
 
 ## Identité
 
-Le système reprend volontairement les codes de NOVACAB Process : bleu ardoise `#242b43` / `#3e4b74`, fonds gris clair `#f6f7f9`, surfaces blanches, typographies DM Sans et Manrope.
+Gris neutres légèrement verts (`#26312f` texte, `#63706b` secondaire, `#e7ece9` bordures, `#f7f8f8` fond), surfaces blanches, accent turquoise discret `#4b968b`. **Aucun bleu** : ni marine, ni cyan, ni ardoise bleutée.
 
 ## Feuille de style
 
-`src/novacab-visual-system.css` est importée en dernier dans les points d'entrée Process et Compta. Elle fournit des tokens communs et des ajustements non structurels pour les surfaces, actions, champs, onglets, tableaux et focus clavier.
+`src/novacab-snow-system.css` est chargée en dernier par Process, Compta, Suivi Avis, Temps et Facturation. Elle impose le menu latéral clair, la connexion claire, les bannières anthracite plates, les boutons et focus turquoise, et neutralise les anciens dégradés.
 
-Les mises en page, composants métier, règles d'accès et styles propres à chaque application restent dans leurs applications respectives. Toute mutualisation plus profonde doit être faite composant par composant avec tests visuels et fonctionnels.
+`src/novacab-visual-system.css` est conservée pour référence historique ; ses couleurs ont été alignées sur Snow.
+
+## Règle
+
+Toute nouvelle couleur doit venir des tokens `--nc-*`. Le test `npm run test:ui` échoue si un bleu réapparaît dans les feuilles de style.
+
+## Coque commune (0.8.94)
+
+`src/novacab-shell.js` + `src/novacab-comfort.css` : sélecteur d'applications, titres et icônes d'onglet, récents/favoris, recherche Ctrl+K, mémoire des filtres, états de chargement et états vides. Importés en dernier dans chaque `main.jsx`. Aucune couleur de marque : tout vient des variables `--nc-*`.

@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Database, Lock, RefreshCw, Save, Sun, Moon, UserRound, Bell, ShieldCheck, Monitor, LifeBuoy, Info, SlidersHorizontal } from 'lucide-react';
-import { DEFAULT_SETTINGS, isApprover } from './approvalSettings';
-import * as api from './clients/clientCreationApi';
+import { AlertCircle, CheckCircle2, Lock, Sun, Moon, UserRound, Bell, Monitor, LifeBuoy, Info, SlidersHorizontal } from 'lucide-react';
 import { supabase } from './supabase';
 import './clients/client-creation.css';
 
-const ADMIN_ROLES = ['admin', 'super_admin'];
 const META = {
  profile:['Mon profil','Informations personnelles et professionnelles',UserRound],
  security:['Sécurité','Mot de passe et protection du compte',Lock],
@@ -15,18 +12,12 @@ const META = {
  sessions:['Sessions actives','Appareils et connexions de votre compte',Monitor],
  help:['Aide & support','Assistance et demandes de support',LifeBuoy],
  about:['À propos','Informations sur Novacab Process',Info],
- admin:['Paramètres du cabinet','Règles de validation interne',ShieldCheck],
 };
 
 export default function SettingsPage({ member, section='profile', theme='light', setTheme=()=>{}, session }) {
- const [settings,setSettings]=useState(null),[rolesText,setRolesText]=useState(''),[allowSelf,setAllowSelf]=useState(false),[loading,setLoading]=useState(false),[error,setError]=useState(''),[missing,setMissing]=useState(false),[note,setNote]=useState(null);
+ const [error,setError]=useState(''),[note,setNote]=useState(null);
  const [newPassword,setNewPassword]=useState(''),[confirmPassword,setConfirmPassword]=useState('');
- const isAdmin=ADMIN_ROLES.some(r=>[member?.role,...(member?.roles||[])].includes(r));
- const roles=rolesText.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
  const [title,subtitle,Icon]=META[section]||META.profile;
- async function load(){setLoading(true);setError('');try{const s=await api.loadApprovalSettings();setSettings(s);setRolesText(s.approverRoles.join(', '));setAllowSelf(s.allowSelfApproval);setMissing(false);}catch(e){if(api.isMissingSchema(e))setMissing(true);else setError(e.message||'Chargement impossible.');}finally{setLoading(false);}}
- useEffect(()=>{if(section==='admin')load();},[section]);
- async function save(){setNote(null);try{await api.saveApprovalSettings({approverRoles:roles,allowSelfApproval:allowSelf});await load();setNote({ok:true,text:'Règles enregistrées.'});}catch(e){setNote({ok:false,text:e.message||String(e)});}}
  async function changePassword(e){e.preventDefault();setError('');setNote(null);if(newPassword.length<8){setError('Le mot de passe doit contenir au moins 8 caractères.');return;}if(newPassword!==confirmPassword){setError('Les mots de passe ne correspondent pas.');return;}const {error:e2}=await supabase.auth.updateUser({password:newPassword});if(e2)setError(e2.message);else{setNote({ok:true,text:'Mot de passe modifié.'});setNewPassword('');setConfirmPassword('');}}
  const accountName=member?.nom||session?.user?.user_metadata?.full_name||session?.user?.email?.split('@')[0]||'Collaborateur';
  return <div className="page-heading-wrap">
@@ -40,6 +31,5 @@ export default function SettingsPage({ member, section='profile', theme='light',
   {section==='sessions'&&<section className="panel ldm-card profile-section-card"><h3>Session actuelle</h3><div className="ldm-notice"><Monitor size={16}/><span>Connecté avec {session?.user?.email||'votre compte'} · Cette session est active sur cet appareil.</span></div><p className="muted small">La liste multi-appareils et la fermeture à distance nécessitent une table de sessions dédiée ; elles ne sont pas simulées ici.</p></section>}
   {section==='help'&&<section className="panel ldm-card profile-section-card"><h3>Assistance</h3><p>Pour signaler un problème ou demander une aide, contactez l’administrateur du cabinet depuis les canaux internes prévus.</p><div className="ldm-notice"><LifeBuoy size={16}/><span>Le formulaire de tickets et le suivi des demandes seront ajoutés dans une prochaine évolution.</span></div></section>}
   {section==='about'&&<section className="panel ldm-card profile-section-card"><h3>NOVACAB PROCESS</h3><p>Plateforme de pilotage administratif et opérationnel du cabinet.</p><div className="settings-account"><span>Application</span><strong>Novacab Process</strong><span>Version</span><strong>0.6.238</strong></div></section>}
-  {section==='admin'&&(missing?<section className="simple-page"><Database size={25}/><h2>Paramètres du cabinet</h2><p>La table de réglages du cabinet est absente. Appliquez la migration <code>20261105_pilotage_ldm.sql</code>.</p><button className="secondary-button" onClick={load}><RefreshCw size={14}/> Vérifier à nouveau</button></section>:<section className="panel ldm-card" style={{maxWidth:640}}><h3>Règles de validation</h3>{!isAdmin&&<div className="ldm-notice lock"><Lock size={15}/><span>Consultation seule : modification réservée aux administrateurs.</span></div>}{settings&&!settings.stored&&<p className="muted small">Valeurs par défaut utilisées : aucun réglage enregistré.</p>}<div className="ldm-fields"><label className="ldm-f wide"><span>Rôles habilités à valider (séparés par des virgules)</span><input className="form-input" disabled={!isAdmin} value={rolesText} onChange={e=>setRolesText(e.target.value)}/><small>Rôles de la table équipe. Valeurs par défaut : {DEFAULT_SETTINGS.approverRoles.join(', ')}.</small></label><label className="ldm-f wide"><span><input type="checkbox" disabled={!isAdmin} checked={allowSelf} onChange={e=>setAllowSelf(e.target.checked)}/> Autoriser la validation de sa propre demande</span></label></div>{isAdmin&&<div className="ldm-actions"><button className="primary-button" disabled={!roles.length||loading} onClick={save}><Save size={14}/> Enregistrer</button><button className="secondary-button" onClick={load} disabled={loading}><RefreshCw size={14}/> Actualiser</button></div>}{!isApprover(member,settings||DEFAULT_SETTINGS)&&<p className="muted small">Votre rôle actuel ne figure pas parmi les rôles habilités.</p>}</section>)}
  </div>;
 }

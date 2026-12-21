@@ -290,12 +290,12 @@ const ACA = (() => {
       { key: 'paiement', titre: 'Paiement à vérifier', aide: 'échéance passée, paiement non vérifiable sur le site', couleur: '#B33C08' },
       { key: 'prevenir', titre: 'À prévenir avant l’échéance', aide: 'le client doit payer lui-même', couleur: '#D9480F' },
       { key: 'dette', titre: 'Créance échue', aide: 'dettes fiscales non soldées et avis de mise en recouvrement à payer', couleur: '#7A2E0E' },
-      { key: 'bases', titre: 'Réclamation possible', aide: 'bases de taxe foncière en hausse, base minimum ou exonération de CFE', couleur: '#1D4ED8' },
+      { key: 'bases', titre: 'Réclamation possible', aide: 'bases de taxe foncière en hausse, base minimum ou exonération de CFE', couleur: '#72837d' },
       { key: 'tropaye', titre: 'Trop payé probable', aide: 'valeur locative : catégorie ou surfaces du local à corriger, réclamation à préparer', couleur: '#B42318' },
       { key: 'ecartvl', titre: 'Trop payé possible', aide: 'l’avis dépasse le recalcul au tarif officiel : relevé de propriété à demander', couleur: '#9A6200' },
-      { key: 'hausse', titre: 'Hausse à expliquer', aide: 'votée par les collectivités', couleur: '#6D28D9' },
+      { key: 'hausse', titre: 'Hausse à expliquer', aide: 'votée par les collectivités', couleur: '#788983' },
       { key: 'prelevement', titre: 'Prélèvement à proposer', aide: 'jamais prélevé ni mensualisé : une adhésion évite les relances chaque année', couleur: '#0F766E' },
-      { key: 'verif', titre: 'Avis à vérifier', aide: 'écart entre le PDF et le site, exonération de création à contrôler', couleur: '#6B7280' },
+      { key: 'verif', titre: 'Avis à vérifier', aide: 'écart entre le PDF et le site, exonération de création à contrôler', couleur: '#6d7e78' },
     ];
 
     // Avis attendus : créances CFE de l'année déjà émises alors que l'avis de solde n'est pas en ligne

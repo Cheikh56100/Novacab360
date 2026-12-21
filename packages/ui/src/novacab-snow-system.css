@@ -1,0 +1,155 @@
+/* NOVACAB 360 — socle Snow commun pour toutes les applications */
+:root{--nc-brand-950:#2f2c28;--nc-brand-900:#3a3731;--nc-brand-800:#524e46;--nc-brand-700:#6b665e;--nc-brand-600:#837e75;--nc-brand-500:#969188;--nc-brand-100:#f2f0ed;--nc-brand-050:#f4f9fd;--nc-canvas:#f4f9fd;--nc-surface:#ffffff;--nc-border:#edeae6;--nc-border-soft:#f3f1ee;--nc-text:#2f2c28;--nc-text-secondary:#706b63;--nc-muted:#97928a;--nc-radius-sm:7px;--nc-radius-md:10px;--nc-radius-lg:13px;--nc-shadow-card:0 2px 8px rgba(42,38,30,.035);--nc-shadow-float:0 10px 26px rgba(42,38,30,.08);--nc-snow-accent:#46679b}
+html,body{background:var(--nc-canvas);color:var(--nc-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-size:13px}
+.sidebar,.app-sidebar,.main-sidebar,.side-nav{background:#ffffff!important;color:#5d7389!important;border-color:var(--nc-border)!important;box-shadow:none!important}
+.sidebar .nav-item,.sidebar .menu-item,.app-sidebar .nav-item,.side-nav .nav-item{color:#5d7389!important;border-radius:7px!important;font-weight:550!important}
+.sidebar .nav-item:hover,.sidebar .menu-item:hover,.app-sidebar .nav-item:hover,.side-nav .nav-item:hover{background:#f4f9fd!important;color:#1f3a56!important}
+.sidebar .nav-item.active,.sidebar .nav-item[aria-current=page],.app-sidebar .nav-item.active,.side-nav .nav-item.active{background:#f1f0ed!important;color:#1f3a56!important;box-shadow:none!important}
+.sidebar .nav-item.active svg,.app-sidebar .nav-item.active svg,.side-nav .nav-item.active svg{color:#46679b!important}
+.topbar,.app-topbar,.main-header{background:#ffffff!important;border-bottom:1px solid var(--nc-border)!important;box-shadow:none!important;color:#1f3a56!important}
+.panel,.stat-card,.profile-section-card,.client-directory,.module-intro,.build-card,.card{border-color:var(--nc-border)!important;border-radius:var(--nc-radius-md)!important;box-shadow:var(--nc-shadow-card)!important}
+button.primary,.primary-button,.login-submit,button[data-variant=primary]{background:#46679b!important;border-color:#46679b!important;box-shadow:none!important}
+button.primary:hover,.primary-button:hover,.login-submit:hover{background:#39547f!important;border-color:#39547f!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#e6e3df!important;border-radius:8px!important;accent-color:#46679b}
+input:focus,select:focus,textarea:focus{border-color:#567ab3!important;outline:0!important;box-shadow:0 0 0 3px rgba(70,103,155,.11)!important}
+input[type=checkbox],input[type=radio]{accent-color:#46679b}
+table thead th{background:#f9f7f5!important;color:#5d7389!important;border-bottom-color:var(--nc-border)!important}
+table tbody tr:hover{background:#fafbfa!important}table td{border-bottom-color:#f3f1ee!important}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #567ab3;outline-offset:2px}
+
+/* ───────────────────────────────────────────────────────────────
+   0.8.72 — Snow unifié : plus aucun bleu, mêmes gris dans tous les logiciels
+   Menu latéral clair, connexion claire, bannières anthracite plates, boutons turquoise discret.
+   ─────────────────────────────────────────────────────────────── */
+:root{--nc-anthracite:#3a3731;--nc-anthracite-soft:#524e46;--nc-accent-soft:#e9f3f1;--nc-accent-strong:#39547f;--nc-gray-050:#f4f9fd;--nc-gray-100:#eef6fc;--nc-gray-200:#edeae6;--nc-gray-400:#aeaaa3;--nc-gray-600:#706b63;--nc-gray-900:#2f2c28;--accent:#46679b;--accent-soft:#e9f3f1;--accent-text:#39547f;--sidebar:#ffffff}
+
+/* Menu latéral : même rendu clair dans Compta, Process, Suivi, Temps, Facturation */
+.sidebar,.app-sidebar,.main-sidebar,.side-nav,.platform-sidebar{background:#ffffff!important;background-image:none!important;border-right:1px solid var(--nc-border)!important;color:#5d7389!important}
+.sidebar .sidebar-bottom{background:#ffffff!important;background-image:none!important;border-top:1px solid var(--nc-border)!important}
+.sidebar .brand strong,.sidebar .brand-wordmark strong,.sidebar .brand-identity strong{color:var(--nc-text)!important}
+.sidebar .brand small,.sidebar .brand-wordmark small{color:#5d7389!important}
+.sidebar .brand-n-mark,.sidebar .brand-identity img{filter:none!important}
+.sidebar .product-tag{background:var(--nc-accent-soft)!important;background-image:none!important;color:var(--nc-accent-strong)!important;box-shadow:none!important;border:1px solid #d5dce8}
+.sidebar .workspace-switch{background:var(--nc-gray-050)!important;border:1px solid var(--nc-border)!important;color:var(--nc-text)!important}
+.sidebar .workspace-switch strong{color:var(--nc-text)!important}
+.sidebar .workspace-switch small,.sidebar .workspace-switch>svg{color:#5d7389!important;opacity:1!important}
+.sidebar .workspace-avatar{background:var(--nc-accent-soft)!important;color:var(--nc-accent-strong)!important}
+.sidebar .nav-label,.sidebar .nav-group-label{color:#a5a19a!important}
+.sidebar .nav-item>svg{color:#5d7389!important}
+.sidebar .nav-item:hover>svg{color:var(--nc-snow-accent)!important}
+.sidebar .nav-item.selected,.sidebar .nav-item.active,.sidebar .nav-item[aria-current=page]{background:#f1f0ed!important;background-image:none!important;color:#1f3a56!important;box-shadow:none!important}
+.sidebar .nav-item.selected>svg,.sidebar .nav-item.active>svg{color:var(--nc-snow-accent)!important}
+.sidebar .nav-count{background:var(--nc-gray-100)!important;color:var(--nc-gray-600)!important}
+.sidebar .user-card{border-top-color:var(--nc-border)!important}
+.sidebar .user-info strong{color:var(--nc-text)!important}
+.sidebar .user-info small{color:#5d7389!important}
+.sidebar .user-avatar{background:var(--nc-accent-soft)!important;color:var(--nc-accent-strong)!important}
+.sidebar .settings-link,.sidebar-bottom .settings-link{color:#5d7389!important}
+
+/* Connexion : fond clair, plus de panneau marine ni de dégradé */
+.auth-screen-branded,.login-page{background:#f7f8f7!important;background-image:none!important}
+.auth-brand-panel,.login-left,.login-aside{background:#eef6fc!important;background-image:none!important;color:var(--nc-text)!important}
+.auth-brand-panel:after,.login-left:before,.login-left:after{display:none!important}
+.auth-brand-lockup strong,.auth-brand-copy h1,.login-pitch h1{color:var(--nc-text)!important}
+.auth-brand-copy h1 em,.login-pitch h1 em{color:var(--nc-snow-accent)!important}
+.auth-brand-lockup small,.auth-brand-copy p,.auth-brand-foot,.login-pitch>p{color:#5d7389!important}
+.auth-kicker{color:#5d7389!important}
+.auth-brand-copy li svg{background:#ffffff!important;color:var(--nc-snow-accent)!important;border:1px solid var(--nc-border)}
+.auth-form-side{background:#ffffff!important;background-image:none!important}
+.auth-card-branded{border-color:var(--nc-border)!important;box-shadow:var(--nc-shadow-float)!important}
+.auth-card-logo strong,.auth-card-branded .auth-intro h2{color:var(--nc-text)!important}
+.auth-mode-tabs{background:var(--nc-gray-100)!important}
+.auth-mode-tabs button.active{color:var(--nc-accent-strong)!important}
+.auth-card-branded .auth-submit,.auth-submit{background:var(--nc-snow-accent)!important;background-image:none!important;box-shadow:none!important}
+.auth-card-branded .auth-submit:hover,.auth-submit:hover{background:var(--nc-accent-strong)!important}
+.auth-form-options button,.auth-back-link,.auth-card-branded .auth-foot svg{color:var(--nc-snow-accent)!important}
+
+/* Bannières et en-têtes à dégradé : aplat anthracite, texte inchangé */
+.client-hero,.admin-workspace>.admin-hero,.admin-workspace .admin-kpi,.admin-workspace .admin-quick-card,.app-connections-hero,.adm-detail-head,.adm-fe-head,.doc-heading,.platform-banner,.platform-hero,.platform-note,.notice-hero,.planning-hero,.planning-page>.planning-hero,.budget-table-heading,.bilans-dashboard-intro,.budget-section-intro,.proc-ebics-coverage-panel,.knowledge-hero,.welcome-block.dark,.brand-mark{background:var(--nc-anthracite)!important;background-image:none!important;border-color:var(--nc-anthracite-soft)!important}
+.progress span,.day-bar span,.client-profile-completion-track span{background-image:none!important;background-color:var(--nc-snow-accent)!important}
+
+/* Actions, liens, badges et sélections : turquoise discret uniquement */
+a:not([class]){color:var(--nc-accent-strong)}
+.secondary-button,.back-link,.text-button{color:var(--nc-gray-600)!important}
+.secondary-button:hover,.back-link:hover,.text-button:hover{color:var(--nc-gray-900)!important}
+.tabs button.selected,.tabs button.active,[role=tab][aria-selected=true]{color:var(--nc-accent-strong)!important;border-color:var(--nc-snow-accent)!important}
+.badge.info,.pill.info,.status-info,.tag.info{background:var(--nc-gray-100)!important;color:var(--nc-gray-600)!important;border-color:var(--nc-border)!important}
+::selection{background:#d5dce8;color:var(--nc-text)}
+
+/* ───────────────────────────────────────────────────────────────
+   0.8.72b — Lisibilité : contrastes minimum 4,5:1 sur tous les gris
+   ─────────────────────────────────────────────────────────────── */
+:root{--text:#2f2c28;--text-2:#524e46;--muted:#726e66;--faint:#8a857c;--nc-text-secondary:#524e46;--nc-muted:#726e66}
+input::placeholder,textarea::placeholder{color:#5d7389!important;opacity:1}
+table thead th{color:#5d7389!important}
+.sidebar .nav-label,.sidebar .nav-group-label{color:#5d7389!important}
+.sidebar .nav-item{color:#5d7389!important}
+.sidebar .nav-item>svg{color:#5d7389!important}
+.sidebar .brand small,.sidebar .brand-wordmark small,.sidebar .workspace-switch small,.sidebar .workspace-switch>svg,.sidebar .user-info small{color:#5d7389!important}
+
+/* Surfaces anthracite : tout le texte à l'intérieur est clair */
+.client-hero,.admin-workspace>.admin-hero,.admin-workspace .admin-kpi,.admin-workspace .admin-quick-card,.app-connections-hero,.adm-detail-head,.adm-fe-head,.doc-heading,.platform-banner,.platform-hero,.platform-note,.notice-hero,.planning-hero,.planning-page>.planning-hero,.budget-table-heading,.bilans-dashboard-intro,.budget-section-intro,.proc-ebics-coverage-panel,.knowledge-hero,.brand-mark{color:#f8f6f3!important}
+.client-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,label,li,em),
+.admin-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,label,li,em),
+.admin-kpi :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.admin-quick-card :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.app-connections-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em),
+.adm-detail-head :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.adm-fe-head :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.doc-heading :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.platform-banner :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em),
+.platform-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em),
+.platform-note :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em),
+.notice-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em),
+.planning-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em),
+.budget-table-heading :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.bilans-dashboard-intro :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.budget-section-intro :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.proc-ebics-coverage-panel :where(h1,h2,h3,h4,strong,b,span,p,small,div,em),
+.knowledge-hero :where(h1,h2,h3,h4,strong,b,span,p,small,div,a,em){color:#f8f6f3!important}
+.client-hero :where(small,p),.admin-hero :where(small,p),.platform-hero :where(small,p),.planning-hero :where(small,p),.budget-table-heading :where(small,p),.doc-heading :where(small,p){color:#dcd8d2!important}
+/* Boutons à fond plein : texte blanc */
+button.primary,.primary-button,.login-submit,.auth-submit,button[data-variant=primary]{color:#fff!important}
+button.primary:disabled,.primary-button:disabled{background:#afaba5!important;border-color:#afaba5!important;color:#fff!important}
+
+/* ───────────────────────────────────────────────────────────────
+   0.8.72c — Palette retenue « Greige chaud » : fond #e8e5df, cartes #fffefb, accent bleu doux #4a6fa5
+   ─────────────────────────────────────────────────────────────── */
+:root{
+  --nc-canvas:#e8e5df;--nc-surface:#ffffff;--nc-border:#d9d4cc;--nc-border-soft:#e4dfd7;
+  --nc-text:#2a2723;--nc-text-secondary:#4a453e;--nc-muted:#5c564e;
+  --nc-snow-accent:#4a6fa5;--nc-accent-strong:#3a5a8a;--nc-accent-soft:#e6ecf5;
+  --nc-gray-050:#f6f3ee;--nc-gray-100:#efebe4;--nc-gray-200:#e4dfd7;--nc-gray-400:#a39c90;--nc-gray-600:#5c564e;--nc-gray-900:#2a2723;
+  --nc-anthracite:#3a362f;--nc-anthracite-soft:#524e46;
+  --bg:#e8e5df;--surface:#ffffff;--surface-soft:#f6f3ee;--surface-hover:#f1eee8;--topbar:#ffffff;--sidebar:#ffffff;
+  --border:#d9d4cc;--border-soft:#e4dfd7;
+  --text:#2a2723;--text-2:#4a453e;--muted:#5c564e;--faint:#6b645a;
+  --accent:#4a6fa5;--accent-soft:#e6ecf5;--accent-text:#3a5a8a;
+  --nc-shadow-card:0 1px 3px rgba(60,50,35,.08);--nc-shadow-float:0 10px 26px rgba(60,50,35,.12)
+}
+html,body,#root{background:#e8e5df!important;color:#1f3a56}
+.sidebar,.app-sidebar,.main-sidebar,.side-nav,.platform-sidebar,.sidebar .sidebar-bottom,.topbar,.app-topbar,.main-header{background:#ffffff!important;border-color:#d9d4cc!important}
+.panel,.stat-card,.profile-section-card,.client-directory,.module-intro,.build-card,.card{background:#ffffff;border-color:#d9d4cc!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#ffffff;border-color:#cfc9bf!important}
+input:focus,select:focus,textarea:focus{border-color:#4a6fa5!important;box-shadow:0 0 0 3px rgba(74,111,165,.16)!important}
+input[type=checkbox],input[type=radio]{accent-color:#4a6fa5}
+button.primary,.primary-button,.login-submit,.auth-submit,button[data-variant=primary]{background:#4a6fa5!important;border-color:#4a6fa5!important;color:#fff!important}
+button.primary:hover,.primary-button:hover,.login-submit:hover,.auth-submit:hover{background:#3a5a8a!important;border-color:#3a5a8a!important}
+.auth-card-branded .auth-submit,.auth-submit{background:#4a6fa5!important}
+.auth-card-branded .auth-submit:hover,.auth-submit:hover{background:#3a5a8a!important}
+.sidebar .nav-item.selected,.sidebar .nav-item.active,.sidebar .nav-item[aria-current=page]{background:#e6ecf5!important;color:#2a3f63!important}
+.sidebar .nav-item.selected>svg,.sidebar .nav-item.active>svg,.sidebar .nav-item:hover>svg{color:#4a6fa5!important}
+.sidebar .nav-item:hover{background:#f1eee8!important;color:#1f3a56!important}
+.sidebar .nav-item,.sidebar .settings-link,.sidebar-bottom .settings-link{color:#1f3a56!important}
+.sidebar .nav-item>svg{color:#5d7389!important}
+.sidebar .nav-label,.sidebar .nav-group-label,.sidebar .brand small,.sidebar .workspace-switch small,.sidebar .user-info small{color:#5d7389!important}
+table thead th{background:#f1eee8!important;color:#1f3a56!important;border-bottom-color:#d9d4cc!important}
+table tbody tr:hover{background:#f6f3ee!important}table td{border-bottom-color:#e4dfd7!important}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #4a6fa5;outline-offset:2px}
+.auth-screen-branded,.login-page{background:#e8e5df!important}
+.auth-brand-panel,.login-left,.login-aside{background:#efebe4!important;color:#1f3a56!important}
+.auth-form-side,.login-page .login-right{background:#ffffff!important}
+.auth-brand-copy h1 em,.login-pitch h1 em,.auth-form-options button,.auth-back-link,.auth-card-branded .auth-foot svg,.auth-mode-tabs button.active,a:not([class]){color:#3a5a8a!important}
+::selection{background:#cfdbee;color:#1f3a56}
+input::placeholder,textarea::placeholder{color:#5d7389!important}

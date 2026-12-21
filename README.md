@@ -1,3 +1,19 @@
+# NOVACAB 360 — monorepo de consolidation
+
+> **Version de travail : 0.8.190 — stabilisation pré-déploiement.** Cette archive n'est pas encore certifiée pour la production : voir `docs/AUDIT-PRE-DEPLOIEMENT-0.8.190.md` pour les tests, les limites de build et les contrôles Supabase bloquants.
+
+## Version 0.8.50 — Backend multi-cabinets, lot 1
+
+Socle backend de catalogue logiciel, familles, activation par cabinet et restrictions individuelles. Voir `docs/NOVACAB-BACKEND-MULTI-CABINETS-LOT1.md`.
+
+## Version 0.8.49 — Refonte visuelle multi-profils et OFX Bridge\n\nVoir `docs/NOVACAB-360-REFONTE-PLATEFORME-MULTI-CABINETS.md` pour le périmètre, les limites backend et les contrôles.\n\n## Refonte portail modulaire multi-cabinets — 0.8.48
+
+Le portail NOVACAB 360 est réorganisé autour de cinq familles de logiciels et d'un espace Super Admin. Les logiciels existants conservent leurs routes. Les logiciels non encore connectés sont signalés comme en préparation. La gestion multi-cabinets effective (attributions, licences et cloisonnement RLS) reste une étape backend distincte ; aucune migration Supabase n'a été exécutée dans cette livraison. Voir `docs/NOVACAB-360-REFONTE-PLATEFORME-MULTI-CABINETS.md`.
+
+## OFX Bridge intégré au portail (0.8.48)
+
+OFX Bridge est accessible depuis le portail à tous les profils NOVACAB actifs. L'application est servie sous `/ofx-bridge/`; le moteur PDF reste exécuté localement dans le navigateur avec Pyodide. Le bundle fourni conserve pour le moment son authentification Supabase séparée : le SSO NOVACAB sera traité lors de la réorganisation. Voir `docs/INTEGRATION-OFX-BRIDGE-0.8.48.md`.
+
 ## Version 0.8.23 — préparation du déploiement unifié
 
 La commande `npm run build:unified` construit le portail, Process et Compta sous une même origine (`/`, `/process/`, `/compta/`) puis assemble leurs fichiers dans `dist/`. Une configuration Netlify racine et les règles de repli SPA sont fournies. Le portail gère aussi les liens de récupération de mot de passe et les invitations de plateforme. Le SSO réel reste à valider sur une URL de préproduction commune ; aucun déploiement ni changement Supabase distant n'a été effectué. Voir `docs/PHASE-13-PORTAIL-HEBERGEMENT-SSO.md`.
@@ -37,8 +53,8 @@ Cette archive est un **monorepo de consolidation progressive** qui conserve les 
 
 ## Contenu
 
-- `apps/process/` : source NOVACAB Process complète, conservée dans son arborescence.
-- `apps/compta/` : source NOVACAB Compta complète, conservée dans son arborescence.
+- `apps/Novacab-process-main/` : source NOVACAB Process complète, conservée dans son arborescence.
+- `apps/Novacab-compta-main/` : source NOVACAB Compta complète, conservée dans son arborescence.
 - `extensions/suivi-avis/` : extension Suivi Avis complète.
 - `extensions/suivi-ago/` : extension Suivi AGO complète.
 - `legacy/compta_remove_hamb/` : ancienne sauvegarde Compta conservée hors du code actif, non incluse dans le workspace.
@@ -260,3 +276,15 @@ Le module Suivi Avis est accessible dans NOVACAB Process. Il importe les exports
 ## Identité visuelle partagée
 
 Le package `@novacab/ui` fournit le socle visuel commun dérivé de NOVACAB Process. Il est chargé par les deux applications et harmonise la navigation, les tableaux/répertoires, les fiches/formulaires, les tableaux de bord, les fenêtres et les notifications. Voir `docs/PHASE-14-HARMONISATION-VISUELLE-5-ETAPES.md`.
+
+
+## NOVACAB 0.8.71 — Applications indépendantes
+
+- Portail : `npm run dev:portal`
+- NOVACAB Process : `npm run dev:process`
+- NOVACAB Compta : `npm run dev:compta`
+- NOVACAB Temps : `npm run dev:temps`
+- NOVACAB Facturation : `npm run dev:facturation`
+- Build unifié : `npm run build:all` (après installation des dépendances)
+
+NOVACAB Facturation réutilise les écrans métier existants de devis/factures et d’encaissements. Son accès est soumis à l’habilitation `encaissement` du catalogue ; aucun droit cabinet ou collaborateur n’est attribué automatiquement.

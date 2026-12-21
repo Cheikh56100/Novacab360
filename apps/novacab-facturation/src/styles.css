@@ -1,0 +1,53 @@
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#1f3a56;background:#f4f9fd}*{box-sizing:border-box}body{margin:0;background:#f4f9fd}.fact-shell{min-height:100vh}.fact-header{height:66px;background:#ffffff;border-bottom:1px solid #edeae6;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px)}.fact-brand{display:flex;align-items:center;gap:8px;color:#1f3a56;text-decoration:none;font-weight:800;letter-spacing:1px}.fact-brand:first-letter{color:#46679b}.fact-brand small{font-size:12px;color:#5d7389;letter-spacing:1.4px;margin-left:10px}.fact-header-actions{display:flex;align-items:center;gap:16px;color:#5d7389;font-size:12px}.fact-header-actions button{border:0;background:#f2f5f3;border-radius:8px;padding:9px;color:#5d7389;cursor:pointer}.fact-nav{height:54px;background:#ffffff;border-bottom:1px solid #edeae6;display:flex;align-items:center;gap:8px;padding:0 clamp(16px,4vw,52px)}.fact-nav button,.fact-nav a{height:36px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#5d7389;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12px;font-weight:600;cursor:pointer}.fact-nav button.active{background:#f2f0ed;color:#1f3a56}.fact-nav .fact-back{margin-left:auto}.fact-content{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,40px)}.fact-footer{border-top:1px solid #edeae6;padding:16px clamp(16px,4vw,52px);display:flex;justify-content:space-between;color:#5d7389;font-size:12px}.fact-footer span:last-child{display:flex;align-items:center;gap:6px}.fact-login{min-height:100vh;display:grid;grid-template-columns:1fr minmax(360px,.75fr);background:#f4f9fd}.fact-login>section{padding:clamp(32px,7vw,100px);background:#e9f3fb;display:flex;flex-direction:column;justify-content:center}.fact-login>section small{color:#5d7389;letter-spacing:2px}.fact-login h1{font-size:clamp(42px,6vw,72px);line-height:1.05;letter-spacing:-.05em;margin:48px 0 16px}.fact-login h1 em{font-style:normal;color:#46679b}.fact-login>section p{max-width:440px;color:#5d7389;line-height:1.8}.fact-login form{align-self:center;width:min(420px,calc(100% - 40px));background:white;border:1px solid #edeae6;border-radius:16px;padding:36px;box-shadow:0 8px 28px #1c2d2b0d}.fact-logo{font-weight:800;letter-spacing:2px;color:#1f3a56}.fact-login form h2{margin:32px 0 6px}.fact-login form p{color:#5d7389;font-size:13px;margin:0 0 25px}.fact-login label{display:grid;gap:7px;margin:15px 0;font-size:12px;font-weight:650}.fact-login input{height:46px;border:1px solid #e6e3df;border-radius:8px;padding:0 12px}.fact-login form>button{width:100%;height:46px;border:0;border-radius:8px;background:#46679b;color:white;font-weight:700;margin:14px 0;cursor:pointer}.fact-login form>a{display:block;text-align:center;color:#5d7389;text-decoration:none;font-size:12px;margin-top:12px}.fact-error{background:#fff1ef;border:1px solid #f1d0ca;color:#a33c30;padding:12px;border-radius:8px;font-size:12px}.fact-status{min-height:100vh;display:grid;place-items:center;color:#5d7389}.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:760px){.fact-login{grid-template-columns:1fr}.fact-login>section{padding:26px;min-height:260px}.fact-login h1{font-size:40px;margin:25px 0 10px}.fact-login form{margin:24px auto}.fact-footer{gap:10px;flex-direction:column}}
+
+/* Harmonisation Snow des écrans commerciaux existants */
+.bill-tabs button{border-color:#edeae6;background:#ffffff;color:#5d7389;border-radius:8px}.bill-tabs button.active{background:#f2f0ed;color:#1f3a56;border-color:#e8e6e2}.bill-list-head h3,.bill-settings h3,.bill-editor h3,.bill-lines-title h4{color:#1f3a56}.bill-field>span{color:#5d7389}.bill-field input,.bill-field select,.bill-field textarea{border-color:#e6e3df;color:#1f3a56}.bill-line{border-color:#edeae6;background:#fafbfa}.bill-line-total{color:#1f3a56}.bill-status{background:#f2f0ed;color:#5d7389}.bill-status-select{border-color:#e6e3df;background:#f4f9fd;color:#5d7389}.bill-paper{box-shadow:0 3px 14px rgba(32,48,42,.06);border-color:#edeae6}.bill-paper-head{border-bottom-color:#46679b}.bill-paper-head strong,.bill-paper-head h1,.bill-paper-meta b,.bill-paper-totals strong{color:#1f3a56}.bill-paper th{background:#1287d6}.bill-paper-meta>div{background:#f9f7f5;border-left-color:#46679b}.bill-paper-meta small{color:#5d7389}.bill-paper-totals>div{background:#f9f7f5;border-top-color:#46679b}
+
+/* Présentation des composants Encaissements réutilisés depuis Process */
+.fact-content .panel{background:#ffffff;border:1px solid #edeae6;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 2px 8px rgba(32,48,42,.035)}.fact-content .tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.fact-content .tabs button{border:1px solid #edeae6;border-radius:8px;background:#ffffff;color:#5d7389;padding:9px 13px;font-size:12px}.fact-content .tabs button.active{background:#f2f0ed;color:#1f3a56}.fact-content .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fact-content .stat-card{background:#ffffff;border:1px solid #edeae6;border-radius:10px;padding:15px}.fact-content .stat-card span{display:block;color:#5d7389;font-size:12px}.fact-content .stat-card strong{display:block;color:#1f3a56;font-size:22px;margin-top:8px}.fact-content .form-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fact-content .form-two>div{display:grid;gap:6px}.fact-content .form-two label{font-size:12px;font-weight:650;color:#5d7389}.fact-content .form-two input,.fact-content .form-two select,.fact-content input,.fact-content select{border:1px solid #e6e3df;border-radius:8px;min-height:40px;padding:8px;background:#ffffff;color:#1f3a56}.fact-content .table-wrap{overflow:auto}.fact-content table{width:100%;border-collapse:collapse}.fact-content th{background:#f9f7f5;color:#5d7389;text-align:left;font-size:12px;padding:10px}.fact-content td{padding:10px;border-bottom:1px solid #f3f1ee;font-size:12px}.fact-content .primary-button{background:var(--accent)!important;color:white;border:0;border-radius:8px;padding:10px 14px}.fact-content .secondary-button{background:#ffffff;border:1px solid #e6e3df;border-radius:8px;color:#5d7389;padding:8px 12px}.fact-content .bridge-error{background:#fff7ed;border:1px solid #f3dfc5;color:#8a5a21;border-radius:8px;padding:12px;margin:12px 0}.fact-content .muted{color:#5d7389;font-size:12px}@media(max-width:850px){.fact-content .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.fact-content .form-two{grid-template-columns:1fr}.fact-content .stats-grid{grid-template-columns:1fr 1fr}.fact-content{padding:16px 10px}}
+
+/* 0.8.78 — Navigation Facturation en rail compact sur ordinateur */
+@media (min-width:761px){
+  .fact-shell{padding-left:76px}
+  .fact-nav{position:fixed;z-index:25;left:0;top:66px;bottom:0;width:76px;height:auto;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;border-right:1px solid #edeae6;border-bottom:0;overflow:hidden;transition:width .18s ease;box-shadow:2px 0 14px #201f1c0a}
+  .fact-nav:hover,.fact-nav:focus-within{width:238px;align-items:stretch;box-shadow:12px 0 30px #201f1c20}
+  .fact-nav button,.fact-nav a{width:52px;min-width:52px;height:46px;justify-content:center;padding:0;gap:11px;font-size:0;white-space:nowrap}
+  .fact-nav button svg,.fact-nav a svg{width:19px;height:19px;flex:none}
+  .fact-nav:hover button,.fact-nav:hover a,.fact-nav:focus-within button,.fact-nav:focus-within a{width:100%;justify-content:flex-start;padding:0 13px;font-size:12px}
+  .fact-nav .fact-back{margin:8px 0 0}
+  .fact-content{padding-top:30px}
+}
+
+/* NOVACAB identité A — correction définitive des marques d’en-tête (0.8.100). */
+.platform-logo-mark{width:42px;height:42px;object-fit:contain;display:block;background:transparent!important;border-radius:0!important;padding:2px;box-shadow:none!important}
+.ago-mark,.notice-mark,.brand-n{width:42px;height:42px;object-fit:contain;display:block;background:transparent!important;border-radius:0!important;padding:2px}
+.ago-top,.notice-top,.platform-topbar{background:#102b49!important}
+.ago-brand small,.notice-brand small,.platform-brand small{color:#d9e5ee!important}
+.ago-brand b,.notice-brand b,.platform-brand b em{color:#07a0ef!important}
+.fact-brand{display:inline-flex;align-items:center;gap:10px;color:#102b49}
+.fact-brand img{width:42px;height:42px;object-fit:contain}
+.fact-brand span{color:#102b49!important}
+.fact-header{background:#fff!important}
+
+/* 0.8.154 — Barre supérieure au format NOVACAB Temps : blanche, filet fin, texte sombre, hauteur identique. */
+.fact-header{background:var(--surface)!important;color:var(--text)!important;border-bottom:1px solid var(--border)!important;height:74px;box-shadow:var(--shadow)!important}
+.fact-header .fact-brand,.fact-header .fact-brand span{color:var(--nc-brand-navy)!important}
+
+/* 0.8.155 — Vérifié au rendu réel (Chromium, 1440 px).
+   Barre supérieure sur toute la largeur, blanche, au-dessus de la navigation latérale (74 px), marque lisible, bouton principal bleu de marque, champs en police commune. */
+.fact-shell>.fact-header{margin-left:-76px;width:calc(100% + 76px);padding-left:calc(clamp(16px,4vw,52px) + 76px);height:74px;background:var(--surface)!important;background-image:none!important;color:var(--text)!important;border-bottom:1px solid var(--border)!important;box-shadow:var(--shadow)!important}
+.fact-shell .fact-header .fact-brand span{color:var(--nc-brand-navy)!important}
+.fact-shell .fact-header .fact-brand small{color:var(--muted)!important}
+.fact-shell>.fact-nav{top:74px!important}
+.fact-content input,.fact-content select,.fact-content textarea,.fact-content button{font-family:'DM Sans',sans-serif}
+
+/* 0.8.155 — Un seul logo dans la barre (le socle ajoutait un monogramme en ::before) ; infos du cabinet et déconnexion lisibles sur fond blanc. */
+.fact-shell .fact-brand::before{display:none!important}
+.fact-shell .fact-header:not(.nova-suite-header) .fact-header-actions span{color:var(--text-2)!important}
+.fact-shell .fact-header:not(.nova-suite-header) .fact-header-actions button{background:var(--surface)!important;border:1px solid var(--border)!important;color:var(--text)!important}
+
+/* 0.8.155 — Mobile : l'en-tête ne se chevauche plus (libellé produit et nom du cabinet masqués sous 700 px). */
+@media (max-width:700px){
+  .fact-shell .fact-header-actions span{display:none!important}
+  .fact-shell .fact-brand small{display:none}
+}

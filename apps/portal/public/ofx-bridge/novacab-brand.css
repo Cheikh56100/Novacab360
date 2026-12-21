@@ -1,0 +1,8 @@
+:root{--nc-navy:#102b49;--nc-navy-2:#173e60;--nc-teal:#18aaa5;--nc-canvas:#f4f7fa;--nc-border:#e3eaf0}
+html,body{background:var(--nc-canvas)!important;color:#243447}
+header,.header,.topbar,.navbar{background:#fff!important;border-bottom:1px solid var(--nc-border)!important}
+button,.btn,.primary{background:var(--nc-teal)!important;border-color:var(--nc-teal)!important;color:#fff!important}
+button:hover,.btn:hover,.primary:hover{background:#128e8a!important}
+.sidebar,aside,[class*=sidebar]{background:var(--nc-navy)!important;color:#edf5fa!important}
+.logo img,.brand img{max-height:36px}
+:focus-visible{outline:3px solid #18aaa566;outline-offset:2px}

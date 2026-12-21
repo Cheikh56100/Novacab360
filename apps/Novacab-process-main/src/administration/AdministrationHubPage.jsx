@@ -46,11 +46,11 @@ const FE_FILTER_IDS = new Set(FE_FILTERS.map(item => item.id));
 const FE_FRAME_FILTERS = [...FE_FILTERS, ...LETTER_FILTERS.filter(item => item.id !== 'all' && !FE_FILTER_IDS.has(item.id))];
 
 const LETTER_STATUS_SEGMENTS = [
-  { key: 'notSpecified', label: 'À vérifier', tone: 'gray', color: '#9299a3' },
+  { key: 'notSpecified', label: 'À vérifier', tone: 'gray', color: '#a19c94' },
   { key: 'toSend', label: 'À envoyer', tone: 'red', color: '#c75b52' },
   { key: 'awaitingBoth', label: 'Attente client + expert', tone: 'amber', color: '#d5a13b' },
   { key: 'awaitingClient', label: 'Attente client', tone: 'orange', color: '#e58a45' },
-  { key: 'awaitingExpert', label: 'Attente expert', tone: 'blue', color: '#5686c5' },
+  { key: 'awaitingExpert', label: 'Attente expert', tone: 'blue', color: '#567ab3' },
   { key: 'complete', label: 'Complètes', tone: 'green', color: '#439879' },
 ];
 
@@ -255,7 +255,7 @@ function LetterFrame({ kind, ctx }) {
               {historyLoading === r.key ? <p className="adm-muted">Chargement de l’historique…</p> : null}
               {platformHistory[r.key]?.error ? <p className="adm-muted">{platformHistory[r.key].error}</p> : null}
               {Array.isArray(platformHistory[r.key]) && platformHistory[r.key].length === 0 && <p className="adm-muted">Aucun événement enregistré pour le moment.</p>}
-              {Array.isArray(platformHistory[r.key]) && platformHistory[r.key].map(event => <div key={event.id} className="adm-history-row" style={{ padding: '7px 0', borderTop: '1px solid var(--border, #ddd)' }}>
+              {Array.isArray(platformHistory[r.key]) && platformHistory[r.key].map(event => <div key={event.id} className="adm-history-row" style={{ padding: '7px 0', borderTop: '1px solid var(--border)' }}>
                 <strong>{event.event_type === 'baseline' ? 'État initial au démarrage de l’historique' : 'Modification des plateformes'}</strong>
                 <span className="adm-muted" style={{ marginLeft: 8 }}>{new Date(event.effective_at).toLocaleString('fr-FR')}</span>{event.changed_by_name && <span className="adm-muted" style={{ marginLeft: 8 }}>· Par {event.changed_by_name}</span>}
                 <div>{(event.new_platforms || []).length ? event.new_platforms.map(p => `${p.name}${p.usage ? ` (${p.usage})` : ''}`).join(' · ') : (event.new_pa_name || (event.new_chosen_by_client ? 'Choix du client — nom non renseigné' : 'Aucune plateforme renseignée'))}</div>
@@ -429,7 +429,7 @@ function EbicsFrame({ ctx, workspace, session, onBackFromBanks }) {
       <Filters items={EBICS_FILTERS} value={filter} onChange={setFilter} /><span className="adm-muted">{rows.length} dossier(s)</span></div>
     <div className="adm-table-wrap"><table className="adm-table"><thead><tr><th>Client</th><th>CDM</th><th>Banques</th><th>Signature client</th><th>Signature expert-comptable</th><th>Statut</th>{canManage && <th /> }</tr></thead>
       <tbody>{rows.length === 0 && <tr><td colSpan={canManage ? 7 : 6} className="adm-empty">Aucun dossier ne correspond.</td></tr>}
-        {rows.map(r => { return <tr key={r.key}><td><a href={`/?client_id=${encodeURIComponent(r.client.id)}#clients`} style={{color:"inherit",textDecoration:"underline",textDecorationColor:"#aab8c8"}} title={`Ouvrir la fiche de ${r.client.nom}`}><strong>{r.client.nom}</strong></a></td><td>{r.cdm}</td>
+        {rows.map(r => { return <tr key={r.key}><td><a href={`/?client_id=${encodeURIComponent(r.client.id)}#clients`} style={{color:"inherit",textDecoration:"underline",textDecorationColor:"var(--faint)"}} title={`Ouvrir la fiche de ${r.client.nom}`}><strong>{r.client.nom}</strong></a></td><td>{r.cdm}</td>
           <td>{r.banks.length ? r.banks.map(b => <span key={b.id} className={`adm-pill ${EBICS_STATUS[b.status]?.tone || ''}`} title={b.activatedAt ? `Activé le ${fmtDate(b.activatedAt)}` : ''}>{b.name} · {EBICS_STATUS[b.status]?.label || b.status}</span>) : <span className="adm-muted">Aucune banque suivie</span>}</td>
           <td>{r.banks.filter(b => b.active && b.status !== 'removed').length ? r.banks.filter(b => b.active && b.status !== 'removed').map(b => <label key={b.id} className="adm-ebics-signature-check"><input type="checkbox" checked={b.clientSigned} disabled={!canManage || busy === `${b.id}:client`} onChange={e => toggleEbicsSignature(b, 'client', e.target.checked)} /><span>{b.name} · {b.clientSigned ? 'Signé' : 'En attente'}</span></label>) : <span className="adm-muted">—</span>}</td>
           <td>{r.banks.filter(b => b.active && b.status !== 'removed').length ? r.banks.filter(b => b.active && b.status !== 'removed').map(b => <label key={b.id} className="adm-ebics-signature-check"><input type="checkbox" checked={b.expertSigned} disabled={!canManage || busy === `${b.id}:expert`} onChange={e => toggleEbicsSignature(b, 'expert', e.target.checked)} /><span>{b.name} · {b.expertSigned ? 'Signé' : 'En attente'}</span></label>) : <span className="adm-muted">—</span>}</td>

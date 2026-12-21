@@ -11,7 +11,7 @@ async function walk(dir, base = dir, out = new Map()) {
   }
   return out;
 }
-const [a,b] = await Promise.all([walk("apps/process"), walk("apps/compta")]);
+const [a,b] = await Promise.all([walk("apps/Novacab-process-main"), walk("apps/Novacab-compta-main")]);
 const common = [...a.keys()].filter(k => b.has(k)).sort();
 const same = common.filter(k => a.get(k) === b.get(k));
 const diff = common.filter(k => a.get(k) !== b.get(k));

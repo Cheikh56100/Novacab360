@@ -1,0 +1,235 @@
+/* NOVACAB 360 — direction « clarté Nova » (0.8.178)
+   Couche visuelle commune, chargée en DERNIER par les 7 applications (après novacab-brand-system.css).
+   Tokens et habillage uniquement : aucune logique métier, aucun changement de structure. */
+:root{
+  --nova-navy:#0E2640;          /* bleu nuit : titres, en-tête mobile */
+  --nova-blue:#087FCE;          /* bleu de marque : accents, puces, graphiques */
+  --nova-blue-action:#0A6EBD;   /* bouton principal : texte blanc ≥ 5:1 (le #087FCE donnait ~4:1) */
+  --nova-blue-action-hover:#085C9F;
+  --nova-blue-soft:#E8F3FC;
+  --nova-canvas:#F3F6FA;        /* fond gris-bleu très clair */
+  --nova-surface:#FFFFFF;
+  --nova-text:#1B2B3C;
+  --nova-muted:#5B6B7D;
+  --nova-radius:18px;
+  --nova-shadow:0 1px 2px rgba(14,38,64,.04),0 8px 24px rgba(14,38,64,.06);
+  --nova-gradient:linear-gradient(112deg,#0E2640 0%,#12507F 55%,#087FCE 100%);
+  /* statuts : fond teinté + texte foncé (≥ 6:1) */
+  --nova-ok-bg:#E3F5EC;--nova-ok-fg:#11663F;--nova-ok-dot:#1E9E63;
+  --nova-warn-bg:#FFF1D6;--nova-warn-fg:#8A4B00;--nova-warn-dot:#E08A00;
+  --nova-late-bg:#FDE7E5;--nova-late-fg:#A12622;--nova-late-dot:#D93A33;
+  --nova-track:#E4EBF3;--nova-over:#D93A33;
+  --accent:var(--nova-blue-action);--accent-soft:var(--nova-blue-soft);--accent-text:#07558F;
+  --bg:var(--nova-canvas);--nc-brand-canvas:var(--nova-canvas);--nc-brand-radius:var(--nova-radius);--nc-brand-shadow:var(--nova-shadow);
+}
+:root[data-theme="dark"]{ /* pas d'écran sombre dans cette version : on garde les jeux de couleurs existants */
+  --nova-surface:var(--surface,#282622);--nova-text:var(--text,#f6f4f2);--nova-muted:var(--muted,#c1bbb0);
+  --nova-track:rgba(255,255,255,.14);--nova-blue-soft:rgba(8,127,206,.22);
+}
+
+/* ---------- Typographie ---------- */
+html,body{background:var(--nova-canvas);color:var(--nova-text);font-family:Inter,'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme="dark"] html,:root[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+h1,h2,h3,.page-title,.panel-heading h3,.brand strong,.stat-value,.stat-card b{font-family:Manrope,Inter,system-ui,sans-serif;color:var(--nova-navy);letter-spacing:-.01em}
+:root[data-theme="dark"] :is(h1,h2,h3,.page-title,.panel-heading h3,.stat-value){color:var(--text)}
+table,.client-table,.stat-value,.stat-card b,.progress-stats b,[class*="amount"],[class*="total"]{font-variant-numeric:tabular-nums}
+td.num,th.num,td.amount,th.amount,td[align="right"],th[align="right"]{text-align:right}
+
+/* ---------- Surfaces : cartes blanches, ombre douce, sans bordure ---------- */
+.panel,.stat-card,.portfolio-status-card,.module-card,.quick-card,.welcome-banner+.panel,.suite-profile-popover{
+  background:var(--nova-surface);border:1px solid transparent;border-radius:var(--nova-radius);box-shadow:var(--nova-shadow)}
+.stat-card-clickable:hover,.portfolio-status-card:hover{box-shadow:0 2px 4px rgba(14,38,64,.05),0 12px 30px rgba(14,38,64,.10)}
+.client-table-wrap{border:0;border-radius:calc(var(--nova-radius) - 4px)}
+.client-table th,.client-table thead th{background:transparent;color:var(--nova-muted);font-weight:700;letter-spacing:.04em}
+.client-table td{border-bottom-color:#EDF1F6}
+/* Dégradé de marque : une carte vedette uniquement (classe .nova-feature) */
+.nova-feature{background:var(--nova-gradient)!important;color:#fff;border:0!important;box-shadow:0 14px 34px rgba(14,38,64,.22)}
+.nova-feature :is(h1,h2,h3,b,strong){color:#fff}
+.welcome-banner{background:var(--nova-gradient);border-radius:var(--nova-radius)}
+
+/* ---------- Bouton principal : #0A6EBD, un seul par écran ---------- */
+.primary-button,.btn-primary,.btn.primary,button.primary,a.primary,.auth-card-branded .auth-submit,.ago-primary{
+  background:var(--nova-blue-action)!important;border-color:var(--nova-blue-action)!important;color:#fff!important;
+  border-radius:12px;font-weight:700;box-shadow:0 6px 16px rgba(10,110,189,.22)!important}
+.primary-button:hover,.btn-primary:hover,.btn.primary:hover,button.primary:hover,a.primary:hover,.auth-card-branded .auth-submit:hover{background:var(--nova-blue-action-hover)!important;border-color:var(--nova-blue-action-hover)!important}
+.secondary-button{border-radius:12px}
+:where(a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){outline:3px solid rgba(10,110,189,.35);outline-offset:2px}
+
+/* ---------- Navigation : barre fine, pastille bleue sur l'élément actif ---------- */
+.novacab-nav-rail.nav-expanded,.platform-sidebar.novacab-nav-rail.nav-expanded{width:232px!important}
+.novacab-nav-rail{border-right-color:#E6ECF3!important;box-shadow:none!important}
+.novacab-nav-rail .nav-item,.platform-sidebar.novacab-nav-rail .platform-nav{position:relative;border-radius:12px!important}
+.novacab-nav-rail .nav-item:hover{background:var(--nova-canvas)!important}
+.novacab-nav-rail .nav-item.selected,.novacab-nav-rail .nav-item.active,.novacab-nav-rail .nav-item[aria-current="page"],
+.platform-sidebar.novacab-nav-rail .platform-nav.active{background:var(--nova-blue-soft)!important;color:var(--nova-blue-action)!important;box-shadow:none!important;font-weight:700}
+.novacab-nav-rail .nav-item.selected svg,.novacab-nav-rail .nav-item.active svg,.platform-sidebar.novacab-nav-rail .platform-nav.active svg{color:var(--nova-blue-action)!important}
+.novacab-nav-rail .nav-item.selected::before,.novacab-nav-rail .nav-item.active::before,.platform-sidebar.novacab-nav-rail .platform-nav.active::before{
+  content:"";position:absolute;left:-8px;top:50%;width:4px;height:22px;transform:translateY(-50%);border-radius:0 4px 4px 0;background:var(--nova-blue-action)}
+.novacab-nav-rail.nav-expanded .nav-item.selected::before{left:-12px}
+.nav-count{background:var(--nova-blue-action);color:#fff}
+
+/* ---------- Recherche du haut (Ctrl K) : un seul champ, discret ---------- */
+.suite-search{background:var(--nova-surface);border:1px solid transparent;border-radius:999px;box-shadow:var(--nova-shadow);min-width:min(320px,34vw)}
+.suite-search:focus-within{border-color:var(--nova-blue-action);box-shadow:0 0 0 3px rgba(10,110,189,.18)}
+.suite-search::after{content:"Ctrl K";margin-left:auto;padding:2px 7px;border-radius:7px;background:var(--nova-canvas);color:var(--nova-muted);font:600 12px Inter,sans-serif;white-space:nowrap}
+.suite-search:focus-within::after{display:none}
+.topbar{background:var(--nova-surface);border-bottom:0;box-shadow:0 1px 0 #E6ECF3}
+
+/* ---------- Statuts : puce colorée + texte lisible (jamais la couleur seule) ---------- */
+.status-pill,.planning-status,.nova-status{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.4;
+  background:var(--nova-ok-bg);color:var(--nova-ok-fg)}
+.status-pill i,.nova-status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--nova-ok-dot);box-shadow:none}
+.nova-status::before{flex:none}
+.status-pill i{content:none}
+.status-pill.status-neutral,.planning-status.status-a_faire{background:#EEF2F7;color:#42536A}
+.status-pill.status-neutral i{background:#8393A8}
+.planning-status.status-en_cours,.nova-status--warn{background:var(--nova-warn-bg);color:var(--nova-warn-fg)}
+.nova-status--warn::before{background:var(--nova-warn-dot)}
+.planning-status.status-bloque,.nova-status--late{background:var(--nova-late-bg);color:var(--nova-late-fg)}
+.nova-status--late::before{background:var(--nova-late-dot)}
+.planning-status.status-termine,.nova-status--ok{background:var(--nova-ok-bg);color:var(--nova-ok-fg)}
+.portfolio-status-icon.green{background:var(--nova-ok-bg);color:var(--nova-ok-fg)}
+.portfolio-status-icon.amber{background:var(--nova-warn-bg);color:var(--nova-warn-fg)}
+.portfolio-status-icon.red,.portfolio-status-icon.rose{background:var(--nova-late-bg);color:var(--nova-late-fg)}
+.portfolio-status-icon.slate{background:#EEF2F7;color:#42536A}
+
+/* ---------- Barres d'avancement : rouges au-delà de 90 % de charge ---------- */
+:is(.progress,.budget-progress,.pp-progress,.proc-progress,.doc-progress-bar,.quality-track,.client-health-progress,.client-profile-completion-track,.fin-top-track,.day-bar){
+  height:8px;border-radius:999px;background:var(--nova-track);overflow:hidden}
+:is(.progress,.budget-progress,.pp-progress,.proc-progress,.quality-track,.client-health-progress,.client-profile-completion-track,.fin-top-track) :is(span,i){
+  display:block;height:100%;border-radius:999px;background:var(--nova-blue);transition:width .25s ease}
+:is(.progress,.budget-progress)[data-nova-level="over"] :is(span,i){background:var(--nova-over)}
+:is(.progress,.budget-progress)[data-nova-level="over"]{box-shadow:0 0 0 2px rgba(217,58,51,.14)}
+@media(prefers-reduced-motion:reduce){:is(.progress,.budget-progress) :is(span,i){transition:none}}
+
+/* ---------- Mobile : en-tête dégradé ---------- */
+@media(max-width:720px){
+  .topbar{background:var(--nova-gradient);box-shadow:none;color:#fff}
+  .topbar :is(strong,h1,h2,.breadcrumbs,button,svg){color:#fff}
+  .topbar .suite-search{background:rgba(255,255,255,.16);box-shadow:none;min-width:0}
+  .topbar .suite-search :is(input,svg){color:#fff}
+  .topbar .suite-search input::placeholder{color:rgba(255,255,255,.8)}
+  .topbar .suite-search::after{display:none}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel,.stat-card{border-radius:16px}
+}
+
+/* ---------- Correctif 0.8.179 : lisibilité de la barre latérale (fond blanc) ---------- */
+.novacab-nav-rail .nav-item,.novacab-nav-rail .nav-item>span{color:#2B3F55!important;font-weight:600}
+.novacab-nav-rail .nav-item>svg{color:#4F6379!important}
+.novacab-nav-rail .nav-item:hover,.novacab-nav-rail .nav-item:hover>span{color:var(--nova-navy)!important}
+.novacab-nav-rail .nav-item:hover>svg{color:var(--nova-blue-action)!important}
+.novacab-nav-rail .nav-item.selected,.novacab-nav-rail .nav-item.selected>span,.novacab-nav-rail .nav-item.active>span{color:var(--nova-blue-action)!important}
+.novacab-nav-rail .nav-label,.novacab-nav-rail .nav-group-label{color:#4A5E75!important;font-weight:800;letter-spacing:.06em}
+.novacab-nav-rail .brand strong,.novacab-nav-rail .brand-wordmark strong{color:var(--nova-navy)!important}
+.novacab-nav-rail .brand small,.novacab-nav-rail .sidebar-bottom small,.novacab-nav-rail .user-info small,.novacab-nav-rail small{color:#4A5E75!important}
+.novacab-nav-rail .workspace-switch{background:var(--nova-canvas)!important;border-color:#DCE5EF!important}
+.novacab-nav-rail .workspace-switch strong,.novacab-nav-rail .workspace-switch span{color:#2B3F55!important}
+.novacab-nav-rail .workspace-switch small,.novacab-nav-rail .workspace-switch>svg{color:#4A5E75!important}
+.novacab-nav-rail .user-info strong{color:var(--nova-navy)!important}
+.novacab-nav-rail .sidebar-bottom .settings-link{color:#2B3F55!important}
+.novacab-nav-rail .product-tag,.novacab-nav-rail .product-tag *{color:#fff!important}
+
+/* ---------- Correctif 0.8.179 : un seul logo dans les en-têtes de marque ---------- */
+/* Le marqueur ::before de novacab-brand-system.css s'ajoutait à l'<img> déjà présente. */
+:is(.platform-brand,.fact-brand,.app-brand,.ago-brand):has(img)::before{content:none!important;display:none!important}
+
+/* ---------- 0.8.180 : bloc marque, pastille de produit, page qui s'adapte ---------- */
+/* 1. Plus de rectangle bleu « Administration & Direction » / « Comptabilité » sous le logo. */
+.novacab-nav-rail .product-tag{display:none!important}
+
+/* 2. Logo + NOVACAB sur une ligne, la phrase d'accroche en dessous, entièrement visible. */
+.novacab-nav-rail.nav-expanded .brand{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 12px;
+  height:auto!important;min-height:0!important;overflow:visible!important;padding:4px 8px 14px!important;margin:0!important}
+.novacab-nav-rail.nav-expanded .brand-wordmark{display:contents!important}
+.novacab-nav-rail.nav-expanded .brand .brand-n-mark,.novacab-nav-rail.nav-expanded .brand>img{grid-row:1;grid-column:1}
+.novacab-nav-rail.nav-expanded .brand-wordmark strong{grid-row:1;grid-column:2;font-size:20px;line-height:1.1}
+.novacab-nav-rail.nav-expanded .brand-wordmark small{grid-row:2;grid-column:1/-1;display:block!important;
+  font-size:12px!important;line-height:1.4!important;letter-spacing:.05em!important;white-space:normal;overflow:visible;margin:0}
+.novacab-nav-rail.nav-expanded .workspace-switch{margin-top:2px!important}
+
+/* 3. À l'ouverture de la barre latérale, la page se décale au lieu d'être recouverte (écrans > 720 px). */
+@media(min-width:721px){
+  .app-shell>.main-area{transition:margin-left .18s ease,width .18s ease}
+  .app-shell:has(.novacab-nav-rail.nav-expanded)>.main-area{margin-left:232px!important;width:calc(100% - 232px)!important}
+  .layout:has(.novacab-nav-rail.nav-expanded){grid-template-columns:232px minmax(0,1fr)!important}
+  .layout:has(.novacab-nav-rail.nav-expanded)>:not(.novacab-nav-rail){grid-column:2}
+  .platform-layout:has(.platform-sidebar.nav-expanded){grid-template-columns:232px minmax(0,1fr)!important}
+  .platform-layout:has(.platform-sidebar.nav-expanded)>:not(.platform-sidebar){grid-column:2}
+  .novacab-nav-rail.nav-expanded,.platform-sidebar.novacab-nav-rail.nav-expanded{box-shadow:none!important;border-right:1px solid #E6ECF3!important}
+}
+@media(prefers-reduced-motion:reduce){.app-shell>.main-area{transition:none}}
+
+/* ---------- 0.8.181 : en-tête commun de la suite (modèle : portail NOVACAB 360) ---------- */
+:root{--nova-header-h:74px;--nova-header-bg:linear-gradient(100deg,#061a3c,#082b53 70%,#06446d)}
+html .nova-suite-header.nova-suite-header{display:flex;align-items:center;gap:20px;height:var(--nova-header-h);min-height:var(--nova-header-h);padding:0 28px;
+  background:var(--nova-header-bg)!important;color:#fff!important;border:0!important;box-shadow:0 5px 20px rgba(6,26,60,.25)!important;box-sizing:border-box}
+.nova-suite-header :is(span,b,strong,small,em,a,label,button,svg,p,i):not(:is(.pops-panel,.notification-popover,.suite-profile-popover,.nc-sw-panel) *){color:#fff}
+.nova-suite-header svg{stroke:currentColor}
+/* marque de chaque application remplacée par le bloc commun */
+.nova-suite-header :is(.brand,.fact-brand,.ago-brand,.notice-brand,.product-name){display:none!important}
+.nova-suite-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;flex:none;min-width:0}
+.nova-suite-logo{width:42px;height:42px;object-fit:contain;display:block;background:transparent!important;border-radius:0!important}
+.nova-suite-brand b{display:block;font:800 17px/1.1 Manrope,Inter,sans-serif;letter-spacing:.5px;color:#fff}
+.nova-suite-brand b em{font-style:normal;color:#07A0EF}
+.nova-suite-brand small{display:block;margin-top:4px;font-size:12px;letter-spacing:1.2px;color:#D9E5EE}
+.nova-suite-product{flex:none;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);font:700 12px Inter,sans-serif;color:#fff}
+.nova-suite-search{flex:1;max-width:510px;min-width:0;height:39px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);border-radius:22px;color:#EEF4F9;font:500 12px Inter,sans-serif;cursor:text;text-align:left}
+.nova-suite-search:hover{background:rgba(255,255,255,.14)}
+.nova-suite-search span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#EEF4F9}
+.nova-suite-search kbd{padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.14);font:600 12px Inter,sans-serif;color:#fff}
+.nova-suite-header .suite-search{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:none!important;border-radius:22px;height:39px}
+.nova-suite-header .suite-search :is(input,svg){color:#fff!important;background:transparent!important}
+.nova-suite-header .suite-search input::placeholder{color:#E1EAF2}
+.nova-suite-header .suite-search::after{background:rgba(255,255,255,.14);color:#fff}
+/* zone de droite : utilisateur, notifications, déconnexion */
+.nova-suite-header :is(.top-actions,.notice-user,.fact-header-actions){margin-left:auto;display:flex;align-items:center;gap:10px;color:#fff}
+.nova-suite-header :is(.icon-btn,.icon-button,.suite-icon-button,.nc-sw-btn,.profile-trigger,.fact-header-actions button,.notice-user button){
+  background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;border-radius:12px}
+.nova-suite-header :is(.icon-btn,.icon-button,.suite-icon-button,.nc-sw-btn,.profile-trigger) :is(svg,span,strong,small){color:#fff!important}
+.nova-suite-header .profile-trigger small,.nova-suite-header .user-name{color:#D2DDE8!important}
+.nova-suite-header .page-context strong,.nova-suite-header .breadcrumbs strong{color:#fff!important;font-family:Manrope,Inter,sans-serif}
+.nova-suite-header .top-avatar{background:#fff!important;color:#082B53!important}
+.nova-suite-header .dossier-mode-switch{background:rgba(255,255,255,.1)}
+.nova-suite-header .dossier-mode-switch button{color:#fff!important;background:transparent!important;border:0!important}
+.nova-suite-header .dossier-mode-switch button.selected{background:#fff!important;color:#082B53!important}
+/* Process / Compta : l'en-tête couvre toute la largeur, la barre latérale passe dessous */
+.app-shell:has(.main-area>.nova-suite-header)>.main-area{padding-top:var(--nova-header-h)}
+.main-area>.nova-suite-header{position:fixed!important;top:0;left:0;right:0;z-index:40}
+.app-shell:has(.main-area>.nova-suite-header)>.sidebar.novacab-nav-rail{top:var(--nova-header-h)!important;height:calc(100vh - var(--nova-header-h))!important;bottom:auto!important}
+.app-shell:has(.main-area>.nova-suite-header)>.sidebar .brand{display:none!important}
+.app-shell:has(.main-area>.nova-suite-header)>.sidebar .nav-rail-toggle{margin-top:4px}
+@media(max-width:900px){.nova-suite-brand small,.nova-suite-search kbd{display:none}.nova-suite-header.nova-suite-header{gap:12px;padding:0 14px}}
+@media(max-width:620px){.nova-suite-search,.nova-suite-product{display:none}}
+@media print{.nova-suite-header{display:none!important}.app-shell:has(.main-area>.nova-suite-header)>.main-area{padding-top:0}}
+
+/* ---------- 0.8.182 : lisibilité sur fonds foncés, bouton POP, pastille de notifications ---------- */
+/* Titres et textes des encadrés bleus (bandeaux d'accueil, cartes vedettes) : toujours clairs. */
+:is(.platform-hero,.welcome-banner,.nova-feature,.ago-hero,.notice-hero,.fact-login>section,.login-left,.auth-brand-panel,.platform-note) :is(h1,h2,h3,h4,b,strong){color:#fff!important}
+:is(.platform-hero,.welcome-banner,.nova-feature,.ago-hero,.notice-hero,.fact-login>section,.login-left,.auth-brand-panel,.platform-note) :is(p,small,li,span){color:#EAF2F9}
+:is(.platform-hero,.welcome-banner,.nova-feature,.ago-hero,.notice-hero) :is(.platform-eyebrow,.eyebrow,.kicker,[class*="eyebrow"],[class*="kicker"]){color:#A9D8F5!important}
+.platform-hero h1{text-shadow:none}
+/* Bouton POP (informations du cabinet) : verre dépoli, texte et icône blancs. */
+.nova-suite-header .pops-launch{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;border-radius:12px;min-height:38px}
+.nova-suite-header .pops-launch :is(span,svg,b,strong){color:#fff!important}
+.nova-suite-header .pops-launch:hover,.nova-suite-header .pops-launch.active{background:rgba(255,255,255,.22)!important}
+.nova-suite-header .pops-launch:empty::after{content:"POP";font:700 12px Inter,sans-serif;color:#fff}
+/* Pastille de notifications : dépasse du bouton sans être rognée, contour bleu nuit. */
+.nova-suite-header .notification-anchor,.nova-suite-header .notification-bell,.nova-suite-header .pops-anchor{overflow:visible!important}
+.nova-suite-header .notification-count{top:-9px!important;right:-9px!important;min-width:21px;height:21px;line-height:17px;padding:0 5px;font-size:12px;font-weight:800;
+  background:#E5384A!important;color:#fff!important;border:2px solid #082B53!important;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
+.nova-suite-header .notification-bell{margin:4px 6px 0 0}
+/* Fenêtres déroulantes de l'en-tête : texte foncé sur fond blanc. */
+.nova-suite-header :is(.pops-panel,.notification-popover,.suite-profile-popover){color:#1F3A56}
+
+/* ---------- 0.8.183 : avatar (initiales) lisible dans l'en-tête ---------- */
+html .nova-suite-header .profile-trigger .top-avatar,html .nova-suite-header .top-avatar{background:#fff!important;color:#082B53!important;font-weight:800;border:2px solid rgba(255,255,255,.55)}
+html .nova-suite-header .profile-trigger .top-avatar *{color:#082B53!important}
+html .nova-suite-header .profile-trigger-copy strong{color:#fff!important}
+html .nova-suite-header .profile-trigger-copy small{color:#D2DDE8!important}
+
+/* 0.8.186 — « 360 » en bleu dans l'en-tête commun de toutes les applications (comme le portail).
+   La règle générale « texte blanc » de l'en-tête l'emportait sur .nova-suite-brand b em. */
+html .nova-suite-header .nova-suite-brand b em,
+html .platform-topbar .platform-brand b em{color:#07A0EF!important;font-style:normal}

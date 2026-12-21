@@ -1,0 +1,15 @@
+NOVACAB PROCESS — AUDIT TRANSVERSAL DES STYLES
+Version chantier : 0.8.109
+
+Corrections :
+- Chargement de la feuille d'harmonisation après les styles de l'application et du socle partagé.
+- Neutralisation des fonds bleus/dégradés décoratifs des bandeaux, cartes, panneaux, widgets et encadrés.
+- Harmonisation des composants spécifiques (administration, facturation, bilans, procédures, indicateurs, communications, etc.).
+- Uniformisation des boutons, onglets, tableaux, formulaires et fenêtres modales.
+- Conservation des couleurs sémantiques des états métier (succès, alerte, erreur).
+
+Vérification :
+- Tests NOVACAB Process : 758 tests, 757 réussis, 0 échec, 1 ignoré.
+- Build Vite non vérifié dans cet environnement : exécutable Vite absent de node_modules/.bin.
+- Contrôle navigateur réel et parcours visuel de chaque page encore nécessaires avant validation finale.
+- Aucun changement de données métier ou de configuration Supabase.

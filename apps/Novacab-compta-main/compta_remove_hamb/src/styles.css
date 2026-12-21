@@ -774,3 +774,57 @@
   .topbar{height:56px}
   .topbar-left{min-width:0}
 }
+
+
+/* NOVACAB 0.8.82 — matrice fiscale active (IS, IR, CFE, CVAE). */
+.fiscal-table-panel{border-radius:14px;box-shadow:0 3px 14px rgba(35,42,52,.035)}
+.fiscal-table-heading{align-items:center;gap:16px;padding:20px 22px 14px}
+.fiscal-table-heading h3{font-size:19px;letter-spacing:-.02em}
+.fiscal-table-heading p{font-size:12px;line-height:1.55}
+.fiscal-table-summary{min-width:94px;padding:11px 13px;border-radius:10px}
+.fiscal-table-summary strong{font-size:22px}
+.fiscal-table-summary span{font-size:10px}
+.fiscal-table-toolbar{min-height:48px;padding:10px 22px 13px}
+.fiscal-show-all,.fiscal-save-hint{font-size:11px;gap:8px}
+.fiscal-show-all input{width:17px;height:17px}
+.fiscal-table-header strong{padding:11px 8px;font-size:10px;line-height:1.35}
+.fiscal-module-row{gap:9px;padding:12px 0}
+.fiscal-client-cell strong{font-size:12px}
+.fiscal-client-cell small{font-size:10px;line-height:1.4}
+.fiscal-inline-field{gap:5px;margin-bottom:8px;font-size:11px;font-weight:650;line-height:1.35}
+.fiscal-inline-field input,.fiscal-declaration-mode select,.fiscal-installment-cell input{height:38px;padding:8px 9px;border-radius:8px;font-size:12px}
+.fiscal-annual-cell{gap:4px}
+.fiscal-installment-toggle{gap:8px}
+.fiscal-installment-toggle small{font-size:10px;line-height:1.45}
+.fiscal-installment-cell{gap:7px;min-height:140px;padding:10px;border-radius:9px}
+.fiscal-installment-cell>strong{font-size:11px}
+.fiscal-check-pair{gap:6px}
+.fiscal-check-pair .fiscal-check,.fiscal-record-shell .fiscal-check{font-size:10px;line-height:1.4}
+.fiscal-installment-cell input{height:36px;font-size:11px}
+.fiscal-declaration-mode>strong{font-size:11px}
+.fiscal-declaration-mode>label>span{font-size:10px;margin-bottom:5px}
+.fiscal-text-action{min-height:34px;padding:7px 9px;border-radius:7px;font-size:10px}
+.fiscal-row-saving{padding:5px 8px;border-radius:7px;font-size:10px}
+.fiscal-record-shell{padding-inline:8px}
+.fiscal-record-shell>.fiscal-module-row{padding:12px 0}
+.fiscal-record-shell .fiscal-inline-field{font-size:11px;margin-bottom:8px}
+.fiscal-record-shell .fiscal-inline-field input,.fiscal-record-shell .fiscal-declaration-mode select{height:38px;font-size:12px;padding:8px 9px}
+.fiscal-record-shell .fiscal-installment-cell{min-height:140px;padding:9px}
+.fiscal-record-shell .fiscal-installment-cell>strong{font-size:11px}
+.fiscal-record-shell .fiscal-installment-cell input{height:36px;font-size:11px}
+.fiscal-record-shell .fiscal-check-pair .fiscal-check{font-size:10px}
+.fiscal-record-shell .fiscal-installment-toggle small{font-size:10px}
+.fiscal-table-panel :is(input,select,textarea,button):focus-visible{outline:0;border-color:var(--accent,#496b9d);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#496b9d) 14%,transparent)}
+@media(max-width:720px){.fiscal-table-heading{padding:15px;align-items:flex-start}.fiscal-table-heading p{font-size:11px}.fiscal-table-toolbar{padding:10px 15px;gap:8px}.fiscal-table-scroll{overflow-x:auto;overscroll-behavior-inline:contain}.fiscal-table-header,.fiscal-is-row,.fiscal-ir-row,.fiscal-cfe-row,.fiscal-cvae-row{min-width:980px}.fiscal-record-shell{padding:0 10px}}
+@media(max-width:480px){.fiscal-table-heading{flex-direction:column}.fiscal-table-summary{display:flex;align-items:center;gap:8px;min-width:0}.fiscal-table-summary strong{font-size:19px}.fiscal-table-toolbar{align-items:flex-start}.fiscal-show-all{align-items:flex-start;line-height:1.45}}
+
+/* NOVACAB identité A — correction définitive des marques d’en-tête (0.8.100). */
+.platform-logo-mark{width:42px;height:42px;object-fit:contain;display:block;background:transparent!important;border-radius:0!important;padding:2px;box-shadow:none!important}
+.ago-mark,.notice-mark,.brand-n{width:42px;height:42px;object-fit:contain;display:block;background:transparent!important;border-radius:0!important;padding:2px}
+.ago-top,.notice-top,.platform-topbar{background:#102b49!important}
+.ago-brand small,.notice-brand small,.platform-brand small{color:#d9e5ee!important}
+.ago-brand b,.notice-brand b,.platform-brand b em{color:#36c9bd!important}
+.fact-brand{display:inline-flex;align-items:center;gap:10px;color:#102b49}
+.fact-brand img{width:42px;height:42px;object-fit:contain}
+.fact-brand span{color:#102b49!important}
+.fact-header{background:#fff!important}

@@ -314,10 +314,10 @@ function bandeauLecture(min) {
     const sh = host.attachShadow({ mode: 'closed' });
     const delai = `${min} minute${min > 1 ? 's' : ''}`;
     sh.innerHTML = `<style>
-      .b{font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;background:#16181D;color:#fff;border-radius:12px;padding:11px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:560px;display:flex;gap:10px;align-items:flex-start}
-      .l{width:24px;height:24px;border-radius:7px;background:#1F3B6E;display:grid;place-items:center;flex:none;margin-top:1px}
-      .t b{display:block;font-size:14px} .t span{color:#D5D7DC}
-      button{font:inherit;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;background:#1F3B6E;color:#fff;margin-top:7px}
+      .b{font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;background:#181b1a;color:#fff;border-radius:12px;padding:11px 14px;box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:560px;display:flex;gap:10px;align-items:flex-start}
+      .l{width:24px;height:24px;border-radius:7px;background:#424b48;display:grid;place-items:center;flex:none;margin-top:1px}
+      .t b{display:block;font-size:14px} .t span{color:#d6dbd9}
+      button{font:inherit;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;background:#424b48;color:#fff;margin-top:7px}
     </style><div class="b"><div class="l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.7" d="M7.1 20.2V4.6h5.6a4.5 4.5 0 0 1 0 9H7.1M12.4 13.6l5.2 6.6"/></svg></div>
       <div class="t">${vu ? `<span><b style="display:inline">Suivi Avis</b> · mise à jour en pause, reprise ${delai} après votre dernière page</span>` : `<b>Suivi Avis : mise à jour en pause pendant votre consultation</b><span>Une mise à jour de vos clients tourne dans un autre onglet. Elle attend que vous ayez fini et reprendra seule ${delai} après votre dernière page sur ce site. Avant toute action (paiement, déclaration), vérifiez le dossier affiché en haut de la page.</span><div><button>Compris</button></div>`}</div></div>`;
     const b = sh.querySelector('button');
@@ -338,11 +338,11 @@ async function bandeau() {
     const sh = host.attachShadow({ mode: 'closed' });
     const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     sh.innerHTML = `<style>
-      .b{font:13.5px/1.4 "Segoe UI",system-ui,sans-serif;background:#16181D;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:340px;display:flex;gap:10px;align-items:flex-start}
-      .l{width:26px;height:26px;border-radius:7px;background:#1F3B6E;display:grid;place-items:center;flex:none}
-      .t b{display:block;font-size:14px} .t span{color:#C9CBD1;font-size:12.5px}
+      .b{font:13.5px/1.4 "Segoe UI",system-ui,sans-serif;background:#181b1a;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:340px;display:flex;gap:10px;align-items:flex-start}
+      .l{width:26px;height:26px;border-radius:7px;background:#424b48;display:grid;place-items:center;flex:none}
+      .t b{display:block;font-size:14px} .t span{color:#cad1ce;font-size:12.5px}
       .a{display:flex;gap:8px;margin-top:8px} button{font:inherit;border:0;border-radius:8px;padding:6px 11px;cursor:pointer}
-      .o{background:#1F3B6E;color:#fff} .x{background:transparent;color:#C9CBD1}
+      .o{background:#424b48;color:#fff} .x{background:transparent;color:#cad1ce}
     </style><div class="b"><div class="l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.7" d="M7.1 20.2V4.6h5.6a4.5 4.5 0 0 1 0 9H7.1M12.4 13.6l5.2 6.6"/></svg></div>
       <div class="t"><b>${r.n} action${r.n > 1 ? 's' : ''} pour ce client</b><span>${esc(r.resume)}</span><div class="a"><button class="o">Ouvrir la fiche</button><button class="x">Masquer</button></div></div></div>`;
     sh.querySelector('.o').onclick = () => { if (!vivant()) { host.remove(); return; } send({ type: 'ac:openApp', hash: 'client/' + siren }); };

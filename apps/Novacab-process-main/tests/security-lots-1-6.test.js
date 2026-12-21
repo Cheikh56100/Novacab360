@@ -8,7 +8,6 @@ const lot4 = read('../supabase/migrations/20261129170300_novacab_lot04_lcbft_con
 const lot5 = read('../supabase/migrations/20261129170400_novacab_lot05_budgets_myunisoft.sql');
 const lot6 = read('../supabase/migrations/20261129170500_novacab_lot06_engagement_letters_yousign_sharepoint.sql');
 const inviteUi = read('../src/main.jsx');
-const lcbftUi = read('../src/lcbft/ConfidentialDeclarationsPanel.jsx');
 const yousignSync = read('../supabase/functions/yousign-sync/index.ts');
 const sharepoint = read('../supabase/functions/sharepoint-scan/index.ts');
 
@@ -57,9 +56,8 @@ test('lot 4 : lecture confidentielle LCBFT journalisée par RPC et tables non li
   assert.match(lot4, /lcbft_save_confidential_declaration/);
   assert.match(lot4, /REVOKE ALL ON TABLE public\.lcbft_confidential_declarations FROM PUBLIC, anon, authenticated/);
   assert.match(lot4, /pg_catalog\.jsonb_build_object/);
-  assert.match(lcbftUi, /lcbft_list_confidential_declarations/);
-  assert.match(lcbftUi, /lcbft_save_confidential_declaration/);
-  assert.doesNotMatch(lcbftUi, /from\('lcbft_confidential_declarations'\)/);
+  assert.doesNotMatch(inviteUi, /ConfidentialDeclarationsPanel|from ['"]\.\/lcbft/);
+  assert.match(lot4, /REVOKE ALL ON TABLE public\.lcbft_confidential_declarations FROM PUBLIC, anon, authenticated/);
 });
 
 test('lot 5 : TRUNCATE MyUnisoft/budgets interdit et prestations datées indépendantes', () => {

@@ -1,7 +1,7 @@
 {
   "name": "novacab-process",
   "private": true,
-  "version": "0.6.339",
+  "version": "0.6.340",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5174 --strictPort",
@@ -13,7 +13,8 @@
     "@supabase/supabase-js": "^2.112.3",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "@novacab/software-access": "*"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
